@@ -20,9 +20,10 @@ public class RegrowthEnemy : MonoBehaviour
         BodyCollider=RegrowthContact.AddBody(visual);
         float size=kind<4?1.3f:kind==6?5:3;
         transform.localScale=Vector3.one*(size/Mathf.Max(sprite.bounds.size.x,sprite.bounds.size.y));
+        if(game.fishPixelMaterial!=null){var pixels=gameObject.AddComponent<FishPixelStyle>();pixels.pixelMaterial=game.fishPixelMaterial;pixels.referenceBodyWidth=sprite.bounds.size.x;pixels.Refresh(true);}
         visual.color=kind==1?new Color(1,.62f,.4f):kind==4?new Color(1,.65f,.8f):kind==5?new Color(.7f,.75f,1):Color.white;
         heading=Random.insideUnitCircle.normalized;nextAttack=Time.time+2;
-        if(kind==1)
+        if(kind==1&&game.fishPixelMaterial==null)
         {
             crabMaterial=new Material(Shader.Find("Sprites/Default"));float unit=1/transform.localScale.x;
             for(int side=-1;side<=1;side+=2)for(int leg=0;leg<3;leg++)
@@ -79,7 +80,7 @@ public class RegrowthEnemy : MonoBehaviour
     bool Move(Vector2 step)
     {
         float radius=kind==6?1.3f:kind>=4?.7f:.35f;
-        var hit=Physics2D.CircleCast(transform.position,radius,step.normalized,step.magnitude,1<<8);
+        var hit=Physics2D.CircleCast(transform.position,radius,step.normalized,step.magnitude,game.terrainLayers);
         if(hit.collider!=null)return false;
         Vector2 target=(Vector2)transform.position+step;
         if(!game.world.Contains(target))return false;
@@ -108,5 +109,5 @@ public class RegrowthBubble : MonoBehaviour
 {
     RegrowthGame game;Vector2 direction;float expires;CircleCollider2D bodyCollider;
     public void Initialize(RegrowthGame owner,Vector2 move){game=owner;direction=move;expires=Time.time+5;gameObject.AddComponent<RegrowthEffect>().Initialize(new Color(.8f,.4f,1),.38f,5);bodyCollider=gameObject.AddComponent<CircleCollider2D>();bodyCollider.radius=.38f;bodyCollider.isTrigger=true;}
-    void Update(){if(Time.timeScale==0)return;transform.position+=(Vector3)(direction*6*Time.deltaTime);if(RegrowthContact.Touching(bodyCollider,game.BodyCollider)){game.Damage(game.tuning.bossDamage);Destroy(gameObject);}else if(Time.time>expires||Physics2D.OverlapCircle(transform.position,.3f,1<<8)!=null)Destroy(gameObject);}
+    void Update(){if(Time.timeScale==0)return;transform.position+=(Vector3)(direction*6*Time.deltaTime);if(RegrowthContact.Touching(bodyCollider,game.BodyCollider)){game.Damage(game.tuning.bossDamage);Destroy(gameObject);}else if(Time.time>expires||Physics2D.OverlapCircle(transform.position,.3f,game.terrainLayers)!=null)Destroy(gameObject);}
 }

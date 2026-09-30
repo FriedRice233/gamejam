@@ -58,6 +58,7 @@ GameObject:
   - component: {fileID: 6564484513504788436}
   - component: {fileID: 6564484514879330601}
   - component: {fileID: 6564484513504788459}
+  - component: {fileID: 4427745538551271143}
   m_Layer: 0
   m_Name: Melvin Tail
   m_TagString: Untagged
@@ -86,7 +87,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6564484513504788458}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -99,7 +100,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 2a93dbda0329cab4e8481bd5e4104557, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -172,6 +173,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!114 &4427745538551271143
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6564484513504788458}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5887234fb45e92341b073a499318ce97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pixelMaterial: {fileID: 2100000, guid: 2a93dbda0329cab4e8481bd5e4104557, type: 2}
+  pixelsPerWorldUnit: 32
+  referenceBodyWidth: 1.08
 --- !u!1 &6564484513617840082
 GameObject:
   m_ObjectHideFlags: 0
@@ -184,6 +200,7 @@ GameObject:
   - component: {fileID: 6564484513617840092}
   - component: {fileID: 6564484514771737327}
   - component: {fileID: 6564484513617840083}
+  - component: {fileID: 1266391428299703100}
   m_Layer: 0
   m_Name: Melvin Head
   m_TagString: Untagged
@@ -225,7 +242,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 2a93dbda0329cab4e8481bd5e4104557, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -246,7 +263,7 @@ SpriteRenderer:
   m_SortingLayerID: 676446109
   m_SortingLayer: 2
   m_SortingOrder: 1
-  m_Sprite: {fileID: 5306019081966235123, guid: c1dbab68c087736409431354c9c427e0,
+  m_Sprite: {fileID: -6223759553095934305, guid: 81980789e046e114eb9c319fa9bcde33,
     type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -298,6 +315,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!114 &1266391428299703100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6564484513617840082}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5887234fb45e92341b073a499318ce97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pixelMaterial: {fileID: 2100000, guid: 2a93dbda0329cab4e8481bd5e4104557, type: 2}
+  pixelsPerWorldUnit: 32
+  referenceBodyWidth: 1.8410556
 --- !u!1 &6564484515343622378
 GameObject:
   m_ObjectHideFlags: 0

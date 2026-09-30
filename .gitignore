@@ -72,3 +72,19 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Local art-session recovery copies and downloaded source archives.
+# Keep input atlases, import manifests, source credits and review reports.
+/ArtDirection/**/downloads/
+/ArtDirection/**/originals/**
+/ArtDirection/**/before/
+/ArtDirection/**/before-*/
+/ArtDirection/**/*.before.*
+/ArtDirection/**/inspection-*.unity
+/ArtDirection/**/inspection-*.unity.meta
+
+# BackgroundArtSetup.Install explicitly reads this original source image.
+!/ArtDirection/background-redesign-v01/originals/
+!/ArtDirection/background-redesign-v01/originals/Assets/
+!/ArtDirection/background-redesign-v01/originals/Assets/Textures/
+!/ArtDirection/background-redesign-v01/originals/Assets/Textures/Level 1 Bg.png

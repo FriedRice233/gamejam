@@ -1,0 +1,37 @@
+Unified fish pixels - 2026-09-30T09:18:16.6711994Z
+Assets/Graphics/Burg.png: 36 frames; identities retained; body width=2.530
+Assets/Graphics/MarineLife/Hermit-Crab.png: 8 frames; identities retained; body width=1.275
+Assets/Graphics/MarineLife/Scallop.png: 8 frames; identities retained; body width=1.275
+Assets/Graphics/MarineLife/Shrimp.png: 8 frames; identities retained; body width=1.275
+Assets/Graphics/Shadow Poppu.png: 30 frames; identities retained; body width=2.588
+Assets/Graphics/Split/Melvin Face.png: 12 frames; identities retained; body width=1.470
+Assets/Graphics/Split/Melvin Tail.png: 30 frames; identities retained; body width=1.080
+Assets/Graphics/Whole/2.0.png: 6 frames; identities retained; body width=5.300
+Assets/Graphics/Whole/Big Al Electricity.png: 3 frames; identities retained; body width=2.030
+Assets/Graphics/Whole/Big Al.png: 30 frames; identities retained; body width=5.330
+Assets/Graphics/Whole/Crab.png: 30 frames; identities retained; body width=2.098
+Assets/Graphics/Whole/Funguy.png: 5 frames; identities retained; body width=2.560
+Assets/Graphics/Whole/Melvin Orange.png: 36 frames; identities retained; body width=1.841
+Assets/Graphics/Whole/Neel.png: 18 frames; identities retained; body width=5.190
+Assets/Graphics/Whole/Pakora.png: 30 frames; identities retained; body width=4.870
+Assets/Graphics/Whole/Phillip.png: 30 frames; identities retained; body width=1.769
+Assets/Graphics/Whole/Poppy.png: 45 frames; identities retained; body width=2.391
+PREFAB Assets/Prefabs/2.0.prefab: 1 renderers
+PREFAB Assets/Prefabs/Big Al.prefab: 1 renderers
+PREFAB Assets/Prefabs/Burg.prefab: 1 renderers
+PREFAB Assets/Prefabs/Crab Art Preview.prefab: 1 renderers
+PREFAB Assets/Prefabs/Crab.prefab: 1 renderers
+PREFAB Assets/Prefabs/MarineLife/Hermit-Crab.prefab: 1 renderers
+PREFAB Assets/Prefabs/MarineLife/Scallop.prefab: 1 renderers
+PREFAB Assets/Prefabs/MarineLife/Shrimp.prefab: 1 renderers
+PREFAB Assets/Prefabs/Melvin.prefab: 2 renderers
+PREFAB Assets/Prefabs/Neel.prefab: 1 renderers
+PREFAB Assets/Prefabs/Pakora.prefab: 1 renderers
+PREFAB Assets/Prefabs/Phillip.prefab: 1 renderers
+PREFAB Assets/Prefabs/Poppy.prefab: 1 renderers
+PREFAB Assets/Prefabs/Shadow Poppy (Small Fish) (1).prefab: 1 renderers
+PREFAB Assets/Prefabs/StoryDistanceFish.prefab: 1 renderers
+SCENE Assets/Scenes/Level 1.unity: 31 renderers, including inactive actors
+SCENE Assets/Scenes/Test.unity: 3 renderers, including inactive actors
+Prefab assets=15; prefab sprite renderers=16
+All source PNG bytes, animation clips, movement scripts, renderer enabled state, tint, transform and colliders retained.

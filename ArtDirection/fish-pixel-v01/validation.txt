@@ -1,0 +1,77 @@
+Fish pixel art validation - 2026-09-30T09:23:41.5662473Z
+PASS: Shared material uses the fish pixel shader
+PASS: Assets/Prefabs/2.0.prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/Big Al.prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/Burg.prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/Crab Art Preview.prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/Crab.prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/MarineLife/Hermit-Crab.prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/MarineLife/Scallop.prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/MarineLife/Shrimp.prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/Melvin.prefab: 2 creature renderers covered
+PASS: Assets/Prefabs/Neel.prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/Pakora.prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/Phillip.prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/Poppy.prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/Shadow Poppy (Small Fish) (1).prefab: 1 creature renderers covered
+PASS: Assets/Prefabs/StoryDistanceFish.prefab: 1 creature renderers covered
+PASS: Legacy fish, shadow fish, marine life and disabled tail: 15 prefabs / 16 renderers
+PASS: Melvin keeps one visible full-body head and a disabled tail
+PASS: Assets/Graphics/Burg.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Burg.png: 36 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Burg.png: original PNG bytes preserved
+PASS: Assets/Graphics/MarineLife/Hermit-Crab.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/MarineLife/Hermit-Crab.png: 8 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/MarineLife/Hermit-Crab.png: original PNG bytes preserved
+PASS: Assets/Graphics/MarineLife/Scallop.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/MarineLife/Scallop.png: 8 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/MarineLife/Scallop.png: original PNG bytes preserved
+PASS: Assets/Graphics/MarineLife/Shrimp.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/MarineLife/Shrimp.png: 8 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/MarineLife/Shrimp.png: original PNG bytes preserved
+PASS: Assets/Graphics/Shadow Poppu.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Shadow Poppu.png: 30 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Shadow Poppu.png: original PNG bytes preserved
+PASS: Assets/Graphics/Split/Melvin Face.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Split/Melvin Face.png: 12 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Split/Melvin Face.png: original PNG bytes preserved
+PASS: Assets/Graphics/Split/Melvin Tail.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Split/Melvin Tail.png: 30 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Split/Melvin Tail.png: original PNG bytes preserved
+PASS: Assets/Graphics/Whole/2.0.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Whole/2.0.png: 6 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Whole/2.0.png: original PNG bytes preserved
+PASS: Assets/Graphics/Whole/Big Al Electricity.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Whole/Big Al Electricity.png: 3 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Whole/Big Al Electricity.png: original PNG bytes preserved
+PASS: Assets/Graphics/Whole/Big Al.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Whole/Big Al.png: 30 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Whole/Big Al.png: original PNG bytes preserved
+PASS: Assets/Graphics/Whole/Crab.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Whole/Crab.png: 30 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Whole/Crab.png: original PNG bytes preserved
+PASS: Assets/Graphics/Whole/Funguy.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Whole/Funguy.png: 5 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Whole/Funguy.png: original PNG bytes preserved
+PASS: Assets/Graphics/Whole/Melvin Orange.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Whole/Melvin Orange.png: 36 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Whole/Melvin Orange.png: original PNG bytes preserved
+PASS: Assets/Graphics/Whole/Neel.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Whole/Neel.png: 18 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Whole/Neel.png: original PNG bytes preserved
+PASS: Assets/Graphics/Whole/Pakora.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Whole/Pakora.png: 30 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Whole/Pakora.png: original PNG bytes preserved
+PASS: Assets/Graphics/Whole/Phillip.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Whole/Phillip.png: 30 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Whole/Phillip.png: original PNG bytes preserved
+PASS: Assets/Graphics/Whole/Poppy.png: Point, no mipmaps, FullRect, uncompressed
+PASS: Assets/Graphics/Whole/Poppy.png: 45 frames x 2 scales; correct frame UVs, stable grid, unchanged tint/alpha/flip/transform/MPB
+PASS: Assets/Graphics/Whole/Poppy.png: original PNG bytes preserved
+PASS: 81 original clips / 370 existing sprite keys remain valid
+CHECKED: 17 atlases / 365 sprites.
+PASS: GPU baseline has an isolated visible fish: 13999 opaque pixels
+PASS: GPU flipX mirrors the fish silhouette: mismatched pixels=0
+PASS: GPU alpha-zero death leaves no opaque block or color residue: pixels=0
+Only isolated preview SpriteRenderer and Camera were instantiated; gameplay did not run.
+RESULT: PASS

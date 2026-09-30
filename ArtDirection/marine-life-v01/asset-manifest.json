@@ -1,0 +1,122 @@
+[
+  {
+    "Path": "Assets\\Graphics\\MarineLife\\Hermit-Crab.png",
+    "SHA256": "AF1B03FCA564BC5A191F8F03759B5DE4062AC9E13D6892B144426C133B4E81D7"
+  },
+  {
+    "Path": "Assets\\Graphics\\MarineLife\\Hermit-Crab.png.meta",
+    "SHA256": "8454BD658E652D44A2E8FB76CFAB376570A40F582CAE92393291A91D5C93F09D"
+  },
+  {
+    "Path": "Assets\\Graphics\\MarineLife\\Scallop.png",
+    "SHA256": "B0DEF299DD60B5B30C1A60EA91A0CDC451609924D43A45043737823A43BB3B86"
+  },
+  {
+    "Path": "Assets\\Graphics\\MarineLife\\Scallop.png.meta",
+    "SHA256": "72C51129994C3432EAB3D63B62079AD9DD20321E0709DD716CCF818CFFBA2936"
+  },
+  {
+    "Path": "Assets\\Graphics\\MarineLife\\Shrimp.png",
+    "SHA256": "7EC61B8947D5939BA5CCCA2D0E10E12FE79D99AE9A2049598E98C743CE0D4ECC"
+  },
+  {
+    "Path": "Assets\\Graphics\\MarineLife\\Shrimp.png.meta",
+    "SHA256": "E14AA454C0DA785B27EBD174700E7FE74EDA9CB119ECBDD960781F6E4BEAC6D6"
+  },
+  {
+    "Path": "Assets\\Prefabs\\MarineLife\\Hermit-Crab.prefab",
+    "SHA256": "A577B8E4B71F8873398FD15F0E1788767155065D7DE636EF15DA2F260703608E"
+  },
+  {
+    "Path": "Assets\\Prefabs\\MarineLife\\Hermit-Crab.prefab.meta",
+    "SHA256": "4BC35D683A7AF425CEB8E9B241F325EE6D776CDEA958A16B7BEA1A310B231DD3"
+  },
+  {
+    "Path": "Assets\\Prefabs\\MarineLife\\Scallop.prefab",
+    "SHA256": "74F021E5F4E2DEED477A4B592376A98699454A77E4BFEB7D1D03F59BF3CDE336"
+  },
+  {
+    "Path": "Assets\\Prefabs\\MarineLife\\Scallop.prefab.meta",
+    "SHA256": "1593F3CB63ECB33A6EE2CED59D958ACDD8C6881FA4E5CC42D8D3E5F4CA1DB753"
+  },
+  {
+    "Path": "Assets\\Prefabs\\MarineLife\\Shrimp.prefab",
+    "SHA256": "679A2247AD6DBD0B9B046FE68B43BE3BD55FC0766D78EE61507815AC8EE298A1"
+  },
+  {
+    "Path": "Assets\\Prefabs\\MarineLife\\Shrimp.prefab.meta",
+    "SHA256": "816F930256D4379C173790B0219F5E864BA166E6DFA4C1D0AA965FACDD4FE2F0"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Hermit-Crab Left.anim",
+    "SHA256": "2C5772D77DE6576FFF8603F1845CC995B15CB79873E1B8E020DC1613E189DA2B"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Hermit-Crab Left.anim.meta",
+    "SHA256": "FEAF2A76425F5FFD324D0A2A6FA86D78EDFBE66C56981C69D9DE7FC75A51FD08"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Hermit-Crab Right.anim",
+    "SHA256": "7B5422650C8F8B30E6E87D901BD39BCF4F76285F0492A1C08BC5A91A53D16E04"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Hermit-Crab Right.anim.meta",
+    "SHA256": "49799B0BFBD4CE84FB31E654F507BCDBBF53FCD33E72D3739F57EA3D6E8FFABE"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Hermit-Crab.controller",
+    "SHA256": "17FDF3F454FFBDF36336019B46DB77130471A20D388A8188CD46E8A3854FE461"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Hermit-Crab.controller.meta",
+    "SHA256": "F57313180FA404D96D873534CDE9DB1FC9D7810D262C62B0EA3B4869F74B3B70"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Scallop Left.anim",
+    "SHA256": "1A6BCFD31DAD75B07220A2027B4AF701D4E3AB018606123C33DF49DFAB81E26D"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Scallop Left.anim.meta",
+    "SHA256": "C4E2DF4AAEF3BE05E34119F84DEF8ABCCC3C53776E787284EB278F792FC452FD"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Scallop Right.anim",
+    "SHA256": "F31D630E43051BD8E1D44CC9BC202E2B50614476DD494D9011F09710AD36B0F7"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Scallop Right.anim.meta",
+    "SHA256": "0F0CFB6CAEA4E539950CEBA32061BE387A90753965431C92186877BA92960B59"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Scallop.controller",
+    "SHA256": "AD5E753B0CE79B0EF74C7AFE7005205509EF71140B543A553402B4226DCEEA4F"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Scallop.controller.meta",
+    "SHA256": "2EA9C5374C064BD593D43538D8913DFF24793EC44A0021579BC9E5CD84B55BA1"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Shrimp Left.anim",
+    "SHA256": "C6ED00A7E32393652706FBA5E30ABB6CCDF7D960501BAC4C0D97886C219556CE"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Shrimp Left.anim.meta",
+    "SHA256": "EBF8BB47CCDD2043C7DA03DD8DFAF3762A979D02DDEC0C36F522DCB42E4A7C8D"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Shrimp Right.anim",
+    "SHA256": "256DAB6CA645B013C9C1F6A93E77B11EFD9DD48F6D5D1EFDD2C5B8881A1F9754"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Shrimp Right.anim.meta",
+    "SHA256": "20AE778808AD70E468F2768B0054E4843723C087AC5D22B71B1DD2FE0BCEF226"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Shrimp.controller",
+    "SHA256": "1DF1D32A37FD21B11B5A881433EAB54EAC289FA46A13C573BE6554035E850528"
+  },
+  {
+    "Path": "Assets\\Animations\\MarineLife\\Shrimp.controller.meta",
+    "SHA256": "8A8D8CD359622D151BB327EFBF2E91DE726E7A349091A35CEBCEBDACF18908C4"
+  }
+]

@@ -8,13 +8,6 @@ public class FindEatable : MonoBehaviour
 {
     public Transform player;
     public Animator headAnimator;
-    // Start is called before the first frame update
-    void Start()
-    {
-
-    }
-
-    // Update is called once per frame
     void Update()
     {
         FindClosestEatable();
@@ -22,27 +15,24 @@ public class FindEatable : MonoBehaviour
 
     void FindClosestEatable()
     {
-        float distanceToClosestEatable = Mathf.Infinity;
-        Eatable closestEatable = null;
-        Eatable[] allEatables = GameObject.FindObjectsOfType<Eatable>(); 
+        if (headAnimator == null)
+            return;
+
+        Vector3 origin = player != null ? player.position : transform.position;
+        bool canBite = false;
+        Eatable[] allEatables = GameObject.FindObjectsOfType<Eatable>();
 
         foreach (Eatable currentEatable in allEatables)
         {
-            float distanceToEatable = (currentEatable.transform.position - this.transform.position).sqrMagnitude;
-            if(distanceToEatable < distanceToClosestEatable)
+            if (currentEatable == null)
+                continue;
+            if ((currentEatable.transform.position - origin).sqrMagnitude <= 1f)
             {
-                distanceToClosestEatable = distanceToEatable;
-                closestEatable = currentEatable;
-
+                canBite = true;
+                break;
             }
         }
-            if (Vector3.Distance(player.transform.position, closestEatable.transform.position) <= 1f){
-            headAnimator.SetBool("Bite", true);
-        }
-        if (Vector3.Distance(player.transform.position, closestEatable.transform.position) > 1f){
-            headAnimator.SetBool("Bite", false);
-        }
-        
-
+        // This component owns Bite, including the case where no prey remain.
+        headAnimator.SetBool("Bite", canBite);
     }
 }

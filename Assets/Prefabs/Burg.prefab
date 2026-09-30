@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 1357043736752988884}
   - component: {fileID: 1357043736752988883}
   - component: {fileID: 1357043736752988882}
+  - component: {fileID: 4597482076509909027}
   m_Layer: 0
   m_Name: Burg (Medium)
   m_TagString: Medium
@@ -57,7 +58,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 2a93dbda0329cab4e8481bd5e4104557, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -293,6 +294,21 @@ MonoBehaviour:
   harmless: 0
   maxSize: 1.1
   minSize: 0.7
+--- !u!114 &4597482076509909027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357043736752988880}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5887234fb45e92341b073a499318ce97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pixelMaterial: {fileID: 2100000, guid: 2a93dbda0329cab4e8481bd5e4104557, type: 2}
+  pixelsPerWorldUnit: 32
+  referenceBodyWidth: 2.53
 --- !u!1 &1357043737452483870
 GameObject:
   m_ObjectHideFlags: 0

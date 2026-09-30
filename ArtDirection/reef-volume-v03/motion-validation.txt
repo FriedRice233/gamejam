@@ -1,0 +1,26 @@
+Fish motion stability - 2026-09-30T08:48:44.4862330Z
+PASS: One roaming controller and interpolated physics rendering
+PASS: 60 steps crossing the old 2.5-unit threshold retain escape direction; reversals=0
+PASS: Escape ends beyond 3.6 units after minimum hold
+WALL fixture: body=(0.00000, 0.00000); transform=(1.90090, -0.00058, 0.00000); velocity=(1.00000, 0.00000); bounds=Center: (0.0, 0.0, 0.0), Extents: (0.4, 0.4, 0.0); cast hits=1; first distance=0.04500
+PASS: Wall fixture is within the actual collider cast range
+WALL step 0: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000; blockedUntil=20.35000
+WALL step 1: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 2: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 3: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 4: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 5: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 6: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 7: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 8: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 9: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 10: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 11: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 12: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 13: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+WALL step 14: body=(0.00000, 0.00000); velocity=(0.00000, 0.00000); retry=20.35000
+PASS: Wall blocking stops residual velocity and waits before replanning
+PASS: Near-vertical direction noise does not flip left/right sprites
+PASS: Damage keeps the existing knockback impulse for 0.2 seconds
+Real gameplay scene was neither advanced nor modified.
+RESULT: PASS

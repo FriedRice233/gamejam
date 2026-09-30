@@ -13,9 +13,15 @@ public class RegrowthGame : MonoBehaviour
     public Camera gameCamera;
     public Collider2D BodyCollider { get; private set; }
     public Rect world = new Rect(-35, -45, 70, 65);
+    public LayerMask terrainLayers=1<<8;
+    public Material fishPixelMaterial;
+    public bool allowMapOverview;
+    public bool MapOverview { get; private set; }
+    float playCameraSize;
     [Header("Scene layout")]
     public Rect shallowSpawnArea = new Rect(-29,-5,58,21);
     public Rect[] shallowSpawnZones=new Rect[0];
+    public Vector2[] shallowSpawnPoints=new Vector2[0],deepSpawnPoints=new Vector2[0];
     public Rect deepSpawnArea = new Rect(-29,-38,58,20);
     public float deepBoundaryY=-12;
     public Vector2 chargeElitePosition=new Vector2(-21,-22), slowElitePosition=new Vector2(23,-18), bossPosition=new Vector2(13,-35);
@@ -64,6 +70,7 @@ public class RegrowthGame : MonoBehaviour
     void Awake()
     {
         Time.timeScale=1;Phase=RegrowthPhase.Playing;UnlockedCount=4;Health=12;
+        playCameraSize=gameCamera.orthographicSize;
         for(int i=0;i<4;i++){unlocked[i]=true;intact[i]=true;regrewAt[i]=-10;}
         body=actor.GetComponent<SpriteRenderer>();body.sprite=bodySprite;
         BodyCollider=RegrowthContact.AddBody(body);
@@ -88,6 +95,8 @@ public class RegrowthGame : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.Tab))ToggleMenu();
         if(Input.GetKeyDown(KeyCode.Escape)&&MenuOpen)ToggleMenu();
         if(MenuOpen||PendingUpgrades>0)return;
+        if(allowMapOverview&&Input.GetKeyDown(KeyCode.M))MapOverview=!MapOverview;
+        if(Input.GetKeyDown(KeyCode.F))MapOverview=false;
         Vector2 movement=new Vector2(Input.GetAxisRaw("Horizontal"),Input.GetAxisRaw("Vertical")).normalized;
         if(movement.sqrMagnitude>.01f)facing=movement;
         float speed=tuning.swimSpeed*(Has(3)?1.25f:1)*(1+speedBonus)*(Time.time<fastWaterUntil?1.4f:1);
@@ -109,7 +118,7 @@ public class RegrowthGame : MonoBehaviour
     public void MoveActor(Vector2 delta)
     {
         Vector2 pos=actor.position;
-        var hit=Physics2D.CircleCast(pos,.42f,delta.normalized,delta.magnitude,1<<8);
+        var hit=Physics2D.CircleCast(pos,.42f,delta.normalized,delta.magnitude,terrainLayers);
         if(hit.collider!=null)delta=delta.normalized*Mathf.Max(0,hit.distance-.05f);
         pos+=delta;pos.x=Mathf.Clamp(pos.x,world.xMin+.8f,world.xMax-.8f);pos.y=Mathf.Clamp(pos.y,world.yMin+.8f,world.yMax-.8f);
         actor.position=new Vector3(pos.x,pos.y,0);
@@ -128,6 +137,8 @@ public class RegrowthGame : MonoBehaviour
             for(int j=0;j<9;j++){float t=j/8f;arms[i].SetPosition(j,new Vector3(Mathf.Cos(a)*(.18f+t*.9f*length)+Mathf.Sin(t*6+Time.time*3+i)*.12f*t*length,-.25f+Mathf.Sin(a)*t*1.1f*length,0));}
             arms[i].startColor=intact[i]?new Color(.4f,.82f,.98f):new Color(.36f,.32f,.45f);
         }
+        gameCamera.orthographicSize=MapOverview?Mathf.Max(world.height*.5f,world.width*.5f/gameCamera.aspect):playCameraSize;
+        if(MapOverview){gameCamera.transform.position=new Vector3(world.center.x,world.center.y,-10);return;}
         float h=gameCamera.orthographicSize,w=h*gameCamera.aspect;
         Vector3 target=new Vector3(Mathf.Clamp(actor.position.x,world.xMin+w,world.xMax-w),Mathf.Clamp(actor.position.y,world.yMin+h,world.yMax-h),-10);
         gameCamera.transform.position=Vector3.Lerp(gameCamera.transform.position,target,1-Mathf.Exp(-8*Time.unscaledDeltaTime));
@@ -242,8 +253,9 @@ public class RegrowthGame : MonoBehaviour
         if(!deep&&shallowSpawnZones!=null&&shallowSpawnZones.Length>0)area=shallowSpawnZones[Random.Range(0,shallowSpawnZones.Length)];
         for(int attempt=0;attempt<100;attempt++)
         {
-            Vector2 pos=new Vector2(Random.Range(area.xMin,area.xMax),Random.Range(area.yMin,area.yMax));
-            if(Vector2.Distance(pos,actor.position)<4||Physics2D.OverlapCircle(pos,.7f,1<<8)!=null)continue;
+            Vector2[] points=deep?deepSpawnPoints:shallowSpawnPoints;
+            Vector2 pos=points!=null&&points.Length>0?points[Random.Range(0,points.Length)]:new Vector2(Random.Range(area.xMin,area.xMax),Random.Range(area.yMin,area.yMax));
+            if(Vector2.Distance(pos,actor.position)<4||Physics2D.OverlapCircle(pos,.7f,terrainLayers)!=null)continue;
             SpawnEnemy(kind,pos);return;
         }
     }

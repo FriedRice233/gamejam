@@ -1,0 +1,861 @@
+fileFormatVersion: 2
+guid: f8bc3052861bb044a9cef4275292a385
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2104901783972924173
+    second: Crab_0
+  - first:
+      213: -2737054537425604709
+    second: Crab_1
+  - first:
+      213: 5341608183224508309
+    second: Crab_2
+  - first:
+      213: 8921867162773266863
+    second: Crab_3
+  - first:
+      213: -7278780791788454882
+    second: Crab_4
+  - first:
+      213: -7057093182316294559
+    second: Crab_5
+  - first:
+      213: -486509110086767270
+    second: Crab_6
+  - first:
+      213: -6577167406303223293
+    second: Crab_7
+  - first:
+      213: -4843007535237107014
+    second: Crab_8
+  - first:
+      213: -4801257169817529936
+    second: Crab_9
+  - first:
+      213: 1359751495500467610
+    second: Crab_10
+  - first:
+      213: -7551686913254325265
+    second: Crab_11
+  - first:
+      213: 6351893821351045289
+    second: Crab_12
+  - first:
+      213: -8489108037860424651
+    second: Crab_13
+  - first:
+      213: -1442149675877924610
+    second: Crab_14
+  - first:
+      213: -5459577585596903479
+    second: Crab_15
+  - first:
+      213: -8735965980207367755
+    second: Crab_16
+  - first:
+      213: 84121984230512333
+    second: Crab_17
+  - first:
+      213: 2329725405231110820
+    second: Crab_18
+  - first:
+      213: 2838011586424253973
+    second: Crab_19
+  - first:
+      213: 1593800277013463845
+    second: Crab_20
+  - first:
+      213: -4870825037305763794
+    second: Crab_21
+  - first:
+      213: -1185695785172664217
+    second: Crab_22
+  - first:
+      213: -5392718749586789720
+    second: Crab_23
+  - first:
+      213: -4173890543637684042
+    second: Crab_24
+  - first:
+      213: -621904841793704558
+    second: Crab_25
+  - first:
+      213: -7290922137896290887
+    second: Crab_26
+  - first:
+      213: -8687874623416965154
+    second: Crab_27
+  - first:
+      213: 6870040236455755771
+    second: Crab_28
+  - first:
+      213: -5119709550329387392
+    second: Crab_29
+  externalObjects: {}
+  serializedVersion: 12
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 104.38596
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  cookieLightType: 1
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Crab_0
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 934
+        width: 204
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0bcac0350d163d10800000000000000
+      internalID: 2104901783972924173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_1
+      rect:
+        serializedVersion: 2
+        x: 330
+        y: 934
+        width: 204
+        height: 174
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f20e55667040ad0800000000000000
+      internalID: -2737054537425604709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_2
+      rect:
+        serializedVersion: 2
+        x: 591
+        y: 932
+        width: 208
+        height: 173
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f9a627754312a40800000000000000
+      internalID: 5341608183224508309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_3
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 932
+        width: 211
+        height: 176
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa1a25a1ae6d0db70800000000000000
+      internalID: 8921867162773266863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_4
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 934
+        width: 208
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1c338b3f639cfa90800000000000000
+      internalID: -7278780791788454882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_5
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 760
+        width: 202
+        height: 159
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16ec439042b201e90800000000000000
+      internalID: -7057093182316294559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_6
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 760
+        width: 205
+        height: 165
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5d6941ca829f39f0800000000000000
+      internalID: -486509110086767270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_7
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 758
+        width: 210
+        height: 167
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 302e40f571539b4a0800000000000000
+      internalID: -6577167406303223293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_8
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 757
+        width: 210
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab2f6a95e4e2accb0800000000000000
+      internalID: -4843007535237107014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_9
+      rect:
+        serializedVersion: 2
+        x: 1111
+        y: 760
+        width: 207
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b19abdca028e5db0800000000000000
+      internalID: -4801257169817529936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_10
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 586
+        width: 206
+        height: 159
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9d8c18e7ceced210800000000000000
+      internalID: 1359751495500467610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_11
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 584
+        width: 219
+        height: 161
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe3828053c4033790800000000000000
+      internalID: -7551686913254325265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_12
+      rect:
+        serializedVersion: 2
+        x: 597
+        y: 584
+        width: 210
+        height: 164
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a8a0a8d6c5762850800000000000000
+      internalID: 6351893821351045289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_13
+      rect:
+        serializedVersion: 2
+        x: 862
+        y: 584
+        width: 209
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5348a6f7731a03a80800000000000000
+      internalID: -8489108037860424651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_14
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 587
+        width: 203
+        height: 158
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef00a58b2847cfbe0800000000000000
+      internalID: -1442149675877924610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_15
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 402
+        width: 200
+        height: 174
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cfcfcaac1fab34b0800000000000000
+      internalID: -5459577585596903479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_16
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 403
+        width: 211
+        height: 154
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b9b7d3e93d93c680800000000000000
+      internalID: -8735965980207367755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_17
+      rect:
+        serializedVersion: 2
+        x: 586
+        y: 403
+        width: 225
+        height: 163
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc65cdbbf7cda2100800000000000000
+      internalID: 84121984230512333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_18
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 408
+        width: 204
+        height: 157
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aad003a9e8d45020800000000000000
+      internalID: 2329725405231110820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_19
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 404
+        width: 199
+        height: 169
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ea24d5084a26720800000000000000
+      internalID: 2838011586424253973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_20
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 220
+        width: 193
+        height: 171
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5238e4a58e05e1610800000000000000
+      internalID: 1593800277013463845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_21
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 224
+        width: 192
+        height: 162
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e28af407f6a576cb0800000000000000
+      internalID: -4870825037305763794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_22
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 220
+        width: 200
+        height: 171
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7600b1927ff8b8fe0800000000000000
+      internalID: -1185695785172664217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_23
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 225
+        width: 203
+        height: 166
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aa6a4d7ed63925b0800000000000000
+      internalID: -5392718749586789720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_24
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 227
+        width: 199
+        height: 160
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b02d1f2aac5316c0800000000000000
+      internalID: -4173890543637684042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_25
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 45
+        width: 193
+        height: 172
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29d6ac467dc8e57f0800000000000000
+      internalID: -621904841793704558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_26
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 44
+        width: 200
+        height: 175
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5f8adc1f071da90800000000000000
+      internalID: -7290922137896290887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_27
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 44
+        width: 199
+        height: 175
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed7e9127f087e6780800000000000000
+      internalID: -8687874623416965154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_28
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 44
+        width: 197
+        height: 175
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfff59e2239475f50800000000000000
+      internalID: 6870040236455755771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Crab_29
+      rect:
+        serializedVersion: 2
+        x: 1133
+        y: 44
+        width: 199
+        height: 175
+      alignment: 9
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08621731a4323f8b0800000000000000
+      internalID: -5119709550329387392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      Crab_0: 2104901783972924173
+      Crab_1: -2737054537425604709
+      Crab_10: 1359751495500467610
+      Crab_11: -7551686913254325265
+      Crab_12: 6351893821351045289
+      Crab_13: -8489108037860424651
+      Crab_14: -1442149675877924610
+      Crab_15: -5459577585596903479
+      Crab_16: -8735965980207367755
+      Crab_17: 84121984230512333
+      Crab_18: 2329725405231110820
+      Crab_19: 2838011586424253973
+      Crab_2: 5341608183224508309
+      Crab_20: 1593800277013463845
+      Crab_21: -4870825037305763794
+      Crab_22: -1185695785172664217
+      Crab_23: -5392718749586789720
+      Crab_24: -4173890543637684042
+      Crab_25: -621904841793704558
+      Crab_26: -7290922137896290887
+      Crab_27: -8687874623416965154
+      Crab_28: 6870040236455755771
+      Crab_29: -5119709550329387392
+      Crab_3: 8921867162773266863
+      Crab_4: -7278780791788454882
+      Crab_5: -7057093182316294559
+      Crab_6: -486509110086767270
+      Crab_7: -6577167406303223293
+      Crab_8: -4843007535237107014
+      Crab_9: -4801257169817529936
+  spritePackingTag: 
+  pSDRemoveMatte: 0
+  pSDShowRemoveMatteOption: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

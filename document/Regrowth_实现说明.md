@@ -1,17 +1,18 @@
 # 章鱼再生 MVP v0.5 实现说明
 
-当前入口为 `Assets/Scenes/Level.unity`，主菜单 PLAY 进入该场景。使用 Unity 2021.3.45f2。原来的 `Scenery`、`Tile Map Bound`、`Tile Map Design` 保持启用，原有瓦片、装饰及摆放不变。新增地图放在 `Regrowth Map Expansion`，继续使用原来的 Grid / Tilemap、岩石草地瓦片、石柱和珊瑚素材；新增玩法节点为 `Octopus` 和 `Regrowth Game`。旧角色、旧鱼 AI 和旧操作界面保留在场景中但停用，摄像机沿用原对象。`Level 1` 保留作为之前的玩法测试场景，重开会留在当前场景。
+当前入口为 `Assets/Scenes/Level.unity`，主菜单 PLAY 进入该场景。使用 Unity 2021.3.45f2、URP 12.1.15。已将 `场景` 分支的深海遗迹接入章鱼玩法：保留 `Reference Reef - Playable Ruins` 的地形、碰撞轮廓、装饰与景深效果，新增玩法节点为 `Octopus` 和 `Regrowth Game`。旧角色、旧鱼 AI 和旧操作界面保留但停用，摄像机沿用原对象。`Level 1` 保留对方的场景版本作为参考，正式游戏与重开均使用 `Level`。
 
-扩建地图边界为 x=-40～88、y=-68～28，y=-18 以下为深海。原遗迹保持完整，先向右上方游出，再沿 x≈33 的外围海沟下潜；右侧是新增浅海礁台，底部是深海遗迹与 Boss 海盆。原摄像机背景在运行时适配视野，并随下潜逐渐变暗。碰撞接入使用地形层 8，不改变原地形形状。
+地图沿用场景分支的边界 x=-20～84.5、y=-44.75～14.0625，y=-18 以下为深海。从 (0,0) 出生，沿遗迹水道向右下探索，两只精英位于 (21.5,-26.5)、(60,-29)，Boss 位于 (72,-39)。刷怪点从出生点可连通的水域中采样，避开地形；碰撞接入地形层 8 和 9，不改变原地形形状。
 
 ## 操作与流程
 
 - WASD 游动，空格向最后移动方向咬击。
+- M 切换全图视角，F 返回跟随视角。
 - H 横扫，J 冲刺；生长后解锁 K 墨雾、L 伪装。
 - TAB 打开或关闭触手界面，打开时暂停；鼠标选择固定槽位，查看效果、冷却与强化，或主动断离。
 - 每 20 经验生长一条触手，选择一次三选一强化；开局四条、12 生命，上限八条、24 生命。
 - 普通怪营养回复 1 生命、给予 5 经验；精英回复 3、给予 20。击杀掉落绿色营养，靠近自动吸取；体型较小的普通怪可直接吞食。
-- 从原遗迹右上方绕出，沿外围海沟进入深水区，挑战两只精英与巨口鱼。Boss 死亡获胜；完整触手少于四条失败；结算界面按 R 或点击按钮重开当前场景。
+- 沿遗迹水道进入深水区，挑战两只精英与巨口鱼。Boss 死亡获胜；完整触手少于四条失败；结算界面按 R 或点击按钮重开当前场景。
 
 ## 已接入的规则
 
@@ -27,9 +28,9 @@
 
 ## 数值与后续修改
 
-`Assets/Regrowth/LevelTuning.asset` 是 Level 的调参入口，包含伤害、敌人生命、游速、技能冷却和普通怪数量，扩建地图配置浅海 32 只、深海 20 只普通怪；Level 1 仍使用 `RegrowthTuning.asset`。刷怪范围、深海分界和精英 / Boss 出生点在场景的 `Regrowth Game` 上设置。文档未定的伤害采用**可修改的试玩占位值**：普通怪 1、冲锋精英 2、慢速精英与 Boss 3；不代表策划最终数值。
+`Assets/Regrowth/LevelTuning.asset` 是 Level 的调参入口，包含伤害、敌人生命、游速、技能冷却和普通怪数量，配置浅海 32 只、深海 20 只普通怪。刷怪点、深海分界和精英 / Boss 出生点在场景的 `Regrowth Game` 上设置；移动地形后需要重新生成可连通刷怪点。文档未定的伤害采用**可修改的试玩占位值**：普通怪 1、冲锋精英 2、慢速精英与 Boss 3；不代表策划最终数值。
 
-文档未指定三选一词条，本版暂用全局横扫伤害 +20%、游速 +10%、主动冷却 -10%（最多减半）。这些是全局强化，不给八个技能单独设等级。敌人使用现有鱼素材作占位，螃蟹附加程序绘制的腿；后续可替换 `Regrowth Game` 的 Fish Sprites。主体使用指定的 `Assets/Graphics/Split/章鱼.png`，裁切透明留白为 Sprite，原 PNG 内容不变。墨雾和其他残留使用程序绘制的区域效果。
+文档未指定三选一词条，本版暂用全局横扫伤害 +20%、游速 +10%、主动冷却 -10%（最多减半）。这些是全局强化，不给八个技能单独设等级。敌人接入场景分支的新鱼素材和像素材质，`IntegratedFish0～6.asset` 裁切有效帧并跳过透明空帧；后续可替换 `Regrowth Game` 的 Fish Sprites。主体使用指定的 `Assets/Graphics/Split/章鱼.png`，裁切透明留白为 Sprite，原 PNG 内容不变。墨雾和其他残留使用程序绘制的区域效果。
 
 代码分工：
 
@@ -41,10 +42,12 @@
 
 ## 验证
 
-独立项目副本 `.ocean-validation` 使用 Unity 2021.3.45f2 编译并进行 Play Mode 验证，测试入口 `RegrowthValidation.Run`，结果写入该副本的 `regrowth-validation.txt`。覆盖生命取整、失败不可复活、治疗与升级顺序、断肢和再生、八槽上限、残留清理、技能被动、冲刺无敌限制、精英冲锋、Boss 水泡、暂停、胜利与重开。原场景另备份在 `OceanValidation/Level1-before-regrowth.unity`。
+独立项目副本 `.ocean-validation` 使用 Unity 2021.3.45f2 编译并进行 Play Mode 验证，合并后的测试入口为 `RegrowthValidation.RunIntegrated`，结果写入该副本的 `regrowth-validation.txt`。覆盖生命取整、失败不可复活、治疗与升级顺序、断肢和再生、八槽上限、残留清理、技能被动、实体接触扣血、冲刺无敌限制、精英冲锋、Boss 水泡、暂停、胜利与重开。
 
-Windows 开发构建已成功生成。隐藏窗口自动截图返回黑帧，因此这些截图不作为 TAB 界面的视觉验收依据；需在 Unity Game 视图中进行最终手动排版和手感确认。
+此前 Windows 开发构建记录不代表本次合并的构建结果。TAB 的最终排版和操作手感仍需在 Unity Game 视图中确认。
 
-Level 迁移入口为 `RegrowthLevelMigration.Build`（只对未迁移的 Level 使用），通路检查入口为 `RegrowthLevelMigration.ValidateLayout`，运行检查入口为 `RegrowthValidation.RunLevel`。原 Level 备份为 `OceanValidation/Level-before-migration.unity`，校验报告与预览同样保存在 `OceanValidation`。
+本次场景整合入口为 `RegrowthSceneIntegration.Build`：从 `Level 1` 生成 `Level`，会覆盖 `Level`，仅在需要重新整合时执行。通路检查入口为 `RegrowthSceneIntegration.Validate`。旧 `RegrowthLevelMigration` / `RegrowthLevelBuilder` 为历史地图工具，不应对合并后的场景运行。合并前的完整玩法已保存为 Git 提交 `df7de29`，场景来源为 `eb8a385`。
+
+本次合并验证：56 项运行检查全部通过、运行时错误 0；原遗迹地形碰撞轮廓未改变，11,037 个水域采样格与出生点连通，两只精英和 Boss 均可到达。报告为 `OceanValidation/scene-merge-gameplay-validation.txt`，地图预览为 `OceanValidation/integrated-reef-overview.png`。这些本地校验产物不提交 Git。
 
 重新打开磁盘上的 Level 后运行。如果 Unity 当前仍显示旧场景，请先退出 Play Mode，再重新打开 Level；不要用旧内存场景覆盖新文件。

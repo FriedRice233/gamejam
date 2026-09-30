@@ -1,0 +1,12 @@
+Actual feeding collision verification - 2026-09-30T06:55:20.9890613Z
+Collision setup: player=Melvin, scriptEnabled=True, bodyType=Dynamic, tag=Player, position=(23.8, 9.4), shape=Center: (23.7, 9.4, 1.0), Extents: (0.3, 0.3, 0.0); food=(24.1, 9.4), shape=Center: (24.1, 9.3, 1.0), Extents: (0.5, 0.2, 0.0), immune=False; separation=-0.4005003; bodies simulated=True/True; collision ignored=False; layer ignored=False; shape count=1/1
+Physics stepped=True; food contacts=2
+Shrimp: consumed=True; spriteHidden=True; playerHealth=2.50 -> 2.55
+Collision setup: player=Melvin, scriptEnabled=True, bodyType=Dynamic, tag=Player, position=(23.8, 9.4), shape=Center: (23.7, 9.4, 1.0), Extents: (0.3, 0.3, 0.0); food=(24.1, 9.4), shape=Center: (24.1, 9.3, 1.0), Extents: (0.5, 0.4, 0.0), immune=False; separation=-0.4953117; bodies simulated=True/True; collision ignored=False; layer ignored=False; shape count=1/1
+Physics stepped=True; food contacts=2
+Hermit-Crab: consumed=True; spriteHidden=True; playerHealth=2.50 -> 2.55
+Collision setup: player=Melvin, scriptEnabled=True, bodyType=Dynamic, tag=Player, position=(23.8, 9.4), shape=Center: (23.7, 9.4, 1.0), Extents: (0.3, 0.3, 0.0); food=(24.1, 9.4), shape=Center: (24.1, 9.3, 1.0), Extents: (0.5, 0.4, 0.0), immune=False; separation=-0.4953117; bodies simulated=True/True; collision ignored=False; layer ignored=False; shape count=1/1
+Physics stepped=True; food contacts=2
+Scallop: consumed=True; spriteHidden=True; playerHealth=2.50 -> 2.55
+PASS: all three species are consumed through the real player collision callback and restore health.
+Restored original bodies, player health, animation flag and physics simulation; original food population preserved.

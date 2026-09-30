@@ -1,0 +1,54 @@
+Fish pixel shader preview - 2026-09-30T09:24:41.7538990Z
+Material: Assets/Textures/FishPixelArt/Unified fish pixels.mat
+Native Preview Scene camera renders. No prefab instantiation, Animator, movement, health or physics components.
+Reference body widths come from prefab styles; grid density matches a current scene actor where available, otherwise its prefab.
+Preview scaling compensates pixelsPerWorldUnit, enlarging the installed pixel cells instead of adding finer cells.
+contact-directions.png | Melvin / Right | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_2 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-directions.png | Melvin / Left | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_8 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-directions.png | Melvin / RightUp | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_14 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-directions.png | Melvin / LeftUp | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_20 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-directions.png | Melvin / RightDown | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_26 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-directions.png | Melvin / LeftDown | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_32 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-directions.png | Melvin bite / Right | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_5 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-directions.png | Melvin bite / Left | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_11 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-directions.png | Melvin bite / RightUp | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_17 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-directions.png | Melvin bite / LeftUp | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_23 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-directions.png | Melvin bite / RightDown | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_29 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-directions.png | Melvin bite / LeftDown | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_35 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-directions.png | Phillip / Right | Assets/Graphics/Whole/Phillip.png / Phillip_2 | body=1.769 | density source=current scene | native scale=0.400 | displayed body width~=144px
+contact-directions.png | Phillip / Left | Assets/Graphics/Whole/Phillip.png / Phillip_7 | body=1.769 | density source=current scene | native scale=0.400 | displayed body width~=144px
+contact-directions.png | Phillip / Right Up | Assets/Graphics/Whole/Phillip.png / Phillip_12 | body=1.769 | density source=current scene | native scale=0.400 | displayed body width~=144px
+contact-directions.png | Phillip / Left Up | Assets/Graphics/Whole/Phillip.png / Phillip_17 | body=1.769 | density source=current scene | native scale=0.400 | displayed body width~=144px
+contact-directions.png | Phillip / Right Down | Assets/Graphics/Whole/Phillip.png / Phillip_22 | body=1.769 | density source=current scene | native scale=0.400 | displayed body width~=144px
+contact-directions.png | Phillip / Left Down | Assets/Graphics/Whole/Phillip.png / Phillip_27 | body=1.769 | density source=current scene | native scale=0.400 | displayed body width~=144px
+contact-directions.png | Poppy / Right | Assets/Graphics/Whole/Poppy.png / Poppy_2 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-directions.png | Poppy / Left | Assets/Graphics/Whole/Poppy.png / Poppy_7 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-directions.png | Poppy / Right Up | Assets/Graphics/Whole/Poppy.png / Poppy_12 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-directions.png | Poppy / Left Up | Assets/Graphics/Whole/Poppy.png / Poppy_17 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-directions.png | Poppy / Right Down | Assets/Graphics/Whole/Poppy.png / Poppy_22 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-directions.png | Poppy / Left Down | Assets/Graphics/Whole/Poppy.png / Poppy_27 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+CAPTURE: ArtDirection/fish-pixel-v01/contact-directions.png (2000 x 1200)
+contact-species.png | Melvin | Assets/Graphics/Whole/Melvin Orange.png / Melvin Orange_0 | body=1.841 | density source=current scene | native scale=0.500 | displayed body width~=144px
+contact-species.png | Phillip | Assets/Graphics/Whole/Phillip.png / Phillip_5 | body=1.769 | density source=current scene | native scale=0.400 | displayed body width~=144px
+contact-species.png | Poppy | Assets/Graphics/Whole/Poppy.png / Poppy_7 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-species.png | Neel | Assets/Graphics/Whole/Neel.png / Neel_3 | body=5.190 | density source=Assets/Prefabs/Neel.prefab | native scale=0.400 | displayed body width~=144px
+contact-species.png | Pakora | Assets/Graphics/Whole/Pakora.png / Pakora_0 | body=4.870 | density source=Assets/Prefabs/Pakora.prefab | native scale=1.000 | displayed body width~=144px
+contact-species.png | Big Al | Assets/Graphics/Whole/Big Al.png / Big Al_0 | body=5.330 | density source=Assets/Prefabs/Big Al.prefab | native scale=1.500 | displayed body width~=144px
+contact-species.png | Burg | Assets/Graphics/Burg.png / Burg_0 | body=2.530 | density source=Assets/Prefabs/Burg.prefab | native scale=0.500 | displayed body width~=144px
+contact-species.png | 2.0 | Assets/Graphics/Whole/2.0.png / 2.0_0 | body=5.300 | density source=Assets/Prefabs/2.0.prefab | native scale=0.200 | displayed body width~=144px
+contact-species.png | Shadow Poppy | Assets/Graphics/Shadow Poppu.png / Shadow Poppu_0 | body=2.588 | density source=Assets/Prefabs/Shadow Poppy (Small Fish) (1).prefab | native scale=0.036 | displayed body width~=144px
+contact-species.png | Crab | Assets/Graphics/Whole/Crab.png / Crab_0 | body=2.098 | density source=current scene | native scale=0.650 | displayed body width~=144px
+CAPTURE: ArtDirection/fish-pixel-v01/contact-species.png (2000 x 1200)
+contact-turning.png | SpawnLeft / 1 | Assets/Graphics/Whole/Poppy.png / Poppy_30 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-turning.png | SpawnLeft / 2 | Assets/Graphics/Whole/Poppy.png / Poppy_31 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-turning.png | SpawnLeft / 3 | Assets/Graphics/Whole/Poppy.png / Poppy_32 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-turning.png | SpawnLeft / 4 | Assets/Graphics/Whole/Poppy.png / Poppy_34 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-turning.png | SpawnLeft / 5 | Assets/Graphics/Whole/Poppy.png / Poppy_34 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-turning.png | SpawnRight / 1 | Assets/Graphics/Whole/Poppy.png / Poppy_39 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-turning.png | SpawnRight / 2 | Assets/Graphics/Whole/Poppy.png / Poppy_38 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-turning.png | SpawnRight / 3 | Assets/Graphics/Whole/Poppy.png / Poppy_37 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-turning.png | SpawnRight / 4 | Assets/Graphics/Whole/Poppy.png / Poppy_35 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+contact-turning.png | SpawnRight / 5 | Assets/Graphics/Whole/Poppy.png / Poppy_35 | body=2.391 | density source=current scene | native scale=0.350 | displayed body width~=144px
+CAPTURE: ArtDirection/fish-pixel-v01/contact-turning.png (2000 x 1200)
+RESULT: CAPTURED - inspect eyes, hat brim, tails, alpha edges and frame isolation in the rendered sheets.
+PASS: Active gameplay scene, dirty flags and scene root identities remain unchanged.

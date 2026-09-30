@@ -1,0 +1,104 @@
+Reference reef runtime validation - 2026-09-30T08:18:47.3633077Z
+Scene: Assets/Scenes/Level 1.unity; runtime seconds=20.04
+Player collider shapes=1; actual terrain colliders=67
+PASS: Active reef swimmers found: 23
+PASS: Swimmer Shrimp Body [sibling 1] at (48.773, -18.092) / pixel(1100.4,514.5); clear of terrain
+PASS: Legacy roaming disabled for Shrimp Body
+PASS: Swimmer remains inside reef: Shrimp Body
+PASS: Swimmer Shrimp Body [sibling 1] at (6.654, 0.302) / pixel(426.5,220.2); clear of terrain
+PASS: Legacy roaming disabled for Shrimp Body
+PASS: Swimmer remains inside reef: Shrimp Body
+PASS: Swimmer Phillip (Small Fish) [sibling 1] at (2.794, 0.883) / pixel(364.7,210.9); clear of terrain
+PASS: Legacy roaming disabled for Phillip (Small Fish)
+PASS: Swimmer remains inside reef: Phillip (Small Fish)
+PASS: Swimmer Phillip (Small Fish) [sibling 1] at (-2.093, -1.626) / pixel(286.5,251.0); clear of terrain
+PASS: Legacy roaming disabled for Phillip (Small Fish)
+PASS: Swimmer remains inside reef: Phillip (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (-13.281, -34.779) / pixel(107.5,781.5); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (-12.595, -24.956) / pixel(118.5,624.3); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (-2.283, -32.728) / pixel(283.5,748.6); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (4.165, -34.213) / pixel(386.6,772.4); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (16.020, -25.889) / pixel(576.3,639.2); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (20.001, -12.752) / pixel(640.0,429.0); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (27.474, -30.997) / pixel(759.6,720.9); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (38.852, -35.678) / pixel(941.6,795.9); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (51.038, -18.828) / pixel(1136.6,526.2); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (60.728, -29.167) / pixel(1291.6,691.7); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (76.238, -29.000) / pixel(1539.8,689.0); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (72.473, -37.921) / pixel(1479.6,831.7); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (70.517, -12.326) / pixel(1448.3,422.2); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (77.907, -12.309) / pixel(1566.5,421.9); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (69.370, 7.469) / pixel(1429.9,105.5); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (45.426, 6.717) / pixel(1046.8,117.5); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (34.012, 7.092) / pixel(864.2,111.5); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (14.933, 7.034) / pixel(558.9,112.5); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+PASS: Swimmer Poppy (Small Fish) [sibling 1] at (6.030, -0.334) / pixel(416.5,230.3); clear of terrain
+PASS: Legacy roaming disabled for Poppy (Small Fish)
+PASS: Swimmer remains inside reef: Poppy (Small Fish)
+Swimmer audit samples current paused positions; it does not prove every earlier trajectory was collision-free.
+PASS: Player movement remains enabled
+PASS: Clear-water starting point is unoccupied
+PASS: Free swimming reaches requested point: (3.125, 1.250) / pixel(370.0,205.0)
+PASS: Unobstructed movement preserves boost velocity
+PASS: Actual west shelf fixture exists
+PASS: Large movement crosses the actual shelf
+PASS: Shelf approach starts in clear water
+PASS: Large movement cannot tunnel through shelf: requested=(-1.250, -8.125) / pixel(300.0,355.0); accepted=(-1.513, -4.311) / pixel(295.8,294.0)
+PASS: Collision removes inward boost velocity: (-2.1, -0.1)
+PASS: Diagonal movement slides along the shelf without penetration: (-0.125, -4.285) / pixel(318.0,293.6)
+PASS: All four physical perimeter walls exist
+PASS: Requested path crosses physical left wall
+PASS: No tunneling across left wall: accepted=(-19.658, -15.344) / pixel(5.5,470.5)
+PASS: left wall cancels outward boost
+PASS: Repeated outward movement stays inside left wall
+PASS: Requested path crosses physical right wall
+PASS: No tunneling across right wall: accepted=(84.183, -15.344) / pixel(1666.9,470.5)
+PASS: right wall cancels outward boost
+PASS: Repeated outward movement stays inside right wall
+PASS: Requested path crosses physical surface wall
+PASS: No tunneling across surface wall: accepted=(32.250, 13.783) / pixel(836.0,4.5)
+PASS: surface wall cancels outward boost
+PASS: Repeated outward movement stays inside surface wall
+PASS: Requested path crosses physical seabed wall
+PASS: No tunneling across seabed wall: accepted=(32.250, -44.470) / pixel(836.0,936.5)
+PASS: seabed wall cancels outward boost
+PASS: Repeated outward movement stays inside seabed wall
+Restored player transform, Rigidbody2D position/velocity/rotation, camera, and private controller state.
+No physics simulation or gameplay frame was advanced by these checks.
+RESULT: PASS

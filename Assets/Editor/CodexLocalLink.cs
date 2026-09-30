@@ -1,0 +1,197 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+// Editor-only, local-file connection. It opens no network ports and is excluded from builds.
+[InitializeOnLoad]
+public static class CodexLocalLink
+{
+    private static readonly string ProjectPath = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+    private static readonly string LinkPath = Path.Combine(ProjectPath, "Library", "CodexLocalLink");
+    private static readonly Queue<string> Errors = new Queue<string>();
+    private static double nextUpdate;
+
+    [Serializable]
+    private class Request
+    {
+        public string id;
+        public string command;
+        public string scene;
+    }
+
+    [Serializable]
+    private class Response
+    {
+        public string id;
+        public bool success;
+        public string message;
+    }
+
+    [Serializable]
+    private class Status
+    {
+        public string updatedUtc;
+        public string projectPath;
+        public string unityVersion;
+        public int processId;
+        public bool isPlaying;
+        public bool isPaused;
+        public bool isCompiling;
+        public string scene;
+        public bool sceneDirty;
+        public string[] rootObjects;
+        public string[] recentErrors;
+    }
+
+    static CodexLocalLink()
+    {
+        Directory.CreateDirectory(LinkPath);
+        Application.logMessageReceived += OnLog;
+        EditorApplication.update += Update;
+    }
+
+    [MenuItem("Tools/Codex/Open Game Level")]
+    public static void OpenGame()
+    {
+        EditorApplication.delayCall += () =>
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+            for (int i = 0; i < SceneManager.sceneCount; i++)
+                if (SceneManager.GetSceneAt(i).isDirty) return;
+            EditorSceneManager.OpenScene("Assets/Scenes/Level 1.unity");
+        };
+    }
+
+    private static void OnLog(string message, string stackTrace, LogType type)
+    {
+        if (type != LogType.Error && type != LogType.Exception && type != LogType.Assert) return;
+        Errors.Enqueue(message + "\n" + stackTrace);
+        while (Errors.Count > 20) Errors.Dequeue();
+    }
+
+    private static void WriteJson(string filename, object value)
+    {
+        string target = Path.Combine(LinkPath, filename);
+        string temporary = target + ".tmp";
+        File.WriteAllText(temporary, JsonUtility.ToJson(value, true));
+        if (File.Exists(target)) File.Replace(temporary, target, null);
+        else File.Move(temporary, target);
+    }
+
+    private static void Update()
+    {
+        if (EditorApplication.timeSinceStartup < nextUpdate) return;
+        nextUpdate = EditorApplication.timeSinceStartup + 1;
+        try
+        {
+            if (!EditorApplication.isCompiling && !EditorApplication.isUpdating) ProcessRequest();
+            Scene scene = SceneManager.GetActiveScene();
+            var roots = new List<string>();
+            if (scene.IsValid() && scene.isLoaded)
+                foreach (GameObject root in scene.GetRootGameObjects()) roots.Add(root.name);
+            WriteJson("status.json", new Status
+            {
+                updatedUtc = DateTime.UtcNow.ToString("o"),
+                projectPath = ProjectPath,
+                unityVersion = Application.unityVersion,
+                processId = System.Diagnostics.Process.GetCurrentProcess().Id,
+                isPlaying = EditorApplication.isPlaying,
+                isPaused = EditorApplication.isPaused,
+                isCompiling = EditorApplication.isCompiling,
+                scene = scene.path,
+                sceneDirty = scene.isDirty,
+                rootObjects = roots.ToArray(),
+                recentErrors = Errors.ToArray()
+            });
+        }
+        catch (IOException) { /* Retry if a client is briefly reading a file. */ }
+    }
+
+    private static void ProcessRequest()
+    {
+        string path = Path.Combine(LinkPath, "request.json");
+        if (!File.Exists(path)) return;
+        string json = File.ReadAllText(path);
+        File.Delete(path);
+        var response = new Response();
+        try
+        {
+            Request request = JsonUtility.FromJson<Request>(json);
+            if (request == null || string.IsNullOrEmpty(request.id))
+                throw new ArgumentException("A request id is required.");
+            response.id = request.id;
+            switch (request.command)
+            {
+                case "status": break;
+                case "refresh": AssetDatabase.Refresh(); break;
+                case "play":
+                    if (!EditorApplication.isPlaying) EditorApplication.isPlaying = true;
+                    break;
+                case "stop": EditorApplication.isPlaying = false; break;
+                case "pause": EditorApplication.isPaused = true; break;
+                case "resume": EditorApplication.isPaused = false; break;
+                case "clearErrors": Errors.Clear(); break;
+                case "installSprites": SelectedSpriteInstaller.Install(); break;
+                case "validateSprites": SelectedSpriteInstaller.Validate(); break;
+                case "restoreSprites": SelectedSpriteInstaller.Restore(); break;
+                case "previewSprites": SelectedFishArtPreview.Open(); break;
+                case "inspectLevelArt": SelectedLevelArtSetup.Inspect(); break;
+                case "placeLevelArt": SelectedLevelArtSetup.Install(); break;
+                case "captureGame": SelectedLevelArtSetup.CaptureGame(); break;
+                case "showGame": SelectedLevelArtSetup.ShowGame(); break;
+                case "useAzureBackground": BackgroundArtSetup.UseAzure(); break;
+                case "useOriginalBackground": BackgroundArtSetup.UseOriginal(); break;
+                case "inspectBackground": BackgroundArtSetup.Inspect(); break;
+                case "verifyBackgroundMotion": BackgroundArtSetup.VerifyMotion(); break;
+                case "captureBackground": BackgroundArtSetup.Capture(); break;
+                case "snapshotBackgroundScene": BackgroundArtSetup.SnapshotScene(); break;
+                case "installReferenceReef": ReferenceReefSetup.Install(); break;
+                case "verifyReferenceReef": ReferenceReefSetup.Verify(); break;
+                case "overviewReferenceReef": ReferenceReefSetup.Overview(); break;
+                case "saveReferenceReef": ReferenceReefSetup.Save(); break;
+                case "captureReferenceReef": ReferenceReefSetup.CaptureGame(); break;
+                case "verifyReefRuntime": ReferenceReefRuntimeValidation.Verify(); break;
+                case "applyReefPresentation": ReferenceReefSetup.ApplyPresentation(); break;
+                case "armReefStartup": ReferenceReefStartupValidation.Arm(); break;
+                case "verifyReefStartup": ReferenceReefStartupValidation.Verify(); break;
+                case "installReefDepth": ReferenceReefDepthSetup.Install(); break;
+                case "verifyReefDepth": ReferenceReefDepthValidation.Verify(); break;
+                case "installReefDressing": ReferenceReefDressingSetup.Install(); break;
+                case "verifyReefDressing": ReferenceReefDressingValidation.Verify(); break;
+                case "installReefVolume": ReferenceReefVolumeSetup.Install(); break;
+                case "verifyFishMotion": ReferenceReefFishMotionValidation.Verify(); break;
+                case "sampleFishMotion": ReferenceReefFishLiveValidation.Start(); break;
+                case "installFishPixels": FishPixelArtSetup.Install(); break;
+                case "verifyFishPixels": FishPixelArtValidation.Verify(); break;
+                case "previewFishPixels": FishPixelArtPreview.Capture(); break;
+                case "openScene":
+                    if (EditorApplication.isPlayingOrWillChangePlaymode)
+                        throw new InvalidOperationException("Stop play mode before opening another scene.");
+                    for (int i = 0; i < SceneManager.sceneCount; i++)
+                        if (SceneManager.GetSceneAt(i).isDirty)
+                            throw new InvalidOperationException("Save scene changes in Unity before switching scenes.");
+                    if (string.IsNullOrEmpty(request.scene) ||
+                        !request.scene.StartsWith("Assets/", StringComparison.Ordinal) ||
+                        request.scene.Contains("..") ||
+                        !request.scene.EndsWith(".unity", StringComparison.OrdinalIgnoreCase) ||
+                        AssetDatabase.LoadAssetAtPath<SceneAsset>(request.scene) == null)
+                        throw new ArgumentException("Provide an existing Assets/...unity scene path.");
+                    EditorSceneManager.OpenScene(request.scene);
+                    break;
+                default: throw new ArgumentException("Unknown command: " + request.command);
+            }
+            response.success = true;
+            response.message = "Accepted: " + request.command;
+        }
+        catch (Exception exception)
+        {
+            response.success = false;
+            response.message = exception.Message;
+        }
+        WriteJson("response.json", response);
+    }
+}

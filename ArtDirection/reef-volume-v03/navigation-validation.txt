@@ -1,0 +1,47 @@
+Reference reef validation — 2026-09-30T08:46:40.7889597Z
+Scene: Assets/Scenes/Level 1.unity
+PASS: Orthographic gameplay camera is assigned
+PASS: Existing player movement is assigned
+PASS: Old environment disabled: Tile Map Bound
+PASS: Old environment disabled: Tile Map Design
+PASS: Old environment disabled: Scenery
+PASS: Playable reef root exists
+PASS: World bounds have positive area
+PASS: Navigation queries include terrain layer 9
+World bounds: (x:-20.00, y:-44.75, width:104.50, height:58.81); terrain layer mask=512
+PASS: Physical terrain colliders found: 67
+PASS: All terrain colliders use Bound tag
+PASS: Four outer bounds: left=True, right=True, bottom=True, top=True
+PASS: Spawn has a clearance-safe water position within 3 units
+PASS: Spawn reachable; pixel=(320.0, 225.0); water=(0.3, 0.0); adjustment=0.25
+PASS: Upper west reachable; pixel=(580.0, 100.0); water=(16.3, 8.0); adjustment=0.19
+PASS: Upper centre reachable; pixel=(915.0, 130.0); water=(37.3, 6.0); adjustment=0.09
+PASS: Coral shelf reachable; pixel=(1150.0, 260.0); water=(51.8, -2.0); adjustment=0.23
+PASS: Upper east reachable; pixel=(1440.0, 150.0); water=(70.3, 4.5); adjustment=0.31
+PASS: Eastern arch reachable; pixel=(1605.0, 410.0); water=(80.3, -11.5); adjustment=0.09
+PASS: Eastern middle reachable; pixel=(1560.0, 490.0); water=(77.8, -16.5); adjustment=0.26
+PASS: Deep east reachable; pixel=(1510.0, 855.0); water=(74.3, -39.5); adjustment=0.18
+PASS: Lower east passage reachable; pixel=(1280.0, 710.0); water=(60.3, -30.5); adjustment=0.31
+PASS: Central abyss reachable; pixel=(960.0, 800.0); water=(40.3, -36.0); adjustment=0.26
+PASS: Middle west passage reachable; pixel=(600.0, 620.0); water=(17.8, -24.5); adjustment=0.31
+PASS: Lower west passage reachable; pixel=(450.0, 780.0); water=(8.3, -34.5); adjustment=0.23
+PASS: Deep west reachable; pixel=(250.0, 720.0); water=(-4.3, -31.0); adjustment=0.14
+PASS: Western cavern reachable; pixel=(120.0, 615.0); water=(-12.3, -24.5); adjustment=0.28
+PASS: Bottom west cavern reachable; pixel=(125.0, 795.0); water=(-12.3, -35.5); adjustment=0.14
+PASS: Bone chamber reachable; pixel=(1510.0, 690.0); water=(74.3, -29.0); adjustment=0.14
+PASS: Lowest west grotto reachable; pixel=(430.0, 870.0); water=(6.8, -40.5); adjustment=0.23
+PASS: East broad arch reachable; pixel=(1400.0, 410.0); water=(67.8, -11.5); adjustment=0.26
+PASS: At least 10 requested water pockets reachable: 18
+PASS: A deep western cavern connects to spawn
+PASS: A deep eastern cavern connects to spawn
+PASS: Central abyss connects to spawn
+Clearance radius=0.6; grid step=0.5; open cells=11130; reachable cells=10190; every traversed grid edge passed a CircleCast.
+PASS: Play camera stays inside map at corner (-20.0, -44.8); camera=(-10.2, -39.3, -10.0); size=5.5
+PASS: Play camera stays inside map at corner (-20.0, 14.1); camera=(-10.2, 8.6, -10.0); size=5.5
+PASS: Play camera stays inside map at corner (84.5, 14.1); camera=(74.7, 8.6, -10.0); size=5.5
+PASS: Play camera stays inside map at corner (84.5, -44.8); camera=(74.7, -39.3, -10.0); size=5.5
+CAPTURE: ArtDirection/reference-reef-v01/gameplay-spawn.png (1672 × 941)
+PASS: Overview shows entire map; lower=(0.0, 0.0, 10.0); upper=(1.0, 1.0, 10.0)
+CAPTURE: ArtDirection/reference-reef-v01/overview.png (1672 × 941)
+Player position, overview mode and camera transform/size/aspect restored.
+RESULT: PASS

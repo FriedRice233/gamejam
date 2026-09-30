@@ -6,6 +6,7 @@ using UnityEngine;
 
 public class StoryMovement : MonoBehaviour
 {
+    private const float InputDeadZone = 0.05f;
     public Animator tailAnimator;
     public Animator headAnimator;
     public Transform player;
@@ -34,8 +35,8 @@ public class StoryMovement : MonoBehaviour
         if (other.gameObject.tag == "Eatable"){
            // if ((Input.GetAxis("Horizontal") != 0) || (Input.GetAxis("Vertical") != 0)) {
             StartCoroutine(other.gameObject.GetComponent<EatableMovement>().knockBack(knockbackPower, player));
-            headAnimator.SetBool("Bite", false);
-            player.transform.position = Vector3.MoveTowards(player.transform.position, -player.transform.position * 100, speed * Time.deltaTime);
+            // Eating pushes the prey away; it must not teleport the player
+            // toward a direction derived from the world origin.
             if (health.currentHealth < health.maxHealth)
             {
                 health.currentHealth = health.currentHealth + 0.05f;
@@ -70,20 +71,29 @@ public class StoryMovement : MonoBehaviour
 
     void Update()
     {
-        Vector3 movement = new Vector3(Input.GetAxis("Horizontal"),Input.GetAxis("Vertical"),0.0f);
-        //Debug.Log(Input.GetAxis("Horizontal"));
-    if (Input.GetAxis("Horizontal") > 0){
+        float horizontal = Input.GetAxis("Horizontal");
+        float vertical = Input.GetAxis("Vertical");
+        // Ignore input noise and keep the last facing while swimming vertically.
+        if (Mathf.Abs(horizontal) <= InputDeadZone) horizontal = 0f;
+        if (Mathf.Abs(vertical) <= InputDeadZone) vertical = 0f;
+        Vector3 movement = new Vector3(horizontal, vertical, 0f);
+    if (horizontal > 0f){
         tailAnimator.SetBool("Side",true);
         headAnimator.SetBool("Side", true);
         }
-    else if (Input.GetAxis("Horizontal") < 0){
+    else if (horizontal < 0f){
         tailAnimator.SetBool("Side",false);
         headAnimator.SetBool("Side", false);
         }
-     tailAnimator.SetFloat("Horizontal", movement.x);
+     // The directional sprite tree has equally weighted left/right clips at
+     // x = 0. Bias only its pose, not movement, toward the retained facing.
+     float animationHorizontal = horizontal == 0f && vertical != 0f
+         ? (headAnimator.GetBool("Side") ? InputDeadZone : -InputDeadZone)
+         : horizontal;
+     tailAnimator.SetFloat("Horizontal", animationHorizontal);
      tailAnimator.SetFloat("Vertical", movement.y);
      tailAnimator.SetFloat("Magnitude", movement.magnitude);
-     headAnimator.SetFloat("Horizontal", movement.x);
+     headAnimator.SetFloat("Horizontal", animationHorizontal);
      headAnimator.SetFloat("Vertical", movement.y);
      headAnimator.SetFloat("Magnitude", movement.magnitude);
 
@@ -128,13 +138,6 @@ public class StoryMovement : MonoBehaviour
         }
     }
 
-
-    void LateUpdate()
-    {
-        headAnimator.SetBool("Bite", false);
-       // transform.position = new Vector3(Mathf.Clamp(transform.position.x, -460, 460), Mathf.Clamp(transform.position.y, -260, 260), Mathf.Clamp(transform.position.z, 1, 1));
-
-    }
 
     public IEnumerator knockBackPlayer(float knockbackPower, Transform obj)
     {

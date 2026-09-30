@@ -16,10 +16,11 @@ public static class RegrowthValidation
     {RunScene("Level 1");}
     public static void RunLevel()
     {RegrowthLevelMigration.ValidateLayout();RunScene("Level");}
-    static void RunScene(string sceneName)
+    public static void RunIntegrated()
+    {RegrowthSceneIntegration.Validate();RunScene("Level",false);}
+    static void RunScene(string sceneName,bool originalArt=true)
     {
-        RegrowthLevelBuilder.ValidateFishVisibility();
-        RegrowthLevelBuilder.CaptureFishPreview();
+        if(originalArt){RegrowthLevelBuilder.ValidateFishVisibility();RegrowthLevelBuilder.CaptureFishPreview();}
         EditorSceneManager.OpenScene("Assets/Scenes/"+sceneName+".unity");
         SessionState.SetBool("RegrowthProbe",true);EditorApplication.isPlaying=true;
     }
@@ -120,12 +121,13 @@ public class RegrowthValidationRunner:MonoBehaviour
         g.GrantCamo(5);var wall=new GameObject("Probe wall");wall.layer=8;wall.transform.position=g.actor.position+Vector3.right*2;wall.AddComponent<BoxCollider2D>().size=new Vector2(.3f,5);Physics2D.SyncTransforms();
         yield return new WaitForSeconds(1.2f);Check(elite.state=="撞墙眩晕","Committed charge survives camouflage and wall impact stuns");elite.enabled=false;Destroy(wall);
         g.Damage(1,true);g.Heal(24);
-        var bossAI=g.enemies.First(e=>e.kind==6);bossAI.transform.position=g.actor.position+Vector3.right*6;bossAI.enabled=true;
+        // Use the scene's clear boss arena: a fixed legacy coordinate may now be inside terrain.
+        var bossAI=g.enemies.First(e=>e.kind==6);bossAI.transform.position=g.bossPosition;g.actor.position=(Vector3)g.bossPosition+Vector3.left*6;bossAI.enabled=true;
         typeof(RegrowthEnemy).GetField("nextAttack",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(bossAI,Time.time);
         typeof(RegrowthEnemy).GetField("alternate",System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic).SetValue(bossAI,true);
         yield return null;yield return null;Check(FindObjectsOfType<RegrowthBubble>().Length==5,"Boss fires five directional bubbles");bossAI.enabled=false;
         foreach(var bubble in FindObjectsOfType<RegrowthBubble>())Destroy(bubble.gameObject);
-        g.actor.position=new Vector3(-12,8,0);g.gameCamera.transform.position=new Vector3(-12,8,-10);
+        g.actor.position=Vector3.zero;g.gameCamera.transform.position=new Vector3(0,0,-10);
         g.Heal(24);g.ToggleMenu();Check(g.MenuOpen&&Time.timeScale==0,"TAB screen pauses");
         CaptureWorld("regrowth-world.png");
         ScreenCapture.CaptureScreenshot("regrowth-tab.png");yield return new WaitForSecondsRealtime(.5f);

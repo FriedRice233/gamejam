@@ -47,6 +47,7 @@ GameObject:
   - component: {fileID: 6039288544253124938}
   - component: {fileID: 6039288544253124941}
   - component: {fileID: 6039288544253124936}
+  - component: {fileID: 2129445749635525070}
   m_Layer: 0
   m_Name: Big Al (Medium)
   m_TagString: Medium
@@ -79,14 +80,16 @@ SpriteRenderer:
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
   m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 2a93dbda0329cab4e8481bd5e4104557, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -295,6 +298,8 @@ MonoBehaviour:
     type: 3}
   neutral: 1
   harmless: 0
+  maxSize: 0
+  minSize: 0
 --- !u!61 &6039288544253124936
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -321,3 +326,18 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 4.928155, y: 0.857761}
   m_EdgeRadius: 0
+--- !u!114 &2129445749635525070
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6039288544253124943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5887234fb45e92341b073a499318ce97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pixelMaterial: {fileID: 2100000, guid: 2a93dbda0329cab4e8481bd5e4104557, type: 2}
+  pixelsPerWorldUnit: 32
+  referenceBodyWidth: 5.33

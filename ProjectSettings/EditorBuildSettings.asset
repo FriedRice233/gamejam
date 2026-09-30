@@ -11,7 +11,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Level.unity
     guid: c2a061579797d09429145d18e36e2af9
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Level 1.unity
     guid: 3492937843b6dbf45b7257565f50a7fb
   m_configObjects: {}

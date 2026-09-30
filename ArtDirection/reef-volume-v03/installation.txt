@@ -1,0 +1,4 @@
+Original reef silhouette separated from baked open water.
+Eight independent roots, travel 0.12/0.22/0.52/0.78/0.88/1/1.055/1.18.
+Opaque far/middle ruins use true alpha occlusion behind reef. Ten authored chambers.
+Original map retained in overview; terrain and game objects unchanged.
