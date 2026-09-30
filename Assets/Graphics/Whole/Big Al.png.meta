@@ -123,7 +123,7 @@ TextureImporter:
       213: -3582170077135867945
     second: Big Al_29
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -143,6 +143,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -152,8 +154,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -174,10 +176,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -246,7 +252,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: ce421bcb861091a40800000000000000
-      internalID: 5339300382578386156
+      internalID: -2016253029656079638
       vertices: []
       indices: 
       edges: []
@@ -267,7 +273,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 45cd86a413c141360800000000000000
-      internalID: 7139362307316440148
+      internalID: 285874123602516378
       vertices: []
       indices: 
       edges: []
@@ -288,7 +294,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 935bb6926d85185e0800000000000000
-      internalID: -1909147090187209415
+      internalID: -4258152556875087453
       vertices: []
       indices: 
       edges: []
@@ -309,7 +315,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: f87759d8910022a10800000000000000
-      internalID: 1883067703943853967
+      internalID: -6283847212243436860
       vertices: []
       indices: 
       edges: []
@@ -330,7 +336,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 52398bbe9583132f0800000000000000
-      internalID: -994952083814182107
+      internalID: 8375385319058188085
       vertices: []
       indices: 
       edges: []
@@ -351,7 +357,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 7007715b17ce18ab0800000000000000
-      internalID: -5007461337545609209
+      internalID: 5269379878190061065
       vertices: []
       indices: 
       edges: []
@@ -372,7 +378,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: d608078cb7fff4780800000000000000
-      internalID: -8696451448320262035
+      internalID: -5395349966608224770
       vertices: []
       indices: 
       edges: []
@@ -393,7 +399,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: cad02d121ebd1f300800000000000000
-      internalID: 284250011482590636
+      internalID: 5332335631769260175
       vertices: []
       indices: 
       edges: []
@@ -414,7 +420,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 72e1f1620ab3fa7f0800000000000000
-      internalID: -599194666396606937
+      internalID: -7156146175092017157
       vertices: []
       indices: 
       edges: []
@@ -435,7 +441,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 1cb7e2b6dc1dad1c0800000000000000
-      internalID: -4478036199269827647
+      internalID: -6778203012114920263
       vertices: []
       indices: 
       edges: []
@@ -870,6 +876,37 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Big Al_0: -2016253029656079638
+      Big Al_1: 285874123602516378
+      Big Al_10: 2021699047704895466
+      Big Al_11: -9189647771100549988
+      Big Al_12: -71968522713569497
+      Big Al_13: -7030859232648891078
+      Big Al_14: -5484242042595663277
+      Big Al_15: -6562405498287674905
+      Big Al_16: -4608253976851565309
+      Big Al_17: -2761617138261675340
+      Big Al_18: 8679803335646083579
+      Big Al_19: -6007307743259139372
+      Big Al_2: -4258152556875087453
+      Big Al_20: -1754396603907304925
+      Big Al_21: -1943608584546413751
+      Big Al_22: -8090141696257980077
+      Big Al_23: 4546468180842851007
+      Big Al_24: -221251675803606089
+      Big Al_25: -3859414547262167080
+      Big Al_26: 9103199994505497904
+      Big Al_27: 8049969377750792634
+      Big Al_28: 8981209930724537047
+      Big Al_29: -3582170077135867945
+      Big Al_3: -6283847212243436860
+      Big Al_4: 8375385319058188085
+      Big Al_5: 5269379878190061065
+      Big Al_6: -5395349966608224770
+      Big Al_7: 5332335631769260175
+      Big Al_8: -7156146175092017157
+      Big Al_9: -6778203012114920263
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

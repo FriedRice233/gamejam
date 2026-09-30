@@ -123,7 +123,7 @@ TextureImporter:
       213: -465824009781773560
     second: Phillip_29
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -143,6 +143,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -152,8 +154,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -174,10 +176,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -234,7 +240,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 8b2c9251b0619e8d0800000000000000
-      internalID: -2816695855088024904
+      internalID: -575241049378543427
       vertices: []
       indices: 
       edges: []
@@ -255,7 +261,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: e8e1541f302f76710800000000000000
-      internalID: 1686582684220202638
+      internalID: 6501629375997437661
       vertices: []
       indices: 
       edges: []
@@ -276,7 +282,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 30fe47c6deffda360800000000000000
-      internalID: 7182678375917743875
+      internalID: 6789552764891181257
       vertices: []
       indices: 
       edges: []
@@ -297,7 +303,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 1a05df747069fe640800000000000000
-      internalID: 5111469060105523361
+      internalID: -6295547827765459688
       vertices: []
       indices: 
       edges: []
@@ -318,7 +324,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: df093819c30c6a380800000000000000
-      internalID: -8960263042235133699
+      internalID: -3111401320060613210
       vertices: []
       indices: 
       edges: []
@@ -339,7 +345,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: e9c6b98c235979830800000000000000
-      internalID: 4077892032953805982
+      internalID: -6456000460657313191
       vertices: []
       indices: 
       edges: []
@@ -360,7 +366,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: a2a54ecc27475b160800000000000000
-      internalID: 7040661628876249642
+      internalID: 6570015786606207419
       vertices: []
       indices: 
       edges: []
@@ -381,7 +387,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: e2841d6269dd40010800000000000000
-      internalID: 1154291041479772206
+      internalID: -4791760808705015911
       vertices: []
       indices: 
       edges: []
@@ -402,7 +408,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 04974fe05aa026b90800000000000000
-      internalID: -7250220746076292800
+      internalID: 7002655150631908870
       vertices: []
       indices: 
       edges: []
@@ -423,7 +429,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2f6dcfca05c94fba0800000000000000
-      internalID: -6056043728592906510
+      internalID: -7749090184816062858
       vertices: []
       indices: 
       edges: []
@@ -858,6 +864,37 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Phillip_0: -575241049378543427
+      Phillip_1: 6501629375997437661
+      Phillip_10: 2717828433353151034
+      Phillip_11: 8752188196530184151
+      Phillip_12: -563986883523757480
+      Phillip_13: 7331703729598591076
+      Phillip_14: 2952309729061152096
+      Phillip_15: 6475431553459970734
+      Phillip_16: -4910490664902748191
+      Phillip_17: -6268153685716431009
+      Phillip_18: 9062298803160366639
+      Phillip_19: 5564965121764914497
+      Phillip_2: 6789552764891181257
+      Phillip_20: 7659681307967791417
+      Phillip_21: -8056022075921341200
+      Phillip_22: 6436282428294383477
+      Phillip_23: 4317383988163044169
+      Phillip_24: 8520959420247615016
+      Phillip_25: -3721731779817230654
+      Phillip_26: -9091354373123985123
+      Phillip_27: 3930632860860635263
+      Phillip_28: 8076166227554622737
+      Phillip_29: -465824009781773560
+      Phillip_3: -6295547827765459688
+      Phillip_4: -3111401320060613210
+      Phillip_5: -6456000460657313191
+      Phillip_6: 6570015786606207419
+      Phillip_7: -4791760808705015911
+      Phillip_8: 7002655150631908870
+      Phillip_9: -7749090184816062858
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

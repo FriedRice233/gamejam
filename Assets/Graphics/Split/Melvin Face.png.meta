@@ -39,7 +39,7 @@ TextureImporter:
       213: 9200263222112926990
     second: Melvin Face_11
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -59,6 +59,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -68,8 +70,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -90,10 +92,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -396,6 +402,19 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Melvin Face_0: 8157307629038945055
+      Melvin Face_1: -1996266757613050091
+      Melvin Face_10: 8278220350337091346
+      Melvin Face_11: 9200263222112926990
+      Melvin Face_2: 5568543018577209356
+      Melvin Face_3: 5306019081966235123
+      Melvin Face_4: -2034431625809043723
+      Melvin Face_5: -8700278480255976587
+      Melvin Face_6: 5488691573059104062
+      Melvin Face_7: -5094154773985017092
+      Melvin Face_8: -7465840197932956091
+      Melvin Face_9: 777335744548123118
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

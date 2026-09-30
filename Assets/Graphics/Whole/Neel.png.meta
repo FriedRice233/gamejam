@@ -57,7 +57,7 @@ TextureImporter:
       213: 5278635744978123607
     second: Neel_17
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -77,6 +77,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -86,8 +88,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -108,10 +110,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -552,6 +558,25 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Neel_0: 6871116758628249371
+      Neel_1: 280670512702638507
+      Neel_10: 1689588490670079927
+      Neel_11: -9092748833818777656
+      Neel_12: -8572061327348551403
+      Neel_13: -7441009342300052351
+      Neel_14: 5447980682037784165
+      Neel_15: 3541290942080660153
+      Neel_16: -3906952572767178890
+      Neel_17: 5278635744978123607
+      Neel_2: -1724778125479507869
+      Neel_3: -9199702489363143071
+      Neel_4: 8172807025566424604
+      Neel_5: -8910112940226715001
+      Neel_6: -5437450007086731244
+      Neel_7: 7015623899510471939
+      Neel_8: 3392659284572423894
+      Neel_9: 1409041422603654270
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

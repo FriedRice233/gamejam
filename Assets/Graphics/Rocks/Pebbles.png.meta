@@ -75,7 +75,7 @@ TextureImporter:
       213: 3581108810909236206
     second: Pebbles_14
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -95,6 +95,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -104,8 +106,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -126,10 +128,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -198,7 +204,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 59fb73e3fd138cd60800000000000000
-      internalID: 7910627580367585173
+      internalID: 145945964140696004
       vertices: []
       indices: 
       edges: []
@@ -219,7 +225,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: ba3c4b2ce5b0220d0800000000000000
-      internalID: -3449181862990920789
+      internalID: -9220711311423748123
       vertices: []
       indices: 
       edges: []
@@ -240,7 +246,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 4067c9f9805347110800000000000000
-      internalID: 1257688507097052676
+      internalID: 2241296710479888761
       vertices: []
       indices: 
       edges: []
@@ -261,7 +267,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: c81c8b88172683690800000000000000
-      internalID: -7622234129559928436
+      internalID: 3226172321753025006
       vertices: []
       indices: 
       edges: []
@@ -282,7 +288,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: b4f13cd3fbe8cdb20800000000000000
-      internalID: 3160557990533341003
+      internalID: 6610342939261274479
       vertices: []
       indices: 
       edges: []
@@ -303,7 +309,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: aa2fafc9d8b1f1dd0800000000000000
-      internalID: -2513259772011416918
+      internalID: 5783880191113283556
       vertices: []
       indices: 
       edges: []
@@ -324,7 +330,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 970f1fe50a67125e0800000000000000
-      internalID: -1936135933632843655
+      internalID: 669712607214417664
       vertices: []
       indices: 
       edges: []
@@ -345,7 +351,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 2cf52526b30a089e0800000000000000
-      internalID: -1621119688940298302
+      internalID: 6180683554703593872
       vertices: []
       indices: 
       edges: []
@@ -366,7 +372,7 @@ TextureImporter:
       tessellationDetail: 0
       bones: []
       spriteID: 3c71fa1ac5e353ba0800000000000000
-      internalID: -6109908751887689789
+      internalID: -4322860906945639836
       vertices: []
       indices: 
       edges: []
@@ -507,6 +513,22 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Pebbles_0: 145945964140696004
+      Pebbles_1: -9220711311423748123
+      Pebbles_10: -6462136820074817052
+      Pebbles_11: 7456012281852212598
+      Pebbles_12: -2255286126747394299
+      Pebbles_13: -8186048254827739518
+      Pebbles_14: 3581108810909236206
+      Pebbles_2: 2241296710479888761
+      Pebbles_3: 3226172321753025006
+      Pebbles_4: 6610342939261274479
+      Pebbles_5: 5783880191113283556
+      Pebbles_6: 669712607214417664
+      Pebbles_7: 6180683554703593872
+      Pebbles_8: -4322860906945639836
+      Pebbles_9: 6630446752402504976
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

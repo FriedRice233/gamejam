@@ -43,7 +43,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0f849e22429c97441bd5262ba0f3302a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  smallFish: {fileID: 0}
+  smallFish: {fileID: 1915003274964064650, guid: e72545460f96c1849b0190fab70b2ee5, type: 3}
   rb: {fileID: 2049794829101590329, guid: 559bc6b575d4ed84dab260414128e46f, type: 3}
   numberOfSpawns: 10
   menu: 0

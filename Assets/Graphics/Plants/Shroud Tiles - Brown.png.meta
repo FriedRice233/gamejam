@@ -105,7 +105,7 @@ TextureImporter:
       213: -90824879411665173
     second: Shroud Tiles - Brown_33
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -125,6 +125,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -134,8 +136,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -156,10 +158,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -936,6 +942,41 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Shroud Tiles - Brown_0: -5549680350061925243
+      Shroud Tiles - Brown_1: 7301361945868158709
+      Shroud Tiles - Brown_10: -7389659918682561344
+      Shroud Tiles - Brown_11: 6959856909877727973
+      Shroud Tiles - Brown_12: 6913347780690643397
+      Shroud Tiles - Brown_13: 1992292308308384208
+      Shroud Tiles - Brown_14: -1153177248105382912
+      Shroud Tiles - Brown_15: 6690089463051062878
+      Shroud Tiles - Brown_16: 4939062426421599281
+      Shroud Tiles - Brown_17: -7102500908738011142
+      Shroud Tiles - Brown_18: 882886462528890170
+      Shroud Tiles - Brown_19: 8648220989945418753
+      Shroud Tiles - Brown_2: 1519913139489834938
+      Shroud Tiles - Brown_20: -317588933766015693
+      Shroud Tiles - Brown_21: 5889863084824771011
+      Shroud Tiles - Brown_22: 2806263516306387254
+      Shroud Tiles - Brown_23: 7399433421434958795
+      Shroud Tiles - Brown_24: 6945230173983762973
+      Shroud Tiles - Brown_25: -5157815083347212693
+      Shroud Tiles - Brown_26: 1873948735102295701
+      Shroud Tiles - Brown_27: 395451251357819175
+      Shroud Tiles - Brown_28: -4444159865837632388
+      Shroud Tiles - Brown_29: -4939373147778920679
+      Shroud Tiles - Brown_3: -4134768198841743566
+      Shroud Tiles - Brown_30: 5431095559739938461
+      Shroud Tiles - Brown_31: 3598791740788296911
+      Shroud Tiles - Brown_32: -7295745783307130600
+      Shroud Tiles - Brown_33: -90824879411665173
+      Shroud Tiles - Brown_4: 7867459051112223081
+      Shroud Tiles - Brown_5: 2753313956311839612
+      Shroud Tiles - Brown_6: 1684323956368906112
+      Shroud Tiles - Brown_7: -4437193847604385313
+      Shroud Tiles - Brown_8: 6286588617770043312
+      Shroud Tiles - Brown_9: -365548506333869797
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

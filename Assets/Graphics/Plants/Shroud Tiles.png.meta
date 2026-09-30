@@ -105,7 +105,7 @@ TextureImporter:
       213: 2611614573519543930
     second: Shroud Tiles_33
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -125,6 +125,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -134,8 +136,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -156,10 +158,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -936,6 +942,41 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Shroud Tiles_0: -3523114448170716000
+      Shroud Tiles_1: -9167238699922793583
+      Shroud Tiles_10: -658050453654176299
+      Shroud Tiles_11: 4722761656880818894
+      Shroud Tiles_12: -3243943690187680695
+      Shroud Tiles_13: 8307188260994592108
+      Shroud Tiles_14: -3573073765854334910
+      Shroud Tiles_15: 9193666767600271674
+      Shroud Tiles_16: 3145122778889764135
+      Shroud Tiles_17: -2880541303612840648
+      Shroud Tiles_18: 5780120737889450622
+      Shroud Tiles_19: 7592778489889094742
+      Shroud Tiles_2: -4566210162400794631
+      Shroud Tiles_20: -4310388904166613643
+      Shroud Tiles_21: -7531000434952779668
+      Shroud Tiles_22: -5874123345395362877
+      Shroud Tiles_23: 4480717274483247146
+      Shroud Tiles_24: -1908699403411949352
+      Shroud Tiles_25: -8702343252964265677
+      Shroud Tiles_26: -8156429989677517662
+      Shroud Tiles_27: -3109301858715206801
+      Shroud Tiles_28: 2362520435206021040
+      Shroud Tiles_29: 8397943270767146650
+      Shroud Tiles_3: 3184682777863365065
+      Shroud Tiles_30: 6083131585912561105
+      Shroud Tiles_31: -73938312914931398
+      Shroud Tiles_32: 2835373347879742395
+      Shroud Tiles_33: 2611614573519543930
+      Shroud Tiles_4: 5250244729944255162
+      Shroud Tiles_5: -3541993125385452688
+      Shroud Tiles_6: -4254498142771699272
+      Shroud Tiles_7: -548573478173891017
+      Shroud Tiles_8: 3417986663557800271
+      Shroud Tiles_9: -6226532815119844230
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

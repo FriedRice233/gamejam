@@ -20,7 +20,8 @@ public class ExitGame : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.R))
         {
-            Application.LoadLevel(0);
+            UnityEngine.SceneManagement.SceneManager.LoadScene(
+                UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex);
         }
     }
 }

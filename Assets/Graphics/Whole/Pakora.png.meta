@@ -93,7 +93,7 @@ TextureImporter:
       213: 8179753961150816450
     second: Pakora_29
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -113,6 +113,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -122,8 +124,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -144,10 +146,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -840,6 +846,37 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Pakora_0: 1721666268849925575
+      Pakora_1: 6807998553844703221
+      Pakora_10: -5704131294788934138
+      Pakora_11: 9089907285637403073
+      Pakora_12: 1815916451584470847
+      Pakora_13: -2750235462316360946
+      Pakora_14: -6453645193460763620
+      Pakora_15: -8892515271333557911
+      Pakora_16: -6778183563805915134
+      Pakora_17: -8463071716464858588
+      Pakora_18: 105087929154747622
+      Pakora_19: 2892239419334589496
+      Pakora_2: 4691689269528118914
+      Pakora_20: 1622312779111293431
+      Pakora_21: -1003624320247866408
+      Pakora_22: 4339202382031514677
+      Pakora_23: -7342904766966923832
+      Pakora_24: -3373634523163457775
+      Pakora_25: 5722770623698977399
+      Pakora_26: -1351122463001843609
+      Pakora_27: 7337264807977285383
+      Pakora_28: 402570122630531039
+      Pakora_29: 8179753961150816450
+      Pakora_3: -1497585843563180590
+      Pakora_4: -787375500676849502
+      Pakora_5: -4771895588298762643
+      Pakora_6: 8656092840303047615
+      Pakora_7: 4298766545099477354
+      Pakora_8: -3598523605077272610
+      Pakora_9: -5577069387995981959
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

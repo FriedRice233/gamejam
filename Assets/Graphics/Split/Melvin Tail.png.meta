@@ -93,7 +93,7 @@ TextureImporter:
       213: -1851252637123474130
     second: Melvin Tail_29
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -113,6 +113,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -122,8 +124,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -144,10 +146,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -828,6 +834,37 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Melvin Tail_0: -1149503304902088933
+      Melvin Tail_1: -5460559982729236911
+      Melvin Tail_10: -1862838103160335551
+      Melvin Tail_11: 3403599449970989867
+      Melvin Tail_12: -689291931923930925
+      Melvin Tail_13: 8117957359805253081
+      Melvin Tail_14: 7363688355943614703
+      Melvin Tail_15: 3650339605610184122
+      Melvin Tail_16: -7214421934770714106
+      Melvin Tail_17: 3138771151074951159
+      Melvin Tail_18: 662342288129199772
+      Melvin Tail_19: -5630143490165998095
+      Melvin Tail_2: -1813682713659975889
+      Melvin Tail_20: -8193399620040985296
+      Melvin Tail_21: -6694761676650236952
+      Melvin Tail_22: -2400852199402061076
+      Melvin Tail_23: -7460492180503355832
+      Melvin Tail_24: 148887396329001208
+      Melvin Tail_25: 7676455632954646622
+      Melvin Tail_26: 4028343870818776819
+      Melvin Tail_27: 3497452779468674904
+      Melvin Tail_28: 893504880039011129
+      Melvin Tail_29: -1851252637123474130
+      Melvin Tail_3: 3166433947474104894
+      Melvin Tail_4: -8777767863708050139
+      Melvin Tail_5: 5255812787235177386
+      Melvin Tail_6: -7115330728450117559
+      Melvin Tail_7: 4841132873239668111
+      Melvin Tail_8: 1007937047657039357
+      Melvin Tail_9: -909069468186961750
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

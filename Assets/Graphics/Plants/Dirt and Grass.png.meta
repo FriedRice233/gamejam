@@ -48,7 +48,7 @@ TextureImporter:
       213: 5602173225040746504
     second: Dirt and Grass_14
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -68,6 +68,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -77,8 +79,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -99,10 +101,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -480,6 +486,22 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Dirt and Grass_0: -4810486735122573277
+      Dirt and Grass_1: 5595627538654567692
+      Dirt and Grass_10: -5063596100071428737
+      Dirt and Grass_11: 921221565108918475
+      Dirt and Grass_12: -943429552109352749
+      Dirt and Grass_13: 6798920656938669448
+      Dirt and Grass_14: 5602173225040746504
+      Dirt and Grass_2: 2006393877255268
+      Dirt and Grass_3: -7051768990544513324
+      Dirt and Grass_4: 6648424233998308031
+      Dirt and Grass_5: -67013731384812220
+      Dirt and Grass_6: 7362176458713147148
+      Dirt and Grass_7: -2573545342627816116
+      Dirt and Grass_8: -182065253559269460
+      Dirt and Grass_9: -6990681571342106379
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0

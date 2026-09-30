@@ -105,7 +105,7 @@ TextureImporter:
       213: 5143475686201378294
     second: Shroud Tiles - Purple_33
   externalObjects: {}
-  serializedVersion: 11
+  serializedVersion: 12
   mipmaps:
     mipMapMode: 0
     enableMipMap: 0
@@ -125,6 +125,8 @@ TextureImporter:
   isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMasterTextureLimit: 0
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
@@ -134,8 +136,8 @@ TextureImporter:
   textureSettings:
     serializedVersion: 2
     filterMode: 0
-    aniso: -1
-    mipBias: -100
+    aniso: 1
+    mipBias: 0
     wrapU: 1
     wrapV: 1
     wrapW: 1
@@ -156,10 +158,14 @@ TextureImporter:
   textureType: 8
   textureShape: 1
   singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
   maxTextureSizeSet: 0
   compressionQualitySet: 0
   textureFormatSet: 0
+  ignorePngGamma: 0
   applyGammaDecoding: 0
+  cookieLightType: 1
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
@@ -936,6 +942,41 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
+    nameFileIdTable:
+      Shroud Tiles - Purple_0: -1432735405028849111
+      Shroud Tiles - Purple_1: 1327844082517926227
+      Shroud Tiles - Purple_10: 8250746209588277756
+      Shroud Tiles - Purple_11: -5252461649312503342
+      Shroud Tiles - Purple_12: 3918905920009684054
+      Shroud Tiles - Purple_13: 6978944770374993363
+      Shroud Tiles - Purple_14: -1973512202157432191
+      Shroud Tiles - Purple_15: -8701606905199987742
+      Shroud Tiles - Purple_16: 1243684615249944845
+      Shroud Tiles - Purple_17: -5244214678856620113
+      Shroud Tiles - Purple_18: -7504244389017307208
+      Shroud Tiles - Purple_19: 350417874999471628
+      Shroud Tiles - Purple_2: -4281629124833032780
+      Shroud Tiles - Purple_20: -2513482518226118057
+      Shroud Tiles - Purple_21: 7458867251778487075
+      Shroud Tiles - Purple_22: -1792147942438800306
+      Shroud Tiles - Purple_23: 225201561169095548
+      Shroud Tiles - Purple_24: -4441227989046445797
+      Shroud Tiles - Purple_25: -4259369675391846943
+      Shroud Tiles - Purple_26: 1659233203557779568
+      Shroud Tiles - Purple_27: 5218671234246288104
+      Shroud Tiles - Purple_28: -4959515582545753633
+      Shroud Tiles - Purple_29: -7535332140881518558
+      Shroud Tiles - Purple_3: -4725262607431337409
+      Shroud Tiles - Purple_30: 715886359764840231
+      Shroud Tiles - Purple_31: -6805236391950717868
+      Shroud Tiles - Purple_32: 1529097077791545125
+      Shroud Tiles - Purple_33: 5143475686201378294
+      Shroud Tiles - Purple_4: -4691771558863114785
+      Shroud Tiles - Purple_5: -1084093330958303238
+      Shroud Tiles - Purple_6: 4916926713237109731
+      Shroud Tiles - Purple_7: 5604260413875352644
+      Shroud Tiles - Purple_8: 2034199304990744720
+      Shroud Tiles - Purple_9: -7560376110705884365
   spritePackingTag: 
   pSDRemoveMatte: 0
   pSDShowRemoveMatteOption: 0
