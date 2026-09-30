@@ -1,0 +1,307 @@
+Reference reef dressing validation - 2026-09-30T09:18:37.3603484Z
+Scene: Assets/Scenes/Level 1.unity
+Edit Mode: temporary camera/player framing only; no physics simulation or game input.
+PASS: Gameplay camera is orthographic
+PASS: All 67 original active terrain colliders remain: 67
+PASS: Active depth presentation has renderers: 203
+PASS: Depth presentation adds no colliders
+PASS: At least 20 authored dressing clusters: 58
+PASS: Authored dressing clusters are active
+PASS: Dressing clusters contain no gameplay colliders
+PASS: Dressing visual heights are finite and positive
+PASS: Dressing spans at least four authored regions: spawn, central, west-deep, east-arch, east-deep, far-west, lower-basin, upper-east, upper-central, shallow-west, shallow-central, west-caves, deep-central, east-top
+PASS: Dressing uses visibly different high and low silhouettes
+PASS: spawn near silhouette 0 root sits on its recorded surface
+PASS: spawn near silhouette 0 has terrain support within 0.3 units
+PASS: spawn near silhouette 0 root avoids authored passage rectangles
+ANCHOR: spawn / spawn near silhouette 0; surface=(-9.375, -2.075); height=3.50; foreground=True
+PASS: spawn near silhouette 1 root sits on its recorded surface
+PASS: spawn near silhouette 1 has terrain support within 0.3 units
+PASS: spawn near silhouette 1 root avoids authored passage rectangles
+ANCHOR: spawn / spawn near silhouette 1; surface=(11.500, -11.080); height=3.10; foreground=True
+PASS: central near silhouette 2 root sits on its recorded surface
+PASS: central near silhouette 2 has terrain support within 0.3 units
+PASS: central near silhouette 2 root avoids authored passage rectangles
+ANCHOR: central / central near silhouette 2; surface=(27.188, -12.355); height=3.00; foreground=True
+PASS: west-deep near silhouette 3 root sits on its recorded surface
+PASS: west-deep near silhouette 3 has terrain support within 0.3 units
+PASS: west-deep near silhouette 3 root avoids authored passage rectangles
+ANCHOR: west-deep / west-deep near silhouette 3; surface=(-2.125, -37.571); height=3.50; foreground=True
+PASS: west-deep near silhouette 4 root sits on its recorded surface
+PASS: west-deep near silhouette 4 has terrain support within 0.3 units
+PASS: west-deep near silhouette 4 root avoids authored passage rectangles
+ANCHOR: west-deep / west-deep near silhouette 4; surface=(15.125, -29.563); height=2.40; foreground=True
+PASS: east-arch near silhouette 5 root sits on its recorded surface
+PASS: east-arch near silhouette 5 has terrain support within 0.3 units
+PASS: east-arch near silhouette 5 root avoids authored passage rectangles
+ANCHOR: east-arch / east-arch near silhouette 5; surface=(57.688, -18.870); height=3.10; foreground=True
+PASS: east-arch near silhouette 6 root sits on its recorded surface
+PASS: east-arch near silhouette 6 has terrain support within 0.3 units
+PASS: east-arch near silhouette 6 root avoids authored passage rectangles
+ANCHOR: east-arch / east-arch near silhouette 6; surface=(78.125, -19.669); height=3.60; foreground=True
+PASS: east-deep near silhouette 7 root sits on its recorded surface
+PASS: east-deep near silhouette 7 has terrain support within 0.3 units
+PASS: east-deep near silhouette 7 root avoids authored passage rectangles
+ANCHOR: east-deep / east-deep near silhouette 7; surface=(74.250, -33.170); height=3.10; foreground=True
+PASS: far-west near silhouette 8 root sits on its recorded surface
+PASS: far-west near silhouette 8 has terrain support within 0.3 units
+PASS: far-west near silhouette 8 root avoids authored passage rectangles
+ANCHOR: far-west / far-west near silhouette 8; surface=(-13.938, -30.592); height=3.40; foreground=True
+PASS: lower-basin near silhouette 9 root sits on its recorded surface
+PASS: lower-basin near silhouette 9 has terrain support within 0.3 units
+PASS: lower-basin near silhouette 9 root avoids authored passage rectangles
+ANCHOR: lower-basin / lower-basin near silhouette 9; surface=(32.063, -24.161); height=2.80; foreground=True
+PASS: upper-east near silhouette 10 root sits on its recorded surface
+PASS: upper-east near silhouette 10 has terrain support within 0.3 units
+PASS: upper-east near silhouette 10 root avoids authored passage rectangles
+ANCHOR: upper-east / upper-east near silhouette 10; surface=(59.063, 6.045); height=3.00; foreground=True
+PASS: upper-central near silhouette 11 root sits on its recorded surface
+PASS: upper-central near silhouette 11 has terrain support within 0.3 units
+PASS: upper-central near silhouette 11 root avoids authored passage rectangles
+ANCHOR: upper-central / upper-central near silhouette 11; surface=(23.938, -1.227); height=2.70; foreground=True
+PASS: spawn garden 0 root sits on its recorded surface
+PASS: spawn garden 0 has terrain support within 0.3 units
+PASS: spawn garden 0 root avoids authored passage rectangles
+ANCHOR: spawn / spawn garden 0; surface=(-6.250, -7.313); height=3.90; foreground=False
+PASS: spawn garden 1 root sits on its recorded surface
+PASS: spawn garden 1 has terrain support within 0.3 units
+PASS: spawn garden 1 root avoids authored passage rectangles
+ANCHOR: spawn / spawn garden 1; surface=(-1.250, -4.593); height=0.75; foreground=False
+PASS: spawn garden 2 root sits on its recorded surface
+PASS: spawn garden 2 has terrain support within 0.3 units
+PASS: spawn garden 2 root avoids authored passage rectangles
+ANCHOR: spawn / spawn garden 2; surface=(8.938, -3.344); height=2.30; foreground=False
+PASS: spawn garden 3 root sits on its recorded surface
+PASS: spawn garden 3 has terrain support within 0.3 units
+PASS: spawn garden 3 root avoids authored passage rectangles
+ANCHOR: spawn / spawn garden 3; surface=(-10.938, -1.963); height=1.40; foreground=False
+PASS: shallow-west garden 4 root sits on its recorded surface
+PASS: shallow-west garden 4 has terrain support within 0.3 units
+PASS: shallow-west garden 4 root avoids authored passage rectangles
+ANCHOR: shallow-west / shallow-west garden 4; surface=(-14.313, -1.048); height=1.80; foreground=False
+PASS: shallow-west garden 5 root sits on its recorded surface
+PASS: shallow-west garden 5 has terrain support within 0.3 units
+PASS: shallow-west garden 5 root avoids authored passage rectangles
+ANCHOR: shallow-west / shallow-west garden 5; surface=(-8.438, 6.259); height=2.10; foreground=False
+PASS: shallow-west garden 6 root sits on its recorded surface
+PASS: shallow-west garden 6 has terrain support within 0.3 units
+PASS: shallow-west garden 6 root avoids authored passage rectangles
+ANCHOR: shallow-west / shallow-west garden 6; surface=(10.563, 5.487); height=1.20; foreground=False
+PASS: shallow-west garden 7 root sits on its recorded surface
+PASS: shallow-west garden 7 has terrain support within 0.3 units
+PASS: shallow-west garden 7 root avoids authored passage rectangles
+ANCHOR: shallow-west / shallow-west garden 7; surface=(14.688, 3.018); height=1.00; foreground=False
+PASS: shallow-central garden 8 root sits on its recorded surface
+PASS: shallow-central garden 8 has terrain support within 0.3 units
+PASS: shallow-central garden 8 root avoids authored passage rectangles
+ANCHOR: shallow-central / shallow-central garden 8; surface=(23.313, -1.145); height=1.60; foreground=False
+PASS: shallow-central garden 9 root sits on its recorded surface
+PASS: shallow-central garden 9 has terrain support within 0.3 units
+PASS: shallow-central garden 9 root avoids authored passage rectangles
+ANCHOR: shallow-central / shallow-central garden 9; surface=(30.000, -1.500); height=0.85; foreground=False
+PASS: shallow-central garden 10 root sits on its recorded surface
+PASS: shallow-central garden 10 has terrain support within 0.3 units
+PASS: shallow-central garden 10 root avoids authored passage rectangles
+ANCHOR: shallow-central / shallow-central garden 10; surface=(27.563, 6.869); height=1.20; foreground=False
+PASS: shallow-central garden 11 root sits on its recorded surface
+PASS: shallow-central garden 11 has terrain support within 0.3 units
+PASS: shallow-central garden 11 root avoids authored passage rectangles
+ANCHOR: shallow-central / shallow-central garden 11; surface=(43.813, 4.750); height=1.50; foreground=False
+PASS: central garden 12 root sits on its recorded surface
+PASS: central garden 12 has terrain support within 0.3 units
+PASS: central garden 12 root avoids authored passage rectangles
+ANCHOR: central / central garden 12; surface=(21.813, -8.875); height=1.70; foreground=False
+PASS: central garden 13 root sits on its recorded surface
+PASS: central garden 13 has terrain support within 0.3 units
+PASS: central garden 13 root avoids authored passage rectangles
+ANCHOR: central / central garden 13; surface=(28.000, -12.392); height=2.50; foreground=False
+PASS: central garden 14 root sits on its recorded surface
+PASS: central garden 14 has terrain support within 0.3 units
+PASS: central garden 14 root avoids authored passage rectangles
+ANCHOR: central / central garden 14; surface=(38.375, -15.734); height=1.40; foreground=False
+PASS: central garden 15 root sits on its recorded surface
+PASS: central garden 15 has terrain support within 0.3 units
+PASS: central garden 15 root avoids authored passage rectangles
+ANCHOR: central / central garden 15; surface=(43.750, -14.414); height=0.85; foreground=False
+PASS: central garden 16 root sits on its recorded surface
+PASS: central garden 16 has terrain support within 0.3 units
+PASS: central garden 16 root avoids authored passage rectangles
+ANCHOR: central / central garden 16; surface=(47.125, -6.173); height=1.60; foreground=False
+PASS: central garden 17 root sits on its recorded surface
+PASS: central garden 17 has terrain support within 0.3 units
+PASS: central garden 17 root avoids authored passage rectangles
+ANCHOR: central / central garden 17; surface=(30.688, -20.738); height=1.40; foreground=False
+PASS: central garden 18 root sits on its recorded surface
+PASS: central garden 18 has terrain support within 0.3 units
+PASS: central garden 18 root avoids authored passage rectangles
+ANCHOR: central / central garden 18; surface=(34.063, -23.613); height=1.90; foreground=False
+PASS: west-caves garden 19 root sits on its recorded surface
+PASS: west-caves garden 19 has terrain support within 0.3 units
+PASS: west-caves garden 19 root avoids authored passage rectangles
+ANCHOR: west-caves / west-caves garden 19; surface=(-13.313, -17.172); height=2.40; foreground=False
+PASS: west-caves garden 20 root sits on its recorded surface
+PASS: west-caves garden 20 has terrain support within 0.3 units
+PASS: west-caves garden 20 root avoids authored passage rectangles
+ANCHOR: west-caves / west-caves garden 20; surface=(1.313, -18.188); height=1.60; foreground=False
+PASS: west-deep garden 21 root sits on its recorded surface
+PASS: west-deep garden 21 has terrain support within 0.3 units
+PASS: west-deep garden 21 root avoids authored passage rectangles
+ANCHOR: west-deep / west-deep garden 21; surface=(7.250, -26.334); height=1.50; foreground=False
+PASS: west-deep garden 22 root sits on its recorded surface
+PASS: west-deep garden 22 has terrain support within 0.3 units
+PASS: west-deep garden 22 root avoids authored passage rectangles
+ANCHOR: west-deep / west-deep garden 22; surface=(13.688, -29.009); height=2.30; foreground=False
+PASS: west-deep garden 23 root sits on its recorded surface
+PASS: west-deep garden 23 has terrain support within 0.3 units
+PASS: west-deep garden 23 root avoids authored passage rectangles
+ANCHOR: west-deep / west-deep garden 23; surface=(-12.938, -30.613); height=1.60; foreground=False
+PASS: west-deep garden 24 root sits on its recorded surface
+PASS: west-deep garden 24 has terrain support within 0.3 units
+PASS: west-deep garden 24 root avoids authored passage rectangles
+ANCHOR: west-deep / west-deep garden 24; surface=(0.125, -37.273); height=1.90; foreground=False
+PASS: west-deep garden 25 root sits on its recorded surface
+PASS: west-deep garden 25 has terrain support within 0.3 units
+PASS: west-deep garden 25 root avoids authored passage rectangles
+ANCHOR: west-deep / west-deep garden 25; surface=(-6.813, -40.418); height=1.00; foreground=False
+PASS: west-deep garden 26 root sits on its recorded surface
+PASS: west-deep garden 26 has terrain support within 0.3 units
+PASS: west-deep garden 26 root avoids authored passage rectangles
+ANCHOR: west-deep / west-deep garden 26; surface=(5.750, -42.885); height=1.80; foreground=False
+PASS: west-deep garden 27 root sits on its recorded surface
+PASS: west-deep garden 27 has terrain support within 0.3 units
+PASS: west-deep garden 27 root avoids authored passage rectangles
+ANCHOR: west-deep / west-deep garden 27; surface=(18.563, -31.771); height=2.90; foreground=False
+PASS: west-deep garden 28 root sits on its recorded surface
+PASS: west-deep garden 28 has terrain support within 0.3 units
+PASS: west-deep garden 28 root avoids authored passage rectangles
+ANCHOR: west-deep / west-deep garden 28; surface=(23.313, -39.845); height=1.40; foreground=False
+PASS: deep-central garden 29 root sits on its recorded surface
+PASS: deep-central garden 29 has terrain support within 0.3 units
+PASS: deep-central garden 29 root avoids authored passage rectangles
+ANCHOR: deep-central / deep-central garden 29; surface=(40.750, -30.448); height=1.70; foreground=False
+PASS: deep-central garden 30 root sits on its recorded surface
+PASS: deep-central garden 30 has terrain support within 0.3 units
+PASS: deep-central garden 30 root avoids authored passage rectangles
+ANCHOR: deep-central / deep-central garden 30; surface=(46.250, -34.806); height=2.80; foreground=False
+PASS: east-arch garden 31 root sits on its recorded surface
+PASS: east-arch garden 31 has terrain support within 0.3 units
+PASS: east-arch garden 31 root avoids authored passage rectangles
+ANCHOR: east-arch / east-arch garden 31; surface=(56.313, -2.958); height=2.20; foreground=False
+PASS: east-arch garden 32 root sits on its recorded surface
+PASS: east-arch garden 32 has terrain support within 0.3 units
+PASS: east-arch garden 32 root avoids authored passage rectangles
+ANCHOR: east-arch / east-arch garden 32; surface=(66.563, -4.063); height=0.90; foreground=False
+PASS: east-arch garden 33 root sits on its recorded surface
+PASS: east-arch garden 33 has terrain support within 0.3 units
+PASS: east-arch garden 33 root avoids authored passage rectangles
+ANCHOR: east-arch / east-arch garden 33; surface=(72.750, -5.112); height=1.80; foreground=False
+PASS: east-arch garden 34 root sits on its recorded surface
+PASS: east-arch garden 34 has terrain support within 0.3 units
+PASS: east-arch garden 34 root avoids authored passage rectangles
+ANCHOR: east-arch / east-arch garden 34; surface=(69.688, -15.029); height=0.75; foreground=False
+PASS: east-arch garden 35 root sits on its recorded surface
+PASS: east-arch garden 35 has terrain support within 0.3 units
+PASS: east-arch garden 35 root avoids authored passage rectangles
+ANCHOR: east-arch / east-arch garden 35; surface=(75.563, -19.969); height=3.10; foreground=False
+PASS: east-arch garden 36 root sits on its recorded surface
+PASS: east-arch garden 36 has terrain support within 0.3 units
+PASS: east-arch garden 36 root avoids authored passage rectangles
+ANCHOR: east-arch / east-arch garden 36; surface=(56.875, -18.854); height=1.20; foreground=False
+PASS: east-top garden 37 root sits on its recorded surface
+PASS: east-top garden 37 has terrain support within 0.3 units
+PASS: east-top garden 37 root avoids authored passage rectangles
+ANCHOR: east-top / east-top garden 37; surface=(79.188, 2.983); height=1.80; foreground=False
+PASS: east-top garden 38 root sits on its recorded surface
+PASS: east-top garden 38 has terrain support within 0.3 units
+PASS: east-top garden 38 root avoids authored passage rectangles
+ANCHOR: east-top / east-top garden 38; surface=(80.375, 11.368); height=1.40; foreground=False
+PASS: east-top garden 39 root sits on its recorded surface
+PASS: east-top garden 39 has terrain support within 0.3 units
+PASS: east-top garden 39 root avoids authored passage rectangles
+ANCHOR: east-top / east-top garden 39; surface=(62.813, 7.313); height=1.20; foreground=False
+PASS: east-deep garden 40 root sits on its recorded surface
+PASS: east-deep garden 40 has terrain support within 0.3 units
+PASS: east-deep garden 40 root avoids authored passage rectangles
+ANCHOR: east-deep / east-deep garden 40; surface=(55.125, -34.254); height=1.10; foreground=False
+PASS: east-deep garden 41 root sits on its recorded surface
+PASS: east-deep garden 41 has terrain support within 0.3 units
+PASS: east-deep garden 41 root avoids authored passage rectangles
+ANCHOR: east-deep / east-deep garden 41; surface=(59.000, -36.020); height=1.40; foreground=False
+PASS: east-deep garden 42 root sits on its recorded surface
+PASS: east-deep garden 42 has terrain support within 0.3 units
+PASS: east-deep garden 42 root avoids authored passage rectangles
+ANCHOR: east-deep / east-deep garden 42; surface=(68.750, -33.684); height=2.00; foreground=False
+PASS: east-deep garden 43 root sits on its recorded surface
+PASS: east-deep garden 43 has terrain support within 0.3 units
+PASS: east-deep garden 43 root avoids authored passage rectangles
+ANCHOR: east-deep / east-deep garden 43; surface=(78.125, -33.625); height=3.00; foreground=False
+PASS: east-deep garden 44 root sits on its recorded surface
+PASS: east-deep garden 44 has terrain support within 0.3 units
+PASS: east-deep garden 44 root avoids authored passage rectangles
+ANCHOR: east-deep / east-deep garden 44; surface=(69.063, -42.443); height=2.30; foreground=False
+PASS: east-deep garden 45 root sits on its recorded surface
+PASS: east-deep garden 45 has terrain support within 0.3 units
+PASS: east-deep garden 45 root avoids authored passage rectangles
+ANCHOR: east-deep / east-deep garden 45; surface=(75.313, -42.700); height=0.90; foreground=False
+PASS: Authored clusters reference actual sprite assets: 132
+SOURCE ASSET: Assets/ThirdParty/UnderwaterDressing/Ansimuz/props.png; sprite instances=67
+SOURCE ASSET: Assets/ThirdParty/UnderwaterDressing/Reactorcore/sea bush weed 2.png; sprite instances=16
+SOURCE ASSET: Assets/ThirdParty/UnderwaterDressing/Reactorcore/sea flora plant 1.png; sprite instances=15
+SOURCE ASSET: Assets/ThirdParty/UnderwaterDressing/Reactorcore/seaweed 1.png; sprite instances=16
+SOURCE ASSET: Assets/ThirdParty/UnderwaterDressing/Reactorcore/seaweed 4.png; sprite instances=18
+PASS: spawn has a radius-0.6 clear player position within 3 units
+VIEW spawn: requested=(0.000, 0.000); chosen=(0.000, 0.000); adjustment=0.000
+PASS: spawn camera stays within the original world image
+PASS: spawn retains an enabled protagonist sprite
+PASS: spawn protagonist width at 720px height >=48px: 62.8
+PASS: spawn protagonist stays inside the camera view
+PASS: spawn protagonist alpha and camera visibility are preserved
+CAPTURE: ArtDirection/reef-dressing-v02/spawn.png (1672 x 941)
+PASS: central has a radius-0.6 clear player position within 3 units
+VIEW central: requested=(38.125, -11.250); chosen=(38.125, -11.250); adjustment=0.000
+PASS: central camera stays within the original world image
+PASS: central retains an enabled protagonist sprite
+PASS: central protagonist width at 720px height >=48px: 62.8
+PASS: central protagonist stays inside the camera view
+PASS: central protagonist alpha and camera visibility are preserved
+CAPTURE: ArtDirection/reef-dressing-v02/central.png (1672 x 941)
+PASS: west-deep has a radius-0.6 clear player position within 3 units
+VIEW west-deep: requested=(8.125, -34.688); chosen=(8.125, -34.688); adjustment=0.000
+PASS: west-deep camera stays within the original world image
+PASS: west-deep retains an enabled protagonist sprite
+PASS: west-deep protagonist width at 720px height >=48px: 62.8
+PASS: west-deep protagonist stays inside the camera view
+PASS: west-deep protagonist alpha and camera visibility are preserved
+CAPTURE: ArtDirection/reef-dressing-v02/west-deep.png (1672 x 941)
+PASS: east-arch has a radius-0.6 clear player position within 3 units
+VIEW east-arch: requested=(67.500, -11.563); chosen=(67.500, -11.563); adjustment=0.000
+PASS: east-arch camera stays within the original world image
+PASS: east-arch retains an enabled protagonist sprite
+PASS: east-arch protagonist width at 720px height >=48px: 62.8
+PASS: east-arch protagonist stays inside the camera view
+PASS: east-arch protagonist alpha and camera visibility are preserved
+CAPTURE: ArtDirection/reef-dressing-v02/east-arch.png (1672 x 941)
+PASS: east-deep has a radius-0.6 clear player position within 3 units
+VIEW east-deep: requested=(60.000, -30.313); chosen=(60.000, -30.313); adjustment=0.000
+PASS: east-deep camera stays within the original world image
+PASS: east-deep retains an enabled protagonist sprite
+PASS: east-deep protagonist width at 720px height >=48px: 62.8
+PASS: east-deep protagonist stays inside the camera view
+PASS: east-deep protagonist alpha and camera visibility are preserved
+CAPTURE: ArtDirection/reef-dressing-v02/east-deep.png (1672 x 941)
+PASS: spawn-16x10 camera stays within the original world image
+PASS: spawn-16x10 retains an enabled protagonist sprite
+PASS: spawn-16x10 protagonist width at 720px height >=48px: 62.8
+PASS: spawn-16x10 protagonist stays inside the camera view
+PASS: spawn-16x10 protagonist alpha and camera visibility are preserved
+CAPTURE: ArtDirection/reef-dressing-v02/spawn-16x10.png (1440 x 900)
+PASS: Map view disables added depth occlusion
+CAPTURE: ArtDirection/reef-dressing-v02/map.png (1672 x 941)
+PASS: Gameplay restores added depth renderers
+PASS: Terrain collider identities remain unchanged
+PASS: Terrain transforms and shapes remain unchanged
+PASS: Other actors and scene objects remain in their original positions
+VISUAL REVIEW REQUIRED: inspect all five gameplay captures for staggered silhouettes, grounded roots, passage seams and player readability.
+PASS: Player transform restored after regional captures
+Restored player/body/trail history, world state, camera, parallax positions, renderer visibility and material property blocks.
+RESULT: PASS

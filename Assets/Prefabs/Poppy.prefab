@@ -308,6 +308,7 @@ GameObject:
   - component: {fileID: 6476694306545898507}
   - component: {fileID: 6476694306545898505}
   - component: {fileID: 6476694306545898506}
+  - component: {fileID: 6908585276577429371}
   m_Layer: 0
   m_Name: Poppy (Small Fish)
   m_TagString: Eatable
@@ -349,7 +350,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 2a93dbda0329cab4e8481bd5e4104557, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -708,6 +709,21 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &6908585276577429371
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6476694306545898548}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5887234fb45e92341b073a499318ce97, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pixelMaterial: {fileID: 2100000, guid: 2a93dbda0329cab4e8481bd5e4104557, type: 2}
+  pixelsPerWorldUnit: 32
+  referenceBodyWidth: 2.390625
 --- !u!1 &6476694306958265170
 GameObject:
   m_ObjectHideFlags: 0

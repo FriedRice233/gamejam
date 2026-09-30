@@ -1,0 +1,7 @@
+Marine life validation - 2026-09-30T06:47:47.1002228Z
+PASS Shrimp Body at (6.3, 0.0, 1.0): edible, 1 HP, complete references, clear of terrain
+PASS Shrimp Body at (48.8, -16.9, 1.0): edible, 1 HP, complete references, clear of terrain
+PASS Hermit-Crab Body at (1.5, -9.5, 1.0): edible, 1 HP, complete references, clear of terrain
+PASS Hermit-Crab Body at (23.6, -8.4, 1.0): edible, 1 HP, complete references, clear of terrain
+PASS Scallop Body at (5.9, -9.6, 1.0): edible, 1 HP, complete references, clear of terrain
+PASS Scallop Body at (32.2, -20.2, 1.0): edible, 1 HP, complete references, clear of terrain

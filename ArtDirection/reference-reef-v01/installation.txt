@@ -1,0 +1,7 @@
+Reference reef installed in Assets/Scenes/Level 1.unity
+Original reference image: Assets/Textures/ReferenceReef/Underwater Ruins Reference.jpg
+World units: (x:-20.00, y:-44.75, width:104.50, height:58.81)
+Rock polygon objects: 63
+Image is unmodified and world anchored. Thin ornamental columns are non-solid.
+Original scenery is disabled and retained. Saved scene backup: ArtDirection/reference-reef-v01/originals/scene-before-install.unity
+WASD swim / Space boost / Left click bubbles / M whole-map overview.

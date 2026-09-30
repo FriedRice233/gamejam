@@ -1,0 +1,29 @@
+新增可食用海洋生物，2026-09-30
+
+种类：小虾 Shrimp、寄居蟹 Hermit-Crab、扇贝 Scallop。
+数量：关卡 Level 1 每种放入两只，共六只，统一放在 Edible Marine Life 分组下。
+画面：每种一张透明像素 PNG，1024×512，四列两行，左右各四帧，共24帧。原始生成图片保存在 generated，排版后的图集保存在 atlases。
+生成方式：内置 image_gen。完整生成提示词保存为 prompts.json；帧位置与排版记录见 components 和 packing-report.json。
+
+游戏接入：
+- 小虾复用 ReferenceReefSwimmer 在附近水域游动。
+- 寄居蟹复用 CrabPatrol 在礁石上缓慢横向活动。
+- 扇贝停留在礁石附近，循环开合。
+- 三种生物均使用现有 Eatable、EatableMovement、AIHealth 与 Destory，带真实碰撞，1点血量，可以被玩家吃掉。
+- 复用原有进食音效、消失反馈与回复逻辑；没有改动主角图片、玩家脚本、现有捕食脚本或之前的鱼类图片。
+
+正式资产：
+Assets/Graphics/MarineLife/：三张图集。
+Assets/Animations/MarineLife/：三套控制器、六个左右动画剪辑。
+Assets/Prefabs/MarineLife/：三个可复用生物预制件。
+Assets/Editor/MarineLifeSetup.cs：独立编辑器安装、验证、删除入口。
+Assets/Editor/MarineLifeRuntimeValidation.cs：只在暂停播放时执行的真实捕食碰撞验证，不进入游戏构建。
+
+验证：
+validation.txt：六只生物均有完整可食用组件、血量、音效、动画和透明图片，出生位置不与地形重叠。
+runtime-feeding-validation.txt：用临时复制的三种生物测试实际玩家碰撞；每种均被吃掉、隐藏图片、玩家血量从2.50回复到2.55。测试后清理复制品并恢复现场。
+final-check.json：现有受保护资源校验、Unity运行状态和错误记录。
+preview.png：三种新素材总览；gameplay.png：游戏内截图。
+
+撤回：停止Unity播放，在编辑器菜单 Tools/Codex/Marine Life/Remove Added Population 删除新增分组，或运行 Tools/Marine-Life.ps1 remove。
+这只移除新增六只生物，保留已有鱼类和关卡；新素材仍留在项目中可重用。originals/scene-before-add.unity 是添加前的完整场景备份，通常无需整场景恢复。

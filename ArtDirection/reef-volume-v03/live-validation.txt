@@ -1,0 +1,33 @@
+Live fish motion observation - 2026-09-30T08:53:14.9580026Z
+Scene: Assets/Scenes/Level 1.unity
+Read-only: existing actors, Rigidbody2D.position and Animator Horizontal; no input, state writes, physics stepping or teleports.
+Game seconds=12.001; samples=3633; NPC count=23; max sample gap=0.1000s; gaps >= 0.12s=0
+Observed gameplay Time.deltaTime: average=3.303ms; maximum=100.000ms. Observed Time.unscaledDeltaTime: average=3.368ms; maximum=334.142ms; rendered frames skipped by editor observer=0. No FPS pass/fail threshold is imposed.
+Checks: successive nonzero Horizontal sign reversals < 0.12s (sign dead zone 0.01); unexplained displacement > max(0.75 units, 3 * flee speed * sample dt).
+Exclusions: inactive/dead/missing actors, absent animator, player contact and 0.4s after health loss/contact/start. These exclusions are not claimed as tested swimming.
+Shrimp Body: eligible intervals=3542; excluded samples=90; sign flips=3; rapid repeated flips=0; large jumps=0; max step=0.0160; max sampled speed=7.988
+Shrimp Body: eligible intervals=3542; excluded samples=90; sign flips=3; rapid repeated flips=0; large jumps=0; max step=0.0160; max sampled speed=8.494
+Phillip (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=2; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.679
+Phillip (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=1; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.679
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=3; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.179
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=2; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.679
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=3; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.679
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=3; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.179
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=1; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.679
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=3; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.678
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=3; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.679
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=1; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.678
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=3; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.679
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=2; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.679
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=2; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.680
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=2; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.678
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=2; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.681
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=3; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.680
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=3; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.679
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=3; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.679
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=3; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.678
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=4; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.679
+Poppy (Small Fish): eligible intervals=3542; excluded samples=90; sign flips=2; rapid repeated flips=0; large jumps=0; max step=0.0220; max sampled speed=11.679
+Totals: eligible intervals=81466; sign flips=57; rapid repeated flips=0; large jumps=0
+PASS: no threshold violations during the observed eligible intervals.
+This sampled observation does not replace visual review or prove all future motion is jitter-free.

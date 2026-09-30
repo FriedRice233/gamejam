@@ -79,8 +79,6 @@ public class EatableMovement : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(location);
-
         if ((animator.GetComponent<Animator>().GetCurrentAnimatorStateInfo(0).IsName("SpawnLeft") == true) || (animator.GetComponent<Animator>().GetCurrentAnimatorStateInfo(0).IsName("SpawnRight") == true))
         {
             immune = false;
@@ -195,7 +193,6 @@ public class EatableMovement : MonoBehaviour
     }
 
     public void flee(){
-        Debug.Log("RUN");
         change = 20;
         fleeDirection = (new Vector3(playerPos.x - transform.position.x, playerPos.y - transform.position.y, transform.position.z).normalized)*movementX;
         speed = defaultSpeed/2;
@@ -212,4 +209,3 @@ public class EatableMovement : MonoBehaviour
     }
 
 }
-

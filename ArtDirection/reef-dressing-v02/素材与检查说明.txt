@@ -1,0 +1,23 @@
+已保存场景：Assets/Scenes/Level 1.unity
+
+新增网络素材：
+1. Luis Zuno / Ansimuz — Underwater Diving Pack，CC0 美术。
+   https://opengameart.org/content/underwater-diving-pack
+2. Reactorcore — Nature Props Aquatic Underwater，CC0。
+   https://opengameart.org/content/nature-props-aquatic-underwater
+来源、授权、使用范围保存在 Assets/ThirdParty/UnderwaterDressing/SOURCES.txt。
+仅导入美术 PNG，不使用下载包中的程序或音乐。PNG 像素未重绘，精灵切片及颜色调整在 Unity 中完成。
+
+本次构图：46 组沿岩台摆放的植被、12 组较暗近景、11 处像素遗迹。
+撤掉规律网格植物和开局完整几何大拱，改用不同高度、间距、朝向的组合。
+地形附着层随地形移动，近景有轻微视差并在主角附近淡出；远景保持较低对比度。
+保留原来的地形碰撞和角色。浅水桥通路清除残留三角图像碎片，物理开口不变。
+
+检查图：spawn / central / west-deep / east-arch / east-deep / spawn-16x10 / map.png。
+自动检查：dressing-validation.txt（岩台支撑、通路避让、主角尺寸、摄像机边界及原对象不变）。
+截图工具瞬移前会暂时禁用并保存拖尾，完成后恢复，避免截图中出现假的长黑线。
+安装前场景备份：before-dressing/scene-before-install.unity。
+
+源压缩包 SHA256：
+Ansimuz: C260ACDFF6C72AE4F181B962265DB65009A3132D59782CFAEE6E4E83B6E7F897
+Reactorcore: C99BC454C4B5C276FAFC56A43FE512AAD696A8BE8A58F25DD004B6D45C23614E

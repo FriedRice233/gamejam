@@ -1,0 +1,19 @@
+参考图海底遗迹关卡
+
+场景：Assets/Scenes/Level 1.unity
+操作：WASD 游动；空格冲刺；鼠标左键吐泡泡；M 切换全图 / 跟随视角。
+
+原图作为固定世界坐标的场景美术，未随相机移动或拉伸。源 JPG 保持原文件，点采样、不压缩、不启用景深。岩壁、地面与平台使用可编辑的 PolygonCollider2D。少量水道使用同深度的原图水域拼片，并同步在岩体碰撞中切开；细遗迹柱、海草为可穿过装饰。
+
+关卡入口位于参考图 (320,225)，世界坐标 (0,0)。16 像素 = 1 世界单位。世界大小 104.5 × 58.8125。
+
+Unity Hierarchy 中 Reference Reef - Playable Ruins 包含关卡美术、实体岩体、水道、边界和镜头控制。旧 Scenery、Tile Map Bound、Tile Map Design 等对象已禁用保留；角色、血量、吐泡泡、音乐继续使用原项目。
+
+重建：Tools > Codex > Reference Reef > Rebuild Level From Reference（停止播放并先保存场景）。
+碰撞源数据：Tools/reference-reef-layout.json。
+验证：Tools > Codex > Reference Reef > Verify Geometry And Capture。
+验证输出：本目录 validation.txt、runtime-validation.txt、navigation-paths.json、overview.png。
+修改前完整场景：originals/Assets/Scenes/Level 1.unity。
+
+注意：场景使用完整参考画面加独立可编辑碰撞，珊瑚、石纹和远景保存在原图中，尚未逐个拆成独立精灵。
+开局可见性修正：每次开始强制使用主角跟随视角，相机尺寸 5.5。开局显示 YOU 位置提示；M 查看全图时提示持续显示；F 立即回到主角。环境使用更暗的深蓝色调和轻微暗角，角色保留原本亮度。启动检查记录在 startup-validation.txt。

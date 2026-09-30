@@ -1,0 +1,70 @@
+Shader "Reference Reef/Environment"
+{
+    Properties
+    {
+        [PerRendererData] _MainTex ("Reference artwork", 2D) = "white" {}
+        _EnvironmentTint ("Water tint", Color) = (0.60,0.69,0.82,1)
+        _Exposure ("Environment brightness", Range(0.2,1.5)) = 0.82
+        _Saturation ("Environment saturation", Range(0,1.5)) = 0.78
+        _Vignette ("Edge shade", Range(0,0.5)) = 0.22
+        _TerrainMask ("Solid reef and open water", 2D) = "black" {}
+        _PassageMask ("Authored passage exclusion", 2D) = "black" {}
+        _SeparateWater ("Render reef independently of water", Float) = 0
+    }
+    SubShader
+    {
+        Tags { "Queue"="Transparent" "RenderType"="Transparent" "CanUseSpriteAtlas"="True" }
+        Cull Off
+        ZWrite Off
+        Blend SrcAlpha OneMinusSrcAlpha
+        Pass
+        {
+            Tags { "LightMode"="SRPDefaultUnlit" }
+            CGPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #include "UnityCG.cginc"
+            #include "ReefMood.cginc"
+            sampler2D _MainTex;
+            sampler2D _TerrainMask;
+            sampler2D _PassageMask;
+            float _SeparateWater;
+            struct Attributes { float4 vertex:POSITION; float2 uv:TEXCOORD0; fixed4 color:COLOR; };
+            struct Varyings { float4 vertex:SV_POSITION; float2 uv:TEXCOORD0; fixed4 color:COLOR; float4 screen:TEXCOORD1; };
+            Varyings vert(Attributes v)
+            {
+                Varyings o;
+                o.vertex = UnityObjectToClipPos(v.vertex);
+                o.uv = v.uv;
+                o.color = v.color;
+                o.screen = ComputeScreenPos(o.vertex);
+                return o;
+            }
+            fixed4 frag(Varyings i):SV_Target
+            {
+                fixed4 color = tex2D(_MainTex, i.uv) * i.color;
+                if (_SeparateWater > 0.5)
+                {
+                    float water = tex2D(_TerrainMask,i.uv).r;
+                    // Keep coral along the rock contour; remove the flat painted fish/water
+                    // in open chambers so the independent distant scenery can show through.
+                    float2 d = float2(0.013,0.023);
+                    float nearby = min(min(tex2D(_TerrainMask,i.uv+float2(d.x,0)).r,
+                                           tex2D(_TerrainMask,i.uv-float2(d.x,0)).r),
+                                       min(tex2D(_TerrainMask,i.uv+float2(0,d.y)).r,
+                                           tex2D(_TerrainMask,i.uv-float2(0,d.y)).r));
+                    nearby = min(nearby,min(min(tex2D(_TerrainMask,i.uv+d).r,tex2D(_TerrainMask,i.uv-d).r),
+                        min(tex2D(_TerrainMask,i.uv+float2(d.x,-d.y)).r,tex2D(_TerrainMask,i.uv+float2(-d.x,d.y)).r)));
+                    float blueWater = smoothstep(0.02,0.09,color.b-color.r)
+                        * (1-smoothstep(0.67,0.93,color.g/max(color.b,0.001)));
+                    float details = (1-nearby)*(1-blueWater);
+                    color.a *= max(1-smoothstep(0,0.35,water),details);
+                    color.a *= 1-tex2D(_PassageMask,i.uv).r;
+                }
+                color.rgb = GradeReef(color.rgb, i.screen.xy / i.screen.w);
+                return color;
+            }
+            ENDCG
+        }
+    }
+}

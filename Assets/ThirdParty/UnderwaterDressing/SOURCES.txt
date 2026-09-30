@@ -1,0 +1,21 @@
+Downloaded 2026-09-30 for the underwater reef scene.
+
+Underwater Diving Pack
+Author: Luis Zuno / Ansimuz
+Source: https://opengameart.org/content/underwater-diving-pack
+Author mirror: https://ansimuz.itch.io/underwater-diving
+Download: https://opengameart.org/sites/default/files/underwater-diving-files.zip
+Artwork license: CC0 / public domain. See Ansimuz/public-license.txt.
+Used: original props.png, sliced non-destructively in Unity into plants, rubble, columns and arches.
+Only artwork is imported. Pack music and demo code are not used.
+
+Nature Props Aquatic Underwater
+Author: Reactorcore
+Source: https://opengameart.org/content/nature-props-aquatic-underwater
+Download: https://opengameart.org/sites/default/files/rc_art_-_nature_aquatic.zip
+License: CC0 1.0 https://creativecommons.org/publicdomain/zero/1.0/
+Used: original individual seaweed, sea flora, sea bush and cave rock PNG sprites.
+Source readme: Reactorcore/source-info.txt.
+
+PNG source pixels are preserved. Unity scene instances adjust size, tint, material,
+sorting, sway and depth to fit the existing dark underwater art direction.
