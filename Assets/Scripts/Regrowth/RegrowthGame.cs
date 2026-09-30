@@ -1,0 +1,261 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public enum RegrowthPhase { Playing, Dead, Won }
+
+public class RegrowthGame : MonoBehaviour
+{
+    public RegrowthTuning tuning;
+    public Sprite bodySprite;
+    public Sprite[] fishSprites;
+    public Transform actor;
+    public Camera gameCamera;
+    public Collider2D BodyCollider { get; private set; }
+    public Rect world = new Rect(-35, -45, 70, 65);
+    [Header("Scene layout")]
+    public Rect shallowSpawnArea = new Rect(-29,-5,58,21);
+    public Rect[] shallowSpawnZones=new Rect[0];
+    public Rect deepSpawnArea = new Rect(-29,-38,58,20);
+    public float deepBoundaryY=-12;
+    public Vector2 chargeElitePosition=new Vector2(-21,-22), slowElitePosition=new Vector2(23,-18), bossPosition=new Vector2(13,-35);
+    public string explorationHint="向海底下潜，探索深水区";
+    public readonly bool[] unlocked = new bool[8];
+    public readonly bool[] intact = new bool[8];
+    public readonly float[] readyAt = new float[8];
+    public readonly float[] regrewAt = new float[8];
+    public readonly List<RegrowthEnemy> enemies = new List<RegrowthEnemy>();
+    public readonly List<RegrowthRemnant> remnants = new List<RegrowthRemnant>();
+    public readonly List<string> upgrades = new List<string>();
+    public int Health { get; private set; }
+    public int Experience { get; private set; }
+    public int UnlockedCount { get; private set; }
+    public int MaxHealth { get { return UnlockedCount * 3; } }
+    public int LivingCount { get { int n=0;foreach(bool b in intact)if(b)n++;return n; } }
+    public RegrowthPhase Phase { get; private set; }
+    public bool MenuOpen { get; private set; }
+    public int PendingUpgrades { get; private set; }
+    public int ElitesDefeated { get; private set; }
+    public int selectedSlot;
+    public Vector2 facing = Vector2.right;
+    public float cutReadyAt;
+    public string notice;
+    public float noticeUntil;
+    public float CamoUntil { get; private set; }
+    public float fastWaterUntil;
+    public float InkUntil { get; private set; }
+    public Vector2 inkCenter;
+    public float speedBonus, damageBonus, cooldownBonus;
+    float nextBite, nextHit, dashUntil, nextRespawn;
+    Vector2 dashDirection;
+    LineRenderer[] arms = new LineRenderer[8];
+    SpriteRenderer body;
+    Material lineMaterial;
+    static readonly int[] ArmAngles={220,320,245,295,200,340,265,275};
+    public static readonly string[] Names = {"触腕横扫","喷射推进","更长的触腕","快速游动","墨雾","具黏性的触腕","伪装","高效消化"};
+    public static readonly string[] Keys = {"H","J","被动","被动","K","被动","L","被动"};
+    public static readonly string[] Effects = {
+        "前方扇形攻击并击退敌人。", "沿最后移动方向冲刺，不提供无敌。", "横扫攻击距离增加。", "基础游动速度提高 25%。",
+        "在当前位置释放墨云，干扰敌人的追踪。", "横扫命中的敌人减速 2 秒。", "降低敌人发现能力；攻击或受击立即解除。", "吞食或拾取营养时额外回复 1 生命。"};
+    public static readonly string[] RemnantEffects = {
+        "原地进行一次短暂横扫。", "水流推开附近敌人。", "长触腕在原地扫过一次。", "经过水流区短暂加速。",
+        "留下短时墨云。", "留下减速黏液。", "首次进入隐蔽区获得短暂伪装。", "拾取一次回复 1 生命，不提供经验或额外治疗。"};
+
+    void Awake()
+    {
+        Time.timeScale=1;Phase=RegrowthPhase.Playing;UnlockedCount=4;Health=12;
+        for(int i=0;i<4;i++){unlocked[i]=true;intact[i]=true;regrewAt[i]=-10;}
+        body=actor.GetComponent<SpriteRenderer>();body.sprite=bodySprite;
+        BodyCollider=RegrowthContact.AddBody(body);
+        lineMaterial=new Material(Shader.Find("Sprites/Default"));
+        for(int i=0;i<8;i++)
+        {
+            var go=new GameObject("Tentacle "+(i+1)+" - "+Names[i]);go.transform.SetParent(actor,false);
+            var line=go.AddComponent<LineRenderer>();line.sharedMaterial=lineMaterial;line.useWorldSpace=false;
+            line.positionCount=9;line.numCapVertices=4;line.startWidth=.17f;line.endWidth=.025f;
+            line.startColor=new Color(.38f,.84f,.97f);line.endColor=new Color(.7f,.47f,1);line.sortingLayerID=body.sortingLayerID;line.sortingOrder=9;arms[i]=line;
+        }
+        for(int i=0;i<tuning.shallowPopulation;i++)SpawnNormal(false,i%4);
+        for(int i=0;i<tuning.deepPopulation;i++)SpawnNormal(true,i%4);
+        SpawnEnemy(4,chargeElitePosition);SpawnEnemy(5,slowElitePosition);SpawnEnemy(6,bossPosition);
+        nextRespawn=Time.time+tuning.respawnSeconds;
+        Say("捕食获得营养与经验。TAB 查看八条触手；向下探索深水区。",8);
+    }
+    void OnDestroy(){Time.timeScale=1;if(lineMaterial!=null)Destroy(lineMaterial);}
+    void Update()
+    {
+        if(Phase!=RegrowthPhase.Playing){if(Input.GetKeyDown(KeyCode.R))Restart();return;}
+        if(Input.GetKeyDown(KeyCode.Tab))ToggleMenu();
+        if(Input.GetKeyDown(KeyCode.Escape)&&MenuOpen)ToggleMenu();
+        if(MenuOpen||PendingUpgrades>0)return;
+        Vector2 movement=new Vector2(Input.GetAxisRaw("Horizontal"),Input.GetAxisRaw("Vertical")).normalized;
+        if(movement.sqrMagnitude>.01f)facing=movement;
+        float speed=tuning.swimSpeed*(Has(3)?1.25f:1)*(1+speedBonus)*(Time.time<fastWaterUntil?1.4f:1);
+        Vector2 step=Time.time<dashUntil?dashDirection*14:movement*speed;
+        MoveActor(step*Time.deltaTime);
+        if(Input.GetKey(KeyCode.Space))Bite();
+        if(Input.GetKeyDown(KeyCode.H))UseSkill(0);
+        if(Input.GetKeyDown(KeyCode.J))UseSkill(1);
+        if(Input.GetKeyDown(KeyCode.K))UseSkill(4);
+        if(Input.GetKeyDown(KeyCode.L))UseSkill(6);
+        if(Time.time>=nextRespawn)
+        {
+            int shallow=0,deep=0;foreach(var e in enemies)if(e!=null&&e.kind<4){if(e.transform.position.y<deepBoundaryY)deep++;else shallow++;}
+            if(shallow<tuning.shallowPopulation)SpawnNormal(false,Random.Range(0,4));
+            if(deep<tuning.deepPopulation)SpawnNormal(true,Random.Range(0,4));
+            nextRespawn=Time.time+tuning.respawnSeconds;
+        }
+    }
+    public void MoveActor(Vector2 delta)
+    {
+        Vector2 pos=actor.position;
+        var hit=Physics2D.CircleCast(pos,.42f,delta.normalized,delta.magnitude,1<<8);
+        if(hit.collider!=null)delta=delta.normalized*Mathf.Max(0,hit.distance-.05f);
+        pos+=delta;pos.x=Mathf.Clamp(pos.x,world.xMin+.8f,world.xMax-.8f);pos.y=Mathf.Clamp(pos.y,world.yMin+.8f,world.yMax-.8f);
+        actor.position=new Vector3(pos.x,pos.y,0);
+    }
+    void LateUpdate()
+    {
+        if(actor==null)return;
+        float scale=1+(UnlockedCount-4)*.13f;actor.localScale=Vector3.one*scale;
+        body.flipX=facing.x<0;
+        body.color=Time.time<CamoUntil?new Color(.5f,1,1,.4f):Time.time<nextHit?new Color(1,.5f,.7f):Color.white;
+        for(int i=0;i<8;i++)
+        {
+            arms[i].enabled=unlocked[i];if(!unlocked[i])continue;
+            float length=intact[i]?Mathf.Lerp(.12f,1,Mathf.Clamp01((Time.time-regrewAt[i])/.5f)):.12f;
+            float a=ArmAngles[i]*Mathf.Deg2Rad;
+            for(int j=0;j<9;j++){float t=j/8f;arms[i].SetPosition(j,new Vector3(Mathf.Cos(a)*(.18f+t*.9f*length)+Mathf.Sin(t*6+Time.time*3+i)*.12f*t*length,-.25f+Mathf.Sin(a)*t*1.1f*length,0));}
+            arms[i].startColor=intact[i]?new Color(.4f,.82f,.98f):new Color(.36f,.32f,.45f);
+        }
+        float h=gameCamera.orthographicSize,w=h*gameCamera.aspect;
+        Vector3 target=new Vector3(Mathf.Clamp(actor.position.x,world.xMin+w,world.xMax-w),Mathf.Clamp(actor.position.y,world.yMin+h,world.yMax-h),-10);
+        gameCamera.transform.position=Vector3.Lerp(gameCamera.transform.position,target,1-Mathf.Exp(-8*Time.unscaledDeltaTime));
+    }
+    public bool Has(int slot){return unlocked[slot]&&intact[slot];}
+    public void Say(string text,float seconds=3){notice=text;noticeUntil=Time.unscaledTime+seconds;}
+    public void ToggleMenu(){if(Phase!=RegrowthPhase.Playing||PendingUpgrades>0)return;MenuOpen=!MenuOpen;PauseState();}
+    void PauseState(){Time.timeScale=MenuOpen||PendingUpgrades>0||Phase!=RegrowthPhase.Playing?0:1;}
+    public bool Damage(int amount,bool bypassCooldown=false)
+    {
+        if(Phase!=RegrowthPhase.Playing||amount<=0||(!bypassCooldown&&Time.time<nextHit))return false;
+        CamoUntil=0;Health=Mathf.Max(0,Health-amount);nextHit=Time.time+.7f;
+        int target=Mathf.CeilToInt(Health/3f);
+        while(LivingCount>target){var choices=new List<int>();for(int i=0;i<8;i++)if(intact[i])choices.Add(i);Break(choices[Random.Range(0,choices.Count)]);}
+        if(LivingCount<4){Phase=RegrowthPhase.Dead;MenuOpen=false;Say("现存触手少于四条，本局结束。",100);PauseState();}
+        return true;
+    }
+    void Break(int slot)
+    {
+        bool longSweep=Has(2),sticky=Has(5);intact[slot]=false;
+        if(slot==6)CamoUntil=0;
+        var obj=new GameObject("Remnant - "+Names[slot]);obj.transform.position=actor.position;
+        var rem=obj.AddComponent<RegrowthRemnant>();rem.Initialize(this,slot,longSweep,sticky);remnants.Add(rem);
+        while(remnants.Count>2){var old=remnants[0];remnants.RemoveAt(0);if(old!=null)Destroy(old.gameObject);}
+    }
+    public bool Detach(int slot)
+    {
+        if(Phase!=RegrowthPhase.Playing||!Has(slot)||LivingCount<=4||Time.time<cutReadyAt)return false;
+        Health-=3;Break(slot);cutReadyAt=Time.time+3;MenuOpen=false;PauseState();Say(Names[slot]+" 已断离，残留持续 6 秒。");return true;
+    }
+    public void Heal(int amount)
+    {
+        if(Phase!=RegrowthPhase.Playing||amount<=0)return;
+        Health=Mathf.Min(MaxHealth,Health+amount);
+        int target=Mathf.CeilToInt(Health/3f);
+        while(LivingCount<target)
+        {
+            var choices=new List<int>();for(int i=0;i<8;i++)if(unlocked[i]&&!intact[i])choices.Add(i);
+            if(choices.Count==0)break;int slot=choices[Random.Range(0,choices.Count)];intact[slot]=true;regrewAt[slot]=Time.time;
+            for(int i=remnants.Count-1;i>=0;i--)if(remnants[i]==null||remnants[i].slot==slot){if(remnants[i]!=null)Destroy(remnants[i].gameObject);remnants.RemoveAt(i);}
+            Say(Names[slot]+" 已再生，能力恢复。");
+        }
+    }
+    public void Nutrition(int heal,int xp)
+    {
+        if(Phase!=RegrowthPhase.Playing)return;
+        Heal(heal+(Has(7)?1:0));
+        if(UnlockedCount==8){Experience=0;return;}
+        Experience+=xp;
+        while(Experience>=20&&UnlockedCount<8)
+        {
+            Experience-=20;int slot=UnlockedCount++;unlocked[slot]=true;intact[slot]=true;regrewAt[slot]=Time.time;Health+=3;PendingUpgrades++;
+            Say("新触手："+Names[slot]+"。选择一项强化。",6);
+        }
+        if(UnlockedCount==8)Experience=0;
+        PauseState();
+    }
+    public void ChooseUpgrade(int index)
+    {
+        if(PendingUpgrades<=0||index<0||index>2)return;
+        if(index==0){damageBonus+=.2f;upgrades.Add("强力横扫 +20%");}
+        if(index==1){speedBonus+=.1f;upgrades.Add("游动效率 +10%");}
+        if(index==2){cooldownBonus+=.1f;upgrades.Add("技能冷却 -10%");}
+        PendingUpgrades--;PauseState();
+    }
+    public void Bite()
+    {
+        if(Time.time<nextBite||Phase!=RegrowthPhase.Playing)return;nextBite=Time.time+tuning.biteCooldown;CamoUntil=0;
+        RegrowthEnemy nearest=null;float closest=2.2f;
+        foreach(var enemy in enemies)if(enemy!=null){Vector2 d=(Vector2)enemy.transform.position-(Vector2)actor.position;float dist=d.magnitude;if(dist<closest&&Vector2.Dot(d.normalized,facing)>.2f){nearest=enemy;closest=dist;}}
+        Flash(actor.position+(Vector3)facing*.8f,new Color(.9f,1,.6f),.5f,.18f);
+        if(nearest!=null){if(nearest.kind<4&&UnlockedCount>nearest.sizeTier)nearest.Defeat(true);else nearest.Hit(tuning.biteDamage,facing*.25f,false);}
+    }
+    public bool UseSkill(int slot)
+    {
+        if(Phase!=RegrowthPhase.Playing||MenuOpen||PendingUpgrades>0)return false;
+        if(!Has(slot)){Say(unlocked[slot]?"这条触手已断裂，先捕食回血再生。":"尚未解锁这条触手。");return false;}
+        if(Time.time<readyAt[slot])return false;
+        float cooldown;
+        if(slot==0){cooldown=tuning.sweepCooldown;CamoUntil=0;Sweep(actor.position,Has(2)?4.3f:2.8f,Has(5),false);}
+        else if(slot==1){cooldown=tuning.dashCooldown;dashDirection=facing;dashUntil=Time.time+.24f;}
+        else if(slot==4){cooldown=tuning.inkCooldown;inkCenter=actor.position;InkUntil=Time.time+3.5f;Flash(actor.position,new Color(.17f,.08f,.3f,.75f),4,3.5f);}
+        else if(slot==6){cooldown=tuning.camouflageCooldown;CamoUntil=Time.time+5;}
+        else return false;
+        readyAt[slot]=Time.time+cooldown*Mathf.Max(.5f,1-cooldownBonus);return true;
+    }
+    public void Sweep(Vector2 center,float radius,bool sticky,bool allDirections)
+    {
+        var copy=enemies.ToArray();foreach(var e in copy)if(e!=null){Vector2 d=(Vector2)e.transform.position-center;if(d.magnitude<radius&&(allDirections||Vector2.Dot(d.normalized,facing)>.15f))e.Hit(Mathf.RoundToInt(tuning.sweepDamage*(1+damageBonus)),d.normalized*.8f,sticky);}
+        Flash(center,new Color(.3f,.9f,1,.25f),radius,.25f);
+    }
+    public bool HiddenFrom(Vector2 enemyPosition)
+    {
+        if(Time.time<CamoUntil)return true;
+        if(Time.time<InkUntil&&Vector2.Distance(actor.position,inkCenter)<4)return true;
+        foreach(var r in remnants)if(r!=null&&r.slot==4&&Vector2.Distance(actor.position,r.transform.position)<2)return true;
+        return false;
+    }
+    public void GrantCamo(float seconds){CamoUntil=Time.time+seconds;}
+    public void EnemyDefeated(RegrowthEnemy e,bool eaten)
+    {
+        enemies.Remove(e);
+        if(e.kind==6){Phase=RegrowthPhase.Won;MenuOpen=false;PauseState();return;}
+        if(e.kind>=4)ElitesDefeated++;
+        int heal=e.kind>=4?3:1,xp=e.kind>=4?20:5;
+        if(eaten)Nutrition(heal,xp);
+        else {var go=new GameObject("Nutrition");go.transform.position=e.transform.position;go.AddComponent<RegrowthNutrient>().Initialize(this,heal,xp);}
+    }
+    void SpawnNormal(bool deep,int kind)
+    {
+        Rect area=deep?deepSpawnArea:shallowSpawnArea;
+        if(!deep&&shallowSpawnZones!=null&&shallowSpawnZones.Length>0)area=shallowSpawnZones[Random.Range(0,shallowSpawnZones.Length)];
+        for(int attempt=0;attempt<100;attempt++)
+        {
+            Vector2 pos=new Vector2(Random.Range(area.xMin,area.xMax),Random.Range(area.yMin,area.yMax));
+            if(Vector2.Distance(pos,actor.position)<4||Physics2D.OverlapCircle(pos,.7f,1<<8)!=null)continue;
+            SpawnEnemy(kind,pos);return;
+        }
+    }
+    public RegrowthEnemy SpawnEnemy(int kind,Vector2 position)
+    {
+        var go=new GameObject(kind<4?new[]{"尖嘴鱼","螃蟹","小鱼","小小鱼"}[kind]:kind==4?"冲锋鱼 · 精英":kind==5?"重甲鱼 · 精英":"巨口鱼 · BOSS");
+        go.transform.position=position;go.transform.SetParent(transform);
+        var e=go.AddComponent<RegrowthEnemy>();e.Initialize(this,kind,fishSprites[Mathf.Min(kind,fishSprites.Length-1)]);enemies.Add(e);return e;
+    }
+    public void Flash(Vector2 pos,Color color,float radius,float life)
+    {
+        var go=new GameObject("Ability effect");go.transform.position=pos;var fx=go.AddComponent<RegrowthEffect>();fx.Initialize(color,radius,life);
+    }
+    public void Restart(){Time.timeScale=1;SceneManager.LoadScene(gameObject.scene.name);}
+}

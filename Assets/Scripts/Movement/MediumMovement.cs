@@ -144,6 +144,7 @@ public class MediumMovement : MonoBehaviour
 
 
         player = GameObject.FindGameObjectWithTag("Player");
+        if (player == null) return;
         
         if ((Vector3.Distance(player.GetComponent<StoryMovement>().transform.position, transform.position) <= 5) && neutral == false)
         {
@@ -172,6 +173,13 @@ public class MediumMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        OceanHabitat habitat = GetComponent<OceanHabitat>();
+        if (habitat != null)
+        {
+            Vector2 target = habitat.Constrain(new Vector2(locationX, locationY));
+            locationX = target.x;
+            locationY = target.y;
+        }
         float posX = Mathf.SmoothDamp(transform.position.x, locationX, ref velocity.x, speed * Time.deltaTime);
         float posY = Mathf.SmoothDamp(transform.position.y, locationY, ref velocity.y, speed * Time.deltaTime);
         transform.position = new Vector3(posX, posY, 1);

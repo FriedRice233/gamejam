@@ -79,7 +79,6 @@ public class EatableMovement : MonoBehaviour
 
     void Update()
     {
-        Debug.Log(location);
 
         if ((animator.GetComponent<Animator>().GetCurrentAnimatorStateInfo(0).IsName("SpawnLeft") == true) || (animator.GetComponent<Animator>().GetCurrentAnimatorStateInfo(0).IsName("SpawnRight") == true))
         {
@@ -93,6 +92,14 @@ public class EatableMovement : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (player == null) return;
+        OceanHabitat habitat = GetComponent<OceanHabitat>();
+        if (habitat != null)
+        {
+            Vector2 target = habitat.Constrain(new Vector2(locationX, locationY));
+            locationX = target.x;
+            locationY = target.y;
+        }
         posX = Mathf.SmoothDamp(transform.position.x, locationX, ref velocity.x, speed * Time.deltaTime);
         posY = Mathf.SmoothDamp(transform.position.y, locationY, ref velocity.y, speed * Time.deltaTime);
         playerPos = player.transform.position;
@@ -195,7 +202,6 @@ public class EatableMovement : MonoBehaviour
     }
 
     public void flee(){
-        Debug.Log("RUN");
         change = 20;
         fleeDirection = (new Vector3(playerPos.x - transform.position.x, playerPos.y - transform.position.y, transform.position.z).normalized)*movementX;
         speed = defaultSpeed/2;

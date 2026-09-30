@@ -38,7 +38,7 @@ public class MainMenuController : MonoBehaviour
         if (MenuButton(image, new Rect(0.42f, 0.54f, 0.16f, 0.075f)))
         {
             loading = true;
-            SceneManager.LoadScene("Level 1");
+            SceneManager.LoadScene("Level");
         }
         if (MenuButton(image, new Rect(0.39f, 0.635f, 0.22f, 0.075f)))
             showOptions = true;
@@ -76,7 +76,7 @@ public class MainMenuController : MonoBehaviour
             PlayerPrefs.SetFloat("MasterVolume", volume);
         }
         GUILayout.Space(16f);
-        GUILayout.Label("Move: WASD   Boost: Space   Shoot: Left click");
+        GUILayout.Label("Move: WASD   Bite: Space   Skills: H J K L   Tentacles: Tab");
         GUILayout.Space(20f);
         if (GUILayout.Button("BACK", GUILayout.Height(36f)))
         {

@@ -11,7 +11,7 @@ public class PlayerDeath : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        startVolume = audioS.volume;
+        if (audioS != null) startVolume = audioS.volume;
     }
 
     // Update is called once per frame
