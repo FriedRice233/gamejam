@@ -29,10 +29,9 @@ public sealed class ReferenceReefPlayerLocator : MonoBehaviour
         marker.sizeDelta = new Vector2(120, 60);
         marker.pivot = new Vector2(0.5f, 0);
         label = cue.GetComponent<Text>();
-        label.font = RegrowthLocalization.Font;
+        RegrowthPixelText.Apply(label);
         label.text = RegrowthLocalization.Text("legacy.you");
         label.fontSize = 19;
-        label.fontStyle = FontStyle.Bold;
         label.alignment = TextAnchor.MiddleCenter;
         label.color = new Color(1f, 0.87f, 0.43f, 1f);
         label.raycastTarget = false;

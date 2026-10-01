@@ -1,0 +1,23 @@
+{
+  "requestedBackground": "Darker rear rock",
+  "foregroundPanoramaPixels": [
+    495,
+    666,
+    554,
+    726
+  ],
+  "sourceRockPixels": [
+    548,
+    724,
+    590,
+    774
+  ],
+  "material": "Assets/Regrowth/OpenedReef.mat",
+  "sameMaterialInGameplayAndMMap": true,
+  "mapOverviewRendered": true,
+  "gameplayPreview": "ArtDirection/rock-recess-v02/recess-after.png",
+  "mapPreview": "ArtDirection/rock-recess-v02/recess-map.png",
+  "compiling": false,
+  "recentErrors": [],
+  "completedUtc": "2026-10-01T11:06:03.3275086Z"
+}

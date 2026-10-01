@@ -13,6 +13,9 @@ Shader "Reference Reef/Environment"
         _PassageMask ("Authored passage exclusion", 2D) = "black" {}
         _RemovalMask ("Removed wall regions", 2D) = "black" {}
         _OpeningRect ("Local wall opening UV", Vector) = (0,0,0,0)
+        _HiddenWallRect ("Hidden wall area UV", Vector) = (0,0,0,0)
+        _BackgroundRockRect ("Exposed background rock area UV", Vector) = (0,0,0,0)
+        _BackgroundRockSample ("Background rock source UV", Vector) = (0,0,0,0)
         _OpeningWaterX ("Opening water sample X", Float) = 0.718
         _SeparateWater ("Render reef independently of water", Float) = 0
     }
@@ -36,6 +39,10 @@ Shader "Reference Reef/Environment"
             sampler2D _PassageMask;
             sampler2D _RemovalMask;
             float4 _OpeningRect;
+            float4 _HiddenWallRect;
+            float4 _BackgroundRockRect;
+            float4 _BackgroundRockSample;
+            float4 _MainTex_TexelSize;
             float _OpeningWaterX;
             float _SeparateWater;
             float _UseDetailArtwork;
@@ -92,6 +99,16 @@ Shader "Reference Reef/Environment"
                     * smoothstep(0,0.18,openingUV.y)
                     * smoothstep(0,0.08,1-openingUV.y)
                     * smoothstep(0,0.28,1-openingUV.x);
+                // A tightly bounded visual cutout removes the marked stone pillar.
+                // Zero bounds leave every other material unchanged.
+                float2 hiddenEdge = min(i.uv-_HiddenWallRect.xy, _HiddenWallRect.zw-i.uv);
+                float2 hiddenBlend = smoothstep(0, max(_MainTex_TexelSize.xy*0.5, 0.000001), hiddenEdge);
+                float hiddenWall = step(0.00001, _HiddenWallRect.z-_HiddenWallRect.x)
+                    * step(0.00001, _HiddenWallRect.w-_HiddenWallRect.y)
+                    * hiddenBlend.x * hiddenBlend.y
+                    // Fade only the water-side join; keep the removed pillar clear.
+                    * smoothstep(0, _MainTex_TexelSize.x*10, _HiddenWallRect.z-i.uv.x);
+                opening = max(opening, hiddenWall);
                 if (_SeparateWater > 0.5) color.a *= 1-max(removed,opening);
                 else
                 {
@@ -108,6 +125,24 @@ Shader "Reference Reef/Environment"
                     localWater *= i.color;
                     color = lerp(color,localWater,opening);
                 }
+                // Remove the southwest foreground ledge while exposing a darker
+                // stone layer sampled from the reef below it. The same material
+                // is used by gameplay and the M overview.
+                float2 rockUV = (i.uv-_BackgroundRockRect.xy)
+                    / max(_BackgroundRockRect.zw-_BackgroundRockRect.xy,0.00001);
+                float roof = lerp(0.866667,0.5,saturate(rockUV.x));
+                float recess = step(0.00001,_BackgroundRockRect.z-_BackgroundRockRect.x)
+                    * step(0.00001,_BackgroundRockRect.w-_BackgroundRockRect.y)
+                    * smoothstep(0,0.025,rockUV.x) * smoothstep(0,0.025,1-rockUV.x)
+                    * smoothstep(0,0.025,rockUV.y) * smoothstep(0,0.025,roof-rockUV.y);
+                float2 backgroundUV = lerp(_BackgroundRockSample.xy,_BackgroundRockSample.zw,saturate(rockUV));
+                fixed3 backgroundRock = _UseDetailArtwork > 0.5
+                    ? tex2D(_DetailArtwork,backgroundUV).rgb
+                    : tex2D(_MainTex,backgroundUV).rgb;
+                float rockLight = dot(backgroundRock,float3(0.2126,0.7152,0.0722));
+                backgroundRock = lerp(rockLight*float3(0.48,0.68,1.0),backgroundRock,0.35)*0.62;
+                color.rgb = lerp(color.rgb,backgroundRock*i.color.rgb,recess);
+                color.a = lerp(color.a,i.color.a,recess);
                 color.rgb = GradeReef(color.rgb, i.screen.xy / i.screen.w);
                 return color;
             }

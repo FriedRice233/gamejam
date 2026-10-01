@@ -31,9 +31,9 @@ public partial class RegrowthUI
     {
         Color old=style.normal.textColor;
         style.normal.textColor=new Color(.015f,.03f,.06f,.95f);
-        GUI.Label(new Rect(rect.x+1,rect.y+1,rect.width,rect.height),value,style);
+        RegrowthPixelText.Label(new Rect(rect.x+1,rect.y+1,rect.width,rect.height),value,style);
         style.normal.textColor=old;
-        GUI.Label(rect,value,style);
+        RegrowthPixelText.Label(rect,value,style);
     }
     static string EnemyDisplayName(RegrowthEnemy enemy) { return RegrowthLocalization.EnemyName(enemy.kind); }
     void PlayerHealthBars()

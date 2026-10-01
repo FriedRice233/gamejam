@@ -9,6 +9,7 @@ Shader "Reference Reef/Water Passage"
         _MatchWater ("Match adjoining water", Float) = 0
         _Vertical ("Vertical tunnel", Float) = 1
         _RouteClarity ("Open route visibility", Range(0,1)) = 0
+        _Opacity ("Water patch opacity", Range(0,1)) = 1
         _MapRect ("World artwork rectangle", Vector) = (-20,-44.75,104.5,58.8125)
         _EnvironmentTint ("Water tint", Color) = (0.60,0.69,0.82,1)
         _Exposure ("Environment brightness", Range(0.2,1.5)) = 0.82
@@ -36,6 +37,7 @@ Shader "Reference Reef/Water Passage"
             float _MatchWater;
             float _Vertical;
             float _RouteClarity;
+            float _Opacity;
             float4 _MapRect;
             struct Attributes { float4 vertex:POSITION; float2 uv:TEXCOORD0; fixed4 color:COLOR; };
             struct Varyings { float4 vertex:SV_POSITION; float2 uv:TEXCOORD0; fixed4 color:COLOR; float4 screen:TEXCOORD1; float2 mapUV:TEXCOORD2; };
@@ -71,6 +73,7 @@ Shader "Reference Reef/Water Passage"
                 color.rgb = lerp(color.rgb, fixed3(0.08, 0.43, 0.76),
                     _RouteClarity * routeInterior * 0.8);
                 color.a *= saturate(min(edge.x, edge.y) / lerp(2.0, 5.0, _RouteClarity));
+                color.a *= _Opacity;
                 color.rgb = GradeReef(color.rgb, i.screen.xy / i.screen.w);
                 return color;
             }

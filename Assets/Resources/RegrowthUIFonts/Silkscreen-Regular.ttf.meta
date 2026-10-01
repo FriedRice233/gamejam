@@ -10,9 +10,15 @@ TrueTypeFontImporter:
   includeFontData: 1
   fontNames:
   - Silkscreen
+  - Microsoft YaHei
+  - SimHei
+  - PingFang SC
+  - Heiti SC
+  - Noto Sans CJK SC
+  - Arial
   fallbackFontReferences: []
   customCharacters: 
-  fontRenderingMode: 0
+  fontRenderingMode: 2
   ascentCalculationMode: 1
   useLegacyBoundsCalculation: 0
   shouldRoundAdvanceValue: 1

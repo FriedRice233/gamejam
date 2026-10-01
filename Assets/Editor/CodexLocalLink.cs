@@ -173,6 +173,7 @@ public static class CodexLocalLink
                 case "verifyReefDressing": ReferenceReefDressingValidation.Verify(); break;
                 case "installReefVolume": ReferenceReefVolumeSetup.Install(); break;
                 case "installReefClarity": ReferenceReefClaritySetup.Install(); break;
+                case "captureMarkedWall": ReferenceReefClaritySetup.CaptureMarkedWall(request.scene); break;
                 case "installWallArt": ReferenceReefWallArtSetup.Install(); break;
                 case "verifyWallArt": ReferenceReefWallArtSetup.Verify(); break;
                 case "captureWallArt": ReferenceReefWallArtSetup.Capture(); break;

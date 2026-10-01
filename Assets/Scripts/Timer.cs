@@ -12,7 +12,7 @@ public class Timer : MonoBehaviour
     void Start()
     {
         t = Time.timeSinceLevelLoad;
-        timer.font = RegrowthLocalization.Font;
+        RegrowthPixelText.Apply(timer);
         timer.canvasRenderer.SetAlpha(0f);
     }
 

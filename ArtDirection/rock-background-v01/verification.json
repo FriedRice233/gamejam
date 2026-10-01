@@ -1,0 +1,14 @@
+{
+  "passage": "Southwest diagonal reef opening",
+  "material": "Assets/Textures/ReferenceReef/Passages/Water passage 03.mat",
+  "panoramaRectangle": [
+    498,
+    654,
+    32,
+    80
+  ],
+  "waterPatchOpacity": 0,
+  "revealsOriginalRockArtwork": true,
+  "shaderErrors": [],
+  "preview": "ArtDirection/rock-background-v01/rock-after.png"
+}

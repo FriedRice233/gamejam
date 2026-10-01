@@ -61,7 +61,7 @@ public class MainMenuController : MonoBehaviour
         Rect area=new Rect(image.x+region.x*image.width,image.y+region.y*image.height,region.width*image.width,region.height*image.height);
         if(area.Contains(Event.current.mousePosition))Fill(area,new Color(.3f,1,1,.16f));
         var style=new GUIStyle(label){fontSize=Mathf.Clamp(Mathf.RoundToInt(area.height*.34f),14,40)};
-        GUI.Label(area,text,style);return GUI.Button(area,GUIContent.none,GUIStyle.none);
+        RegrowthPixelText.Label(area,text,style);return GUI.Button(area,GUIContent.none,GUIStyle.none);
     }
     void DrawOptions()
     {
@@ -69,15 +69,15 @@ public class MainMenuController : MonoBehaviour
         GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-1280*scale)/2,(Screen.height-720*scale)/2),Quaternion.identity,Vector3.one*scale);
         Fill(new Rect(0,0,1280,720),new Color(.01f,.035f,.08f,.88f));
         Fill(new Rect(390,145,500,450),new Color(.025f,.12f,.2f,.99f));Fill(new Rect(390,145,500,3),Color.cyan);
-        GUI.Label(new Rect(415,165,450,48),RegrowthLocalization.Text("menu.options"),heading);
-        GUI.Label(new Rect(420,230,440,36),RegrowthLocalization.Text("menu.volume",Mathf.RoundToInt(GameAudioSettings.Volume*100)),label);
+        RegrowthPixelText.Label(new Rect(415,165,450,48),RegrowthLocalization.Text("menu.options"),heading);
+        RegrowthPixelText.Label(new Rect(420,230,440,36),RegrowthLocalization.Text("menu.volume",Mathf.RoundToInt(GameAudioSettings.Volume*100)),label);
         Fill(new Rect(440,292,400,8),new Color(.01f,.035f,.055f));
         Fill(new Rect(440,292,400*GameAudioSettings.Volume,8),new Color(.1f,.77f,.84f));
         Fill(new Rect(440+400*GameAudioSettings.Volume-7,282,14,28),new Color(.72f,1f,1f));
-        GUI.Label(new Rect(420,335,440,58),RegrowthLocalization.Text("menu.controls"),controls);
-        GUI.Label(new Rect(440,405,400,28),RegrowthLocalization.Text("common.language"),label);
+        RegrowthPixelText.Label(new Rect(420,335,440,58),RegrowthLocalization.Text("menu.controls"),controls);
+        RegrowthPixelText.Label(new Rect(440,405,400,28),RegrowthLocalization.Text("common.language"),label);
         RegrowthLanguageSelector.Draw(new Rect(440,440,400,46),20);
-        if(GUI.Button(new Rect(520,520,240,50),RegrowthLocalization.Text("menu.back"),button))CloseOptions();
+        if(RegrowthPixelText.Button(new Rect(520,520,240,50),RegrowthLocalization.Text("menu.back"),button))CloseOptions();
         GUI.matrix=old;
     }
     static void Fill(Rect r,Color c){var old=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}

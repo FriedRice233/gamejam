@@ -20,6 +20,7 @@ public sealed class RegrowthLegacyTextLocalization : MonoBehaviour
         foreach (var root in scene.GetRootGameObjects())
         foreach (var text in root.GetComponentsInChildren<Text>(true))
         {
+            RegrowthPixelText.Apply(text);
             if (!RegrowthLocalization.Matches("legacy.controls",text.text)) continue;
             var binding = text.GetComponent<RegrowthLegacyTextLocalization>();
             if (binding == null) binding = text.gameObject.AddComponent<RegrowthLegacyTextLocalization>();
@@ -33,7 +34,7 @@ public sealed class RegrowthLegacyTextLocalization : MonoBehaviour
     {
         if (string.IsNullOrEmpty(key)) return;
         if (label == null) label = GetComponent<Text>();
-        label.font = RegrowthLocalization.Font;
+        RegrowthPixelText.Apply(label);
         label.text = RegrowthLocalization.Text(key);
     }
 }

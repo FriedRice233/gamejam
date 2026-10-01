@@ -27,6 +27,7 @@ Material:
     m_Floats:
     - _Exposure: 0.82
     - _MatchWater: 1
+    - _Opacity: 0
     - _RouteClarity: 1
     - _Saturation: 0.78
     - _Vertical: 1

@@ -9,6 +9,7 @@ public class OceanRegion : MonoBehaviour
     public float deepWaterLine = -30;
     private Camera view;
     private PlayerCamera follow;
+    private GUIStyle depthStyle;
 
     private void Start()
     {
@@ -40,7 +41,8 @@ public class OceanRegion : MonoBehaviour
         if (swimmer == null) return;
         float y = swimmer.position.y;
         string zone = y > -12 ? "SHALLOWS" : y > deepWaterLine ? "TWILIGHT SLOPE" : "DEEP WATER";
-        GUI.Box(new Rect(Screen.width - 215, 18, 195, 55),
-            zone + "\nDepth  " + Mathf.Max(0, Mathf.RoundToInt(waterBounds.yMax - y)) + " m");
+        if (depthStyle == null) depthStyle = new GUIStyle(GUI.skin.box) { fontSize = 14 };
+        RegrowthPixelText.Box(new Rect(Screen.width - 215, 18, 195, 55),
+            zone + "\nDepth  " + Mathf.Max(0, Mathf.RoundToInt(waterBounds.yMax - y)) + " m", depthStyle);
     }
 }

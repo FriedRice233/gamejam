@@ -27,10 +27,30 @@ public static class RegrowthLocalization
     {
         get
         {
-            if (font == null) font = UnityEngine.Font.CreateDynamicFontFromOSFont(
-                new[] { "Microsoft YaHei", "SimHei", "PingFang SC", "Heiti SC", "Noto Sans CJK SC", "Arial" }, 20);
+            if (font == null)
+            {
+                font = Resources.Load<Font>("RegrowthUIFonts/Silkscreen-Regular");
+                if (font != null)
+                {
+                    // Latin always comes from the bundled pixel font, including
+                    // Latin inside Chinese labels. Missing glyphs use the same
+                    // CJK families as the original bilingual interface.
+                    font.fontNames = new[] { "Silkscreen", "Microsoft YaHei", "SimHei", "PingFang SC", "Heiti SC", "Noto Sans CJK SC", "Arial" };
+                    UnityEngine.Font.textureRebuilt -= FontTextureRebuilt;
+                    UnityEngine.Font.textureRebuilt += FontTextureRebuilt;
+                    font.RequestCharactersInTexture("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 /.-:()", 16, FontStyle.Normal);
+                    FontTextureRebuilt(font);
+                }
+                else font = UnityEngine.Font.CreateDynamicFontFromOSFont(
+                    new[] { "Microsoft YaHei", "SimHei", "PingFang SC", "Heiti SC", "Noto Sans CJK SC", "Arial" }, 20);
+            }
             return font;
         }
+    }
+    static void FontTextureRebuilt(Font rebuilt)
+    {
+        if (rebuilt == font && rebuilt.material != null && rebuilt.material.mainTexture != null)
+            rebuilt.material.mainTexture.filterMode = FilterMode.Point;
     }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Initialize() { ReloadPreference(); }

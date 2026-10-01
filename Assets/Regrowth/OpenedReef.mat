@@ -58,6 +58,9 @@ Material:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EnvironmentTint: {r: 0.6, g: 0.69, b: 0.82, a: 1}
     - _OpeningRect: {r: 0.6615, g: 0.5143, b: 0.7, a: 0.5707}
+    - _HiddenWallRect: {r: 0.64832536, g: 0.51753454, b: 0.67105263, a: 0.5674814}
+    - _BackgroundRockRect: {r: 0.29605263, g: 0.22848034, b: 0.33133971, a: 0.2922423}
+    - _BackgroundRockSample: {r: 0.3277512, g: 0.17747078, b: 0.35287081, a: 0.23060574}
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

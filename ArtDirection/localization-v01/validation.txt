@@ -1,4 +1,4 @@
-Bilingual runtime verification / 2026-10-01T07:55:00.6660461Z
+Bilingual runtime verification / 2026-10-01T11:11:08.3431045Z
 PASS New installations default to English
 PASS Invalid preferences fall back to English
 PASS Complete English entry / skill.0.name

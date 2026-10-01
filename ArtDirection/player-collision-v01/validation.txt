@@ -1,4 +1,4 @@
-Adjustable player circle and wall movement validation - 2026-10-01T09:29:09.5897357Z
+Adjustable player circle and wall movement validation - 2026-10-01T11:11:05.3392412Z
 PASS: The running Octopus has exactly one enabled CircleCollider2D used for enemy contact
 PASS: No enabled legacy fish, polygon, box or capsule shape remains on the player root
 LIVE: radius=0.42, offset=(0, 0), scale=(1, 1, 1)

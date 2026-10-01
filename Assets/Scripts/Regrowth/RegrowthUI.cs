@@ -14,7 +14,6 @@ public partial class RegrowthUI : MonoBehaviour
     AudioSource touchSource;
     int nextTouchSound;
     GUIStyle text,title,small,button,skillName,skillHeading,cardCaption,cardBadge,cardGlyph,cardCooldown;
-    Font pixelSkillHeadingFont;
     bool showCatalog;
     Vector2 catalogScroll;
     readonly Color cyan=new Color(.36f,.94f,.89f), navy=new Color(.025f,.07f,.12f,.96f);
@@ -28,13 +27,7 @@ public partial class RegrowthUI : MonoBehaviour
         text=new GUIStyle(GUI.skin.label){font=font,fontSize=18,wordWrap=true};text.normal.textColor=new Color(.85f,.94f,.97f);
         title=new GUIStyle(text){fontSize=32,fontStyle=FontStyle.Bold};
         small=new GUIStyle(text){fontSize=14};small.normal.textColor=new Color(.58f,.72f,.78f);
-        pixelSkillHeadingFont=Resources.Load<Font>("RegrowthUIFonts/Silkscreen-Regular");
-        if(pixelSkillHeadingFont!=null)
-        {
-            pixelSkillHeadingFont.RequestCharactersInTexture("ACTIVE SKILLS PASSIVE SKILLS",16,FontStyle.Normal);
-            pixelSkillHeadingFont.material.mainTexture.filterMode=FilterMode.Point;
-        }
-        skillHeading=new GUIStyle(small){font=pixelSkillHeadingFont??font,fontSize=16,wordWrap=false,alignment=TextAnchor.UpperRight,padding=new RectOffset(0,0,0,0)};
+        skillHeading=new GUIStyle(small){fontSize=16,wordWrap=false,alignment=TextAnchor.UpperRight,padding=new RectOffset(0,0,0,0)};
         skillName=new GUIStyle(text){fontSize=11,wordWrap=false,alignment=TextAnchor.MiddleCenter,clipping=TextClipping.Clip};
         cardCaption=new GUIStyle(small){fontSize=11,wordWrap=false,alignment=TextAnchor.MiddleCenter};
         cardBadge=new GUIStyle(text){fontSize=12,fontStyle=FontStyle.Bold,wordWrap=false,alignment=TextAnchor.MiddleCenter};
@@ -44,8 +37,8 @@ public partial class RegrowthUI : MonoBehaviour
         button.normal.textColor=Color.white;button.padding=new RectOffset(12,12,8,8);
     }
     void Fill(Rect r,Color color){Color old=GUI.color;GUI.color=color;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
-    void Label(float x,float y,float w,float h,string value,GUIStyle style=null){GUI.Label(new Rect(x,y,w,h),value,style??text);}
-    bool Button(Rect rect,string value){return GUI.Button(rect,value,button);}
+    void Label(float x,float y,float w,float h,string value,GUIStyle style=null){RegrowthPixelText.Label(new Rect(x,y,w,h),value,style??text);}
+    bool Button(Rect rect,string value){return RegrowthPixelText.Button(rect,value,button);}
     public void PlayTouch()
     {
         if(!GameAudioSettings.EffectsEnabled||touchSounds==null||touchSounds.Length==0)return;
@@ -115,8 +108,6 @@ public partial class RegrowthUI : MonoBehaviour
     }
     void SkillHUD()
     {
-        // Preserve Chinese glyph coverage when switching the bilingual HUD.
-        skillHeading.font=RegrowthLocalization.IsChinese?RegrowthLocalization.Font:pixelSkillHeadingFont??RegrowthLocalization.Font;
         skillHeading.fontSize=RegrowthLocalization.IsChinese?14:16;
         Rect viewport=HUDViewport;
         for(int row=0;row<2;row++)

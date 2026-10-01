@@ -6753,8 +6753,10 @@ PolygonCollider2D:
       - {x: 44.099655, y: -18.049398}
       - {x: 45.471863, y: -16.380583}
       - {x: 46.603092, y: -16.496778}
-      - {x: 48.1875, y: -16.1875}
-      - {x: 48.3125, y: -15.125}
+      - {x: 48.294647, y: -20.830559}
+      - {x: 49.263027, y: -19.646759}
+      - {x: 49.79881, y: -15.796214}
+      - {x: 50.669743, y: -14.3392515}
       - {x: 46.625, y: -14.5}
       - {x: 44.6875, y: -14.3125}
       - {x: 42.375, y: -14.5625}
@@ -7721,7 +7723,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 48
+  m_RootOrder: 47
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &180162767
 PolygonCollider2D:
@@ -9261,7 +9263,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 50
+  m_RootOrder: 49
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &214190748
 PolygonCollider2D:
@@ -10576,7 +10578,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 51
+  m_RootOrder: 50
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &288439450
 PolygonCollider2D:
@@ -11795,7 +11797,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 56
+  m_RootOrder: 55
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &373871665
 PolygonCollider2D:
@@ -15478,7 +15480,7 @@ PolygonCollider2D:
       - {x: -6.875, y: -9.625}
       - {x: -6.25, y: -8.125}
       - {x: -7.1875, y: -6.375}
-      - {x: -8.0625, y: -5}
+      - {x: -6.2601748, y: -3.9534883}
       - {x: -9.375, y: -5.0625}
 --- !u!1 &567552507
 GameObject:
@@ -16148,10 +16150,10 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 13.0625, y: -32.75}
-      - {x: 12.625, y: -34.625}
-      - {x: 12.9375, y: -36.3125}
-      - {x: 14, y: -35.875}
+    - - {x: 14.258372, y: -31.74295}
+      - {x: 14.481751, y: -35.285877}
+      - {x: 12.308094, y: -35.808975}
+      - {x: 13.937059, y: -35.84353}
       - {x: 15.5, y: -35.375}
       - {x: 16.5625, y: -36.1875}
       - {x: 18.25, y: -36.3125}
@@ -16558,11 +16560,13 @@ PolygonCollider2D:
     m_Paths:
     - - {x: 20.375, y: -22.8125}
       - {x: 21.125, y: -23.5625}
-      - {x: 22.3125, y: -24.75}
-      - {x: 23.5625, y: -25.5}
-      - {x: 24.9375, y: -26.625}
-      - {x: 26.5, y: -27.5625}
-      - {x: 28.5, y: -28.0625}
+      - {x: 22.564264, y: -23.428246}
+      - {x: 23.814262, y: -25.311178}
+      - {x: 25.535435, y: -25.80677}
+      - {x: 26.909115, y: -27.027504}
+      - {x: 28.59441, y: -27.716326}
+      - {x: 29.751486, y: -33.115936}
+      - {x: 30.454689, y: -28.544333}
       - {x: 30.967121, y: -27.428022}
       - {x: 32.8125, y: -27.5625}
       - {x: 33.79085, y: -27.127056}
@@ -18098,7 +18102,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 57
+  m_RootOrder: 56
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &691767052
 PolygonCollider2D:
@@ -18167,7 +18171,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 55
+  m_RootOrder: 54
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &699531006
 PolygonCollider2D:
@@ -18263,7 +18267,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 59
+  m_RootOrder: 58
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &728450685
 PolygonCollider2D:
@@ -20758,7 +20762,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 53
+  m_RootOrder: 52
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &797452296
 PolygonCollider2D:
@@ -22696,7 +22700,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 52
+  m_RootOrder: 51
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &901462565
 PolygonCollider2D:
@@ -23277,7 +23281,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 58
+  m_RootOrder: 57
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &942317167
 PolygonCollider2D:
@@ -30183,10 +30187,10 @@ PolygonCollider2D:
       - {x: -11.3125, y: -5.25}
       - {x: -10.4375, y: -6}
       - {x: -9.1875, y: -6.0625}
-      - {x: -8.125, y: -4.75}
-      - {x: -6.8125, y: -3.8125}
-      - {x: -6.3125, y: -2.9375}
-      - {x: -7.6875, y: -2.125}
+      - {x: -6.991279, y: -5.6511626}
+      - {x: -6.318314, y: -4.452035}
+      - {x: -4.9171505, y: -3.3735468}
+      - {x: -7.6875, y: -2.09593}
       - {x: -9.8125, y: -2.0625}
       - {x: -12.625, y: -1.8125}
       - {x: -14.25, y: -1.0625}
@@ -30271,7 +30275,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 60
+  m_RootOrder: 59
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &1271713915
 PolygonCollider2D:
@@ -32450,7 +32454,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 49
+  m_RootOrder: 48
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &1413821522
 PolygonCollider2D:
@@ -51801,7 +51805,6 @@ Transform:
   - {fileID: 580243303}
   - {fileID: 171861025}
   - {fileID: 621973540}
-  - {fileID: 2072433573}
   - {fileID: 180162766}
   - {fileID: 1413821521}
   - {fileID: 214190747}
@@ -53457,7 +53460,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1726395168}
-  m_RootOrder: 54
+  m_RootOrder: 53
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!60 &1816649619
 PolygonCollider2D:
@@ -54907,8 +54910,8 @@ PolygonCollider2D:
       - {x: 41.6875, y: -7.3125}
       - {x: 43, y: -7.9375}
       - {x: 45.25, y: -8.4375}
-      - {x: 47.6875, y: -8.625}
-      - {x: 49.1875, y: -9.0625}
+      - {x: 47.33034, y: -10.732234}
+      - {x: 48.794624, y: -11.169734}
       - {x: 49.4375, y: -11.1875}
       - {x: 50.75777, y: -11.112935}
       - {x: 50.9659, y: -9.405663}
@@ -54916,7 +54919,7 @@ PolygonCollider2D:
       - {x: 55.876083, y: -8.47143}
       - {x: 57.97151, y: -10.414461}
       - {x: 58.80188, y: -10.684904}
-      - {x: 59.51734, y: -10.475634}
+      - {x: 59.51734, y: -10.904223}
       - {x: 60.196537, y: -9.821701}
 --- !u!1 &1882418505
 GameObject:
@@ -58031,9 +58034,9 @@ PolygonCollider2D:
       - {x: 15.5, y: -35.4375}
       - {x: 13.9375, y: -35.875}
       - {x: 12.0625, y: -36.9375}
-      - {x: 12.25, y: -38.9375}
-      - {x: 11.1875, y: -40.1875}
-      - {x: 11.0625, y: -41.6875}
+      - {x: 12.25, y: -38.622795}
+      - {x: 13.170132, y: -40.533672}
+      - {x: 11.849258, y: -41.81338}
       - {x: 10.125, y: -42.9375}
       - {x: 4.9375, y: -42.875}
       - {x: 3.0625, y: -41.5625}
@@ -58521,81 +58524,6 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c7db5f5907e582549be5ce432a77ce66, type: 3}
---- !u!1 &2072433572
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2072433573}
-  - component: {fileID: 2072433574}
-  m_Layer: 9
-  m_Name: Lower center hanging pinnacle section 1
-  m_TagString: Bound
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &2072433573
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2072433572}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1726395168}
-  m_RootOrder: 47
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!60 &2072433574
-PolygonCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2072433572}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Points:
-    m_Paths:
-    - - {x: 32.42155, y: -41.063816}
-      - {x: 33.085575, y: -39.48206}
-      - {x: 32.875, y: -36.75}
-      - {x: 32.875, y: -32.1875}
-      - {x: 33.1875, y: -30.125}
-      - {x: 32.8125, y: -27.75}
-      - {x: 31.0625, y: -28.25}
-      - {x: 28.75, y: -27.9375}
-      - {x: 26.8125, y: -27.4375}
-      - {x: 28.887535, y: -28.221758}
-      - {x: 29.131256, y: -30.378017}
-      - {x: 29.70312, y: -33.36553}
-      - {x: 30.578142, y: -28.305738}
-      - {x: 31.84971, y: -28.250284}
-      - {x: 32.404297, y: -31.199524}
-      - {x: 32.549267, y: -33.921276}
-      - {x: 32.304607, y: -37.098873}
-      - {x: 32.33017, y: -39.82503}
 --- !u!1 &2075490966
 GameObject:
   m_ObjectHideFlags: 0

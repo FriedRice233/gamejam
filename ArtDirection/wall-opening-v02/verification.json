@@ -1,0 +1,18 @@
+{
+  "sourceScreenshot": "codex-clipboard-f320ea06-ebb0-4311-81be-baa0909c96af.png",
+  "originalPanoramaPixels": [
+    1084,
+    407,
+    1122,
+    454
+  ],
+  "material": "Assets/Regrowth/OpenedReef.mat",
+  "shader": "Assets/Textures/ReferenceReef/ReefEnvironment.shader",
+  "scene": "Assets/Scenes/Level.unity",
+  "compiling": false,
+  "recentErrors": [],
+  "preview": "ArtDirection/wall-opening-v02/after.png",
+  "localizationChecks": 527,
+  "localizationFailures": 0,
+  "completedUtc": "2026-10-01T10:52:55.9642455Z"
+}

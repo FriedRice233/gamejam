@@ -15,7 +15,7 @@ public static class RegrowthLanguageSelector
     {
         Color old = GUI.backgroundColor;
         if (RegrowthLocalization.Language == language) GUI.backgroundColor = new Color(.25f, .88f, .83f);
-        if (GUI.Button(rect, label, style)) RegrowthLocalization.SetLanguage(language);
+        if (RegrowthPixelText.Button(rect, label, style)) RegrowthLocalization.SetLanguage(language);
         GUI.backgroundColor = old;
     }
 }

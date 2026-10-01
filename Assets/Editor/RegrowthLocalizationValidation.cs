@@ -181,12 +181,19 @@ public static class RegrowthLocalizationValidation
         }
         void CreateMenu()
         {
-            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Textures/MenuScreen/Menu Screen.png");
+            // Use the current scene's text-free menu layers, rather than the
+            // obsolete composite image with baked-in smooth English labels.
+            var sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Graphics/button.png");
             menuObject = new GameObject("Localization menu capture"); menuObject.SetActive(false);
             var renderer = menuObject.AddComponent<SpriteRenderer>(); renderer.sprite = sprite; renderer.sortingLayerName = "GameObjects"; renderer.sortingOrder = 32760;
             var camera = live.gameCamera;
             menuObject.transform.position = new Vector3(camera.transform.position.x, camera.transform.position.y, 0);
             menuObject.transform.localScale = Vector3.one * (camera.orthographicSize * 2 / sprite.bounds.size.y);
+            var backgroundObject = new GameObject("Menu background");
+            backgroundObject.transform.SetParent(menuObject.transform, false);
+            var background = backgroundObject.AddComponent<SpriteRenderer>();
+            background.sprite = AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Graphics/StartScence.png");
+            background.sortingLayerName = renderer.sortingLayerName; background.sortingOrder = renderer.sortingOrder - 1;
             menu = menuObject.AddComponent<MainMenuController>();
         }
         void Prepare()
@@ -202,7 +209,7 @@ public static class RegrowthLocalizationValidation
             ui.enabled = screen < 8; menuObject.SetActive(screen >= 8);
             if(screen>=8)foreach(var renderer in Object.FindObjectsOfType<Renderer>())
             {
-                if(renderer.gameObject==menuObject)continue;
+                if(renderer.gameObject==menuObject||renderer.transform.IsChildOf(menuObject.transform))continue;
                 if(!renderers.ContainsKey(renderer))renderers[renderer]=renderer.enabled;
                 renderer.enabled=false;
             }

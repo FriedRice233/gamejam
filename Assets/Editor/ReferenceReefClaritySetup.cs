@@ -165,6 +165,51 @@ public static class ReferenceReefClaritySetup
         Finish(phase + "-captures.txt", report, failures);
     }
 
+    public static void CaptureMarkedWall(string phase)
+    {
+        bool darkRock = phase == "recess-before" || phase == "recess-after" || phase == "recess-map";
+        bool map = phase == "recess-map";
+        bool restoreRock = phase == "rock-before" || phase == "rock-after" || darkRock;
+        if (!restoreRock && phase != "before" && phase != "after")
+            throw new ArgumentException("Wall preview phase must be before or after.");
+        ReferenceReefWorld world = World();
+        var state = new CaptureState(world);
+        string output = darkRock ? "ArtDirection/rock-recess-v02/" : restoreRock ? "ArtDirection/rock-background-v01/" : "ArtDirection/wall-opening-v02/";
+        Directory.CreateDirectory(output);
+        try
+        {
+            // The user's marked crop maps to panorama pixels x=1084..1122,
+            // y=407..454 (top origin), in the original 1672 x 941 artwork.
+            Rect bounds = world.worldBounds;
+            Camera camera = world.targetCamera;
+            int captureWidth = restoreRock && !map ? 720 : Width;
+            int captureHeight = restoreRock && !map ? 1100 : Height;
+            camera.transform.position = new Vector3(
+                bounds.xMin + (restoreRock ? 521f : 1092f) / 1672f * bounds.width,
+                bounds.yMin + (1f - (restoreRock ? 706f : 430f) / 941f) * bounds.height,
+                state.cameraPosition.z);
+            camera.orthographic = true;
+            camera.orthographicSize = restoreRock ? 4.3f : 3.5f;
+            camera.aspect = captureWidth / (float)captureHeight;
+            camera.ResetProjectionMatrix();
+            if (map)
+            {
+                camera.transform.position = new Vector3(bounds.center.x, bounds.center.y, state.cameraPosition.z);
+                camera.orthographicSize = Mathf.Max(bounds.height * .5f, bounds.width * .5f / camera.aspect);
+            }
+            world.overview = map;
+            // Preview the environment without passing actors covering the edit.
+            foreach (Renderer renderer in state.renderers)
+                if (!renderer.transform.IsChildOf(world.transform)) renderer.enabled = false;
+            foreach (ReferenceReefDepth depth in state.depths) depth.Refresh();
+            Render(camera, output + phase + ".png", captureWidth, captureHeight);
+        }
+        finally { state.Restore(); }
+        if (world.gameObject.scene.isDirty != state.sceneWasDirty)
+            throw new InvalidOperationException("Wall preview changed the scene's unsaved state.");
+        Debug.Log("Marked wall preview saved: " + output + phase + ".png");
+    }
+
     sealed class CaptureState
     {
         readonly ReferenceReefWorld world;
@@ -305,16 +350,16 @@ public static class ReferenceReefClaritySetup
             "Renderer geometry, original sprites, transforms and material assignments remain unchanged: " + after.rendererCount, report, failures);
         Check(before.worldSettingsHash == after.worldSettingsHash, "World bounds, gameplay camera scale and player references remain unchanged", report, failures);
     }
-    static void Render(Camera camera, string path)
+    static void Render(Camera camera, string path, int width = Width, int height = Height)
     {
         RenderTexture previousTarget = camera.targetTexture, previousActive = RenderTexture.active;
-        RenderTexture target = RenderTexture.GetTemporary(Width, Height, 24, RenderTextureFormat.ARGB32);
+        RenderTexture target = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGB32);
         Texture2D pixels = null;
         try
         {
             camera.targetTexture = target; camera.Render(); RenderTexture.active = target;
-            pixels = new Texture2D(Width, Height, TextureFormat.RGBA32, false);
-            pixels.ReadPixels(new Rect(0, 0, Width, Height), 0, 0); pixels.Apply();
+            pixels = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            pixels.ReadPixels(new Rect(0, 0, width, height), 0, 0); pixels.Apply();
             File.WriteAllBytes(path, pixels.EncodeToPNG());
         }
         finally
