@@ -12,11 +12,7 @@ public class Crosshair : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {  
-    Cursor.visible = true;
-    // The project-wide cursor is rendered by Unity; keep this object for its
-    // other gameplay components without drawing a second pointer over it.
-    var spriteRenderer = GetComponent<SpriteRenderer>();
-    if (spriteRenderer != null) spriteRenderer.enabled = false;
+    Cursor.visible = false;
     }
 
  private void OnCollisionEnter2D(Collision2D other)

@@ -68,14 +68,14 @@ public class RegrowthGame : MonoBehaviour
     float nextBite, nextHit, dashUntil, nextRespawn;
     Vector2 dashDirection;
     SpriteRenderer body;
-    public static readonly string[] Names = {"触腕横扫","喷射推进","更长的触腕","快速游动","墨雾","具黏性的触腕","伪装","营养吸附"};
+    public static readonly string[] Names = {"触腕横扫","喷射推进","更长的触腕","快速游动","墨雾","具黏性的触腕","伪装","高效消化"};
     public static readonly string[] Keys = {"H","J","被动","被动","K","被动","L","被动"};
     public static readonly string[] Effects = {
         "前方扇形攻击并击退敌人。", "沿最后移动方向冲刺，不提供无敌。", "横扫攻击距离增加。", "基础游动速度提高 25%。",
-        "在当前位置释放墨云，干扰敌人的追踪。", "横扫命中的敌人减速 2 秒。", "降低敌人发现能力；攻击或受击立即解除。", "营养吸附范围增加 50%，不增加营养收益。"};
+        "在当前位置释放墨云，干扰敌人的追踪。", "横扫命中的敌人减速 2 秒。", "降低敌人发现能力；攻击或受击立即解除。", "吞食或拾取营养时额外回复 1 生命。"};
     public static readonly string[] RemnantEffects = {
         "原地进行一次短暂横扫。", "水流推开附近敌人。", "长触腕在原地扫过一次。", "经过水流区短暂加速。",
-        "留下短时墨云。", "留下减速黏液。", "首次进入隐蔽区获得短暂伪装。", "落点吸附周围营养 2 秒，不自动结算。"};
+        "留下短时墨云。", "留下减速黏液。", "首次进入隐蔽区获得短暂伪装。", "拾取一次回复 1 生命，不提供经验或额外治疗。"};
 
     void Awake()
     {
@@ -166,7 +166,12 @@ public class RegrowthGame : MonoBehaviour
         var ui=GetComponent<RegrowthUI>();
         if(ui!=null)ui.PlayTouch();
     }
-    void PauseState(){Time.timeScale=MenuOpen||PendingUpgrades>0||Phase!=RegrowthPhase.Playing?0:1;}
+    void PauseState()
+    {
+        bool showingMenu=MenuOpen||PendingUpgrades>0||Phase!=RegrowthPhase.Playing;
+        Time.timeScale=showingMenu?0:1;
+        Cursor.visible=showingMenu;
+    }
     public bool Damage(int amount,bool bypassCooldown=false)
     {
         if(Phase!=RegrowthPhase.Playing||MenuOpen||PendingUpgrades>0||amount<=0||(!bypassCooldown&&Time.time<nextHit))return false;
@@ -209,7 +214,7 @@ public class RegrowthGame : MonoBehaviour
     public void Nutrition(int heal,int xp)
     {
         if(Phase!=RegrowthPhase.Playing)return;
-        Heal(heal);
+        Heal(heal+(Has(7)?1:0));
         if(UnlockedCount==8){Experience=0;return;}
         Experience+=xp;
         while(Experience>=20&&UnlockedCount<8)
@@ -260,8 +265,8 @@ public class RegrowthGame : MonoBehaviour
         int ability=abilities[slot];
         if(ability==0){cooldown=tuning.sweepCooldown;CamoUntil=0;Sweep(actor.position,Has(2)?4.3f:2.8f,Has(5),false);}
         else if(ability==1){cooldown=tuning.dashCooldown;dashDirection=facing;dashUntil=Time.time+.24f;if(PlayerVisual!=null)PlayerVisual.PlayDash();}
-        else if(ability==4){cooldown=tuning.inkCooldown;inkCenter=actor.position;InkUntil=Time.time+2;Flash(actor.position,new Color(.17f,.08f,.3f,.75f),4,2);}
-        else if(ability==6){cooldown=tuning.camouflageCooldown;CamoUntil=Time.time+3;}
+        else if(ability==4){cooldown=tuning.inkCooldown;inkCenter=actor.position;InkUntil=Time.time+3.5f;Flash(actor.position,new Color(.17f,.08f,.3f,.75f),4,3.5f);}
+        else if(ability==6){cooldown=tuning.camouflageCooldown;CamoUntil=Time.time+5;}
         else return false;
         readyAt[slot]=Time.time+cooldown*Mathf.Max(.5f,1-cooldownBonus);return true;
     }

@@ -15,10 +15,10 @@ public class RegrowthTuning : ScriptableObject
     [Min(1)] public int remnantSweepDamage = 1;
     public float swimSpeed = 5;
     public float biteCooldown = .45f;
-    public float sweepCooldown = 2;
-    public float dashCooldown = 5;
+    public float sweepCooldown = 2.5f;
+    public float dashCooldown = 3;
     public float inkCooldown = 7;
-    public float camouflageCooldown = 10;
+    public float camouflageCooldown = 9;
     public int normalHealth = 4;
     public int eliteHealth = 24;
     public int bossHealth = 85;

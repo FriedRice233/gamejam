@@ -16,27 +16,15 @@ public class RegrowthUI : MonoBehaviour
     readonly Color cyan=new Color(.36f,.94f,.89f), navy=new Color(.025f,.07f,.12f,.96f);
     // Runtime ability IDs are separate from the numbers printed on the supplied cards.
     static readonly int[] CardNumbers={4,3,1,2,8,6,9,5};
-    // Card descriptions are indexed by the printed number. Cards 7 and 10 are ready
-    // for the shield and venom abilities when those abilities enter the runtime pool.
-    static readonly string[] CardEffects={
-        "", "增加触腕横扫的攻击距离与范围。", "提高章鱼基础移动速度。",
-        "沿移动方向短距离冲刺位移，可穿越普通怪。", "前方扇形范围攻击并击退敌人，造成 1D 伤害。",
-        "营养拾取半径 +50%；进入范围后营养缓慢飞向玩家；不吸敌人，不增加营养收益。",
-        "横扫命中敌人后使其短暂减速，持续 2 秒。",
-        "生成持续 3 秒的屏障，抵挡下一次命中的 50% 伤害后消失；实际伤害向上取整且至少 1；不叠加、不回血。",
-        "原地释放墨云，干扰敌人追踪，持续 2 秒。",
-        "暂时降低敌人发现与追踪优先级，持续 3 秒；攻击或受击后解除。",
-        "向甲壳类动物注射麻痹性唾液；比章鱼大一级的甲壳类被麻痹后，可绕行到后方直接吃掉。"};
-    static readonly string[] CardRemnants={
-        "", "长触腕原地扫过一次，范围不变。", "经过水流区域时获得短暂加速。",
-        "释放水流短暂推开周围敌人，无位移。", "原地短暂横扫，造成 0.3D 小幅伤害。",
-        "落点吸附圈存在 2 秒，将周围营养拉向圈心，不自动结算奖励。",
-        "落点留下减速黏液，持续 2 秒。",
-        "落点防护水泡存在 3 秒；首次进入获得一次 25% 减伤屏障，最多保留 2 秒。",
-        "落点留下短时墨云，小幅降低敌人视野，持续 1 秒。",
-        "首次进入隐蔽区域获得 1 秒短暂伪装。",
-        "落点形成麻痹唾液，短暂麻痹周围敌人。"};
-    static readonly string[] Cooldowns={"","常驻","常驻","5 秒","2 秒","常驻","常驻","12 秒","7 秒","10 秒","8 秒"};
+    string Cooldown(int ability)
+    {
+        if(!RegrowthGame.ActiveAbility(ability))return "常驻";
+        if(game.tuning==null)return "";
+        float seconds=ability==0?game.tuning.sweepCooldown:
+            ability==1?game.tuning.dashCooldown:
+            ability==4?game.tuning.inkCooldown:game.tuning.camouflageCooldown;
+        return seconds.ToString("0.#")+" 秒";
+    }
     void Styles()
     {
         if(text!=null)return;
@@ -165,11 +153,12 @@ public class RegrowthUI : MonoBehaviour
         Label(874,147,335,47,game.SlotName(slot),title);
         Label(875,199,335,28,"卡片 "+cardNumber+"  ·  "+RegrowthGame.Keys[slot]+"  ·  "+Status(slot),small);
         Fill(new Rect(873,239,338,2),cyan);
-        Label(875,253,330,26,"完整触手效果  /  "+Cooldowns[cardNumber],small);
-        Label(875,290,329,108,CardEffects[cardNumber]);
+        int ability=game.AbilityAt(slot);
+        Label(875,253,330,26,"完整触手效果  /  "+Cooldown(ability),small);
+        Label(875,290,329,108,RegrowthGame.Effects[ability]);
         Fill(new Rect(873,409,338,1),new Color(.24f,.48f,.53f));
         Label(875,423,330,26,"断裂残留效果",small);
-        Label(875,459,329,115,CardRemnants[cardNumber]);
+        Label(875,459,329,115,RegrowthGame.RemnantEffects[ability]);
     }
     void DrawSprite(Rect rect,Sprite sprite)
     {
