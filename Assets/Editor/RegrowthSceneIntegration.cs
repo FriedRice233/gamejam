@@ -19,6 +19,7 @@ public static class RegrowthSceneIntegration
     }
     public static void Build()
     {
+        var playerArt=RegrowthLevelBuilder.LoadPlayerArt();
         var scene=EditorSceneManager.OpenScene("Assets/Scenes/Level 1.unity");
         var world=UnityEngine.Object.FindObjectOfType<ReferenceReefWorld>();if(world==null)throw new Exception("Scene branch reef is missing");
         string geometry=Geometry(world);var camera=world.targetCamera;
@@ -31,14 +32,13 @@ public static class RegrowthSceneIntegration
         foreach(var locator in UnityEngine.Object.FindObjectsOfType<ReferenceReefPlayerLocator>())locator.enabled=false;
         foreach(var follow in UnityEngine.Object.FindObjectsOfType<PlayerCamera>())follow.enabled=false;
         var actor=new GameObject("Octopus");actor.tag="Player";actor.transform.position=Vector3.zero;
-        var body=actor.AddComponent<SpriteRenderer>();body.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Regrowth/OctopusBody.asset");body.sortingLayerName="Player";body.sortingOrder=10;
+        var body=actor.AddComponent<SpriteRenderer>();body.sprite=playerArt.bodyForms[4];body.sortingLayerName="Player";body.sortingOrder=10;
         var rules=new GameObject("Regrowth Game");var game=rules.AddComponent<RegrowthGame>();
-        game.actor=actor.transform;game.gameCamera=camera;game.bodySprite=body.sprite;game.tuning=AssetDatabase.LoadAssetAtPath<RegrowthTuning>("Assets/Regrowth/LevelTuning.asset");
+        game.actor=actor.transform;game.gameCamera=camera;game.playerArt=playerArt;game.bodySprite=body.sprite;game.tuning=AssetDatabase.LoadAssetAtPath<RegrowthTuning>("Assets/Regrowth/LevelTuning.asset");
         game.world=world.worldBounds;game.terrainLayers=(1<<8)|(1<<9);game.deepBoundaryY=-18;
         game.shallowSpawnArea=new Rect(game.world.xMin+2,-15,game.world.width-4,27);game.deepSpawnArea=new Rect(game.world.xMin+2,game.world.yMin+3,game.world.width-4,23);
         game.explorationHint="沿遗迹水道向右下潜  ·  M 全图 / F 返回";game.allowMapOverview=true;
         game.fishPixelMaterial=AssetDatabase.LoadAssetAtPath<Material>(FishPixelArtSetup.MaterialPath);
-        var actorPixels=actor.AddComponent<FishPixelStyle>();actorPixels.pixelMaterial=game.fishPixelMaterial;actorPixels.referenceBodyWidth=body.sprite.bounds.size.x;actorPixels.Refresh(true);
         string[] art={"Whole/Poppy","Whole/Crab","Whole/Neel","Whole/Pakora","Whole/Phillip","Whole/Big Al","Whole/2.0"};
         game.fishSprites=art.Select((path,i)=>TrimVisibleSprite("Assets/Graphics/"+path+".png",i)).ToArray();
         rules.AddComponent<RegrowthUI>().game=game;world.regrowthPlayer=actor.transform;world.regrowthGame=game;world.overview=false;world.playerMovement=null;

@@ -1,0 +1,18 @@
+{
+  "CheckedUtc": "2026-09-30T06:33:16.4248964Z",
+  "Atlases": 9,
+  "Frames": 230,
+  "AllSliceContentValidated": true,
+  "TransparentPaddingValidated": true,
+  "MetadataUnchanged": true,
+  "PlayerUnchanged": true,
+  "UnityRunning": false,
+  "UnityRecentErrors": [],
+  "OtherNonPngChangesSinceStart": [
+    "Assets\\Editor\\CodexLocalLink.cs",
+    "Assets\\Editor\\ReferenceReefSetup.cs",
+    "Assets\\Editor\\ReferenceReefValidation.cs",
+    "Assets\\Scenes\\Level 1.unity",
+    "Assets\\Scripts\\ReferenceReefSwimmer.cs"
+  ]
+}

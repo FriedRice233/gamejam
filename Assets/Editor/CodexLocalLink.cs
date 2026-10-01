@@ -168,6 +168,57 @@ public static class CodexLocalLink
                 case "installFishPixels": FishPixelArtSetup.Install(); break;
                 case "verifyFishPixels": FishPixelArtValidation.Verify(); break;
                 case "previewFishPixels": FishPixelArtPreview.Capture(); break;
+                case "installPlayerArt": RegrowthPlayerArtSetup.Install(); break;
+                case "validatePlayerArt": RegrowthPlayerArtSetup.Validate(); break;
+                case "previewPlayerArt": RegrowthPlayerArtSetup.CapturePreview(); break;
+                case "verifyPlayerArtRuntime": RegrowthPlayerArtSetup.VerifyRuntime(); break;
+                case "capturePlayerArt": RegrowthPlayerArtSetup.CaptureGame(); break;
+                case "verifyPlayerMotion": RegrowthPlayerMotionValidation.Verify(); break;
+                case "capturePlayerMotion": RegrowthPlayerMotionValidation.Capture(); break;
+                case "verifyPlayerGrowth": RegrowthPlayerGrowthValidation.Verify(); break;
+                case "capturePlayerGrowth": RegrowthPlayerGrowthValidation.Capture(); break;
+                case "inspectReefAudio": ReefAudioSetup.Inspect(); break;
+                case "installReefAudio": ReefAudioSetup.Install(); break;
+                case "verifyReefAudio": ReefAudioSetup.Verify(); break;
+                case "sampleReefAudio": ReefAudioValidation.RunLive(); break;
+                case "installMonsterArt": RegrowthMonsterArtSetup.Install(); break;
+                case "validateMonsterArt": RegrowthMonsterArtSetup.Validate(); break;
+                case "previewMonsterArt": RegrowthMonsterArtSetup.Preview(); break;
+                case "sampleMonsterArt": RegrowthMonsterArtValidation.RunLive(); break;
+                case "captureMonsterGameplay": RegrowthMonsterArtValidation.CaptureGameplay(); break;
+                case "installUpdatedRules": RegrowthRulesWorldSetup.Install(); break;
+                case "validateUpdatedRules": RegrowthRulesWorldSetup.Validate(); break;
+                case "sampleUpdatedRules": RegrowthRulesValidation.RunLive(); break;
+                case "captureUpdatedRulesUI":
+                    if (!EditorApplication.isPlaying)
+                        throw new InvalidOperationException("Start gameplay before capturing the updated rules UI.");
+                    Directory.CreateDirectory("Logs/RulesUpdate");
+                    SelectedLevelArtSetup.ShowGame();
+                    ScreenCapture.CaptureScreenshot(Path.GetFullPath("Logs/RulesUpdate/skills-screen.png"));
+                    break;
+                case "snapshotMonsterScene":
+                    if (EditorApplication.isPlayingOrWillChangePlaymode || SceneManager.GetActiveScene().path != "Assets/Scenes/Level.unity")
+                        throw new InvalidOperationException("Snapshot the current Level outside Play mode.");
+                    Directory.CreateDirectory("Logs/MonsterArt");
+                    UnityEditor.SceneManagement.EditorSceneManager.SaveScene(SceneManager.GetActiveScene(), "Logs/MonsterArt/pending-scene.unity", true);
+                    break;
+                case "saveMonsterScene":
+                    if (EditorApplication.isPlayingOrWillChangePlaymode || SceneManager.GetActiveScene().path != "Assets/Scenes/Level.unity")
+                        throw new InvalidOperationException("Save the current Level outside Play mode.");
+                    UnityEditor.SceneManagement.EditorSceneManager.SaveScene(SceneManager.GetActiveScene());
+                    break;
+                case "togglePlayerArtMenu":
+                    if (!EditorApplication.isPlaying)
+                        throw new InvalidOperationException("Start gameplay before toggling the player menu.");
+                    RegrowthGame playerGame = UnityEngine.Object.FindObjectOfType<RegrowthGame>();
+                    if (playerGame == null) throw new InvalidOperationException("No active RegrowthGame.");
+                    playerGame.ToggleMenu();
+                    break;
+                case "reloadPlayerArtScripts":
+                    if (!EditorApplication.isPlaying)
+                        throw new InvalidOperationException("Start gameplay before testing a live script reload.");
+                    EditorUtility.RequestScriptReload();
+                    break;
                 case "openScene":
                     if (EditorApplication.isPlayingOrWillChangePlaymode)
                         throw new InvalidOperationException("Stop play mode before opening another scene.");

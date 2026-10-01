@@ -1,0 +1,62 @@
+﻿{
+    "path":  "D:\\gamejam-main\\ArtDirection\\nonplayer-pixel-v01\\generated\\Funguy.png",
+    "width":  1536,
+    "height":  1024,
+    "parts":  [
+                  {
+                      "minX":  48,
+                      "minY":  122,
+                      "maxX":  467,
+                      "maxY":  446,
+                      "width":  420,
+                      "height":  325,
+                      "centerX":  258,
+                      "centerY":  284.5,
+                      "pixels":  73094
+                  },
+                  {
+                      "minX":  566,
+                      "minY":  125,
+                      "maxX":  980,
+                      "maxY":  450,
+                      "width":  415,
+                      "height":  326,
+                      "centerX":  773.5,
+                      "centerY":  288,
+                      "pixels":  73773
+                  },
+                  {
+                      "minX":  1067,
+                      "minY":  133,
+                      "maxX":  1481,
+                      "maxY":  459,
+                      "width":  415,
+                      "height":  327,
+                      "centerX":  1274.5,
+                      "centerY":  296.5,
+                      "pixels":  74527
+                  },
+                  {
+                      "minX":  575,
+                      "minY":  580,
+                      "maxX":  995,
+                      "maxY":  915,
+                      "width":  421,
+                      "height":  336,
+                      "centerX":  785.5,
+                      "centerY":  748,
+                      "pixels":  76542
+                  },
+                  {
+                      "minX":  48,
+                      "minY":  584,
+                      "maxX":  467,
+                      "maxY":  912,
+                      "width":  420,
+                      "height":  329,
+                      "centerX":  258,
+                      "centerY":  748.5,
+                      "pixels":  75845
+                  }
+              ]
+}

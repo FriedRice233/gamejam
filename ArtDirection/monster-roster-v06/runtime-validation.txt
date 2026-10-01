@@ -1,0 +1,336 @@
+Live monster artwork validation - 2026-10-01T02:10:30.5156650Z
+Live scene instances are inspected. Controller updates and simulation are frozen; explicit visual-only calls do not advance gameplay.
+Snapshot: controllers=35; health=12; timeScale=1; menuOpen=False
+PASS 鲸鱼 · BOSS has the intended normal/inedible elite size tier
+PASS 深水巨蟹 · 精英 has the intended normal/inedible elite size tier
+PASS 冲锋鱼 · 精英 has the intended normal/inedible elite size tier
+PASS 螃蟹 has the intended normal/inedible elite size tier
+PASS 尖嘴鱼 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海星 has the intended normal/inedible elite size tier
+PASS 螃蟹 has the intended normal/inedible elite size tier
+PASS 尖嘴鱼 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海星 has the intended normal/inedible elite size tier
+PASS 螃蟹 has the intended normal/inedible elite size tier
+PASS 尖嘴鱼 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海星 has the intended normal/inedible elite size tier
+PASS 螃蟹 has the intended normal/inedible elite size tier
+PASS 尖嘴鱼 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海星 has the intended normal/inedible elite size tier
+PASS 螃蟹 has the intended normal/inedible elite size tier
+PASS 尖嘴鱼 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海马 has the intended normal/inedible elite size tier
+PASS 海星 has the intended normal/inedible elite size tier
+PASS 螃蟹 has the intended normal/inedible elite size tier
+PASS 尖嘴鱼 has the intended normal/inedible elite size tier
+PASS Seven monster slots: four normal, two elite and one boss
+PASS kind 0 live count = 6
+PASS kind 1 live count = 6
+PASS kind 2 live count = 5
+PASS kind 3 live count = 15
+PASS kind 4 live count = 1
+PASS kind 5 live count = 1
+PASS kind 6 live count = 1
+PASS Ordinary crab retains its existing sprite/frame asset slot
+PASS Live render bounds communicate increasing normal, elite and whale boss scale
+SCALE (canvas bounds; includes transparent margins): player form 4=3.000; player form 8 at growth scale 1.52=4.560; largest normal=2.100; normal/start-player=0.700
+SCALE kind 4: live canvas span=4.000; compared with maximum player=0.877
+SCALE kind 5: live canvas span=4.200; compared with maximum player=0.921
+SCALE kind 6: live canvas span=7.500; compared with maximum player=1.645
+PASS kind 0 has an untinted body sprite
+PASS kind 0 does not receive legacy FishPixelStyle processing
+PASS kind 0 has an active trigger body collider
+PASS kind 0 body collider overlaps the visible sprite bounds
+PASS kind 0 has a complete four-pose art definition
+PASS kind 0 uses its authored sprite material
+PASS kind 0 uses the configured body hurtbox rather than decorative fins or claws
+PASS kind 0 pose Needlefish-0 uses point filtering, source transparency and no mipmaps
+PASS kind 0 pose Needlefish-0 retains identical canvas and pivot
+PASS kind 0 pose Needlefish-1 uses point filtering, source transparency and no mipmaps
+PASS kind 0 pose Needlefish-1 retains identical canvas and pivot
+PASS kind 0 pose Needlefish-2 uses point filtering, source transparency and no mipmaps
+PASS kind 0 pose Needlefish-2 retains identical canvas and pivot
+PASS kind 0 pose Needlefish-3 uses point filtering, source transparency and no mipmaps
+PASS kind 0 pose Needlefish-3 retains identical canvas and pivot
+PASS kind 0 supplies four distinct pose sprites
+PASS kind 0 renders its assigned replacement art
+PASS kind 0 faces left for deliberate leftward movement
+PASS kind 0 left-facing flip respects the source artwork direction
+PASS kind 0 keeps left facing through alternating near-zero horizontal movement
+PASS kind 0 faces right for deliberate rightward movement
+PASS kind 0 right-facing flip respects the source artwork direction
+PASS kind 0 mirrors its body offset with its facing
+PASS kind 0 keeps right facing through alternating near-zero horizontal movement
+PASS kind 0 swim/pulse cycle visits all four poses
+PASS kind 0 visual pose/direction changes never rescale, rotate or move the gameplay root
+PASS kind 0 pose changes preserve a stable body hurtbox
+PASS kind 0 keeps authored palette throughout pose changes
+PASS kind 0 mouth anchor remains near the visible body
+PASS kind 1 has an untinted body sprite
+PASS kind 1 does not receive legacy FishPixelStyle processing
+PASS kind 1 has an active trigger body collider
+PASS kind 1 body collider overlaps the visible sprite bounds
+PASS Ordinary crab uses its original artwork/animation rather than a replacement enemy-art component
+PASS kind 2 has an untinted body sprite
+PASS kind 2 does not receive legacy FishPixelStyle processing
+PASS kind 2 has an active trigger body collider
+PASS kind 2 body collider overlaps the visible sprite bounds
+PASS kind 2 has a complete four-pose art definition
+PASS kind 2 uses its authored sprite material
+PASS kind 2 uses the configured body hurtbox rather than decorative fins or claws
+PASS kind 2 pose Starfish-0 uses point filtering, source transparency and no mipmaps
+PASS kind 2 pose Starfish-0 retains identical canvas and pivot
+PASS kind 2 pose Starfish-1 uses point filtering, source transparency and no mipmaps
+PASS kind 2 pose Starfish-1 retains identical canvas and pivot
+PASS kind 2 pose Starfish-2 uses point filtering, source transparency and no mipmaps
+PASS kind 2 pose Starfish-2 retains identical canvas and pivot
+PASS kind 2 pose Starfish-3 uses point filtering, source transparency and no mipmaps
+PASS kind 2 pose Starfish-3 retains identical canvas and pivot
+PASS kind 2 supplies four distinct pose sprites
+PASS kind 2 renders its assigned replacement art
+PASS kind 2 faces left for deliberate leftward movement
+PASS kind 2 left-facing flip respects the source artwork direction
+PASS kind 2 keeps left facing through alternating near-zero horizontal movement
+PASS kind 2 faces right for deliberate rightward movement
+PASS kind 2 right-facing flip respects the source artwork direction
+PASS kind 2 mirrors its body offset with its facing
+PASS kind 2 keeps right facing through alternating near-zero horizontal movement
+PASS kind 2 swim/pulse cycle visits all four poses
+PASS kind 2 visual pose/direction changes never rescale, rotate or move the gameplay root
+PASS kind 2 pose changes preserve a stable body hurtbox
+PASS kind 2 keeps authored palette throughout pose changes
+PASS kind 2 mouth anchor remains near the visible body
+PASS kind 3 has an untinted body sprite
+PASS kind 3 does not receive legacy FishPixelStyle processing
+PASS kind 3 has an active trigger body collider
+PASS kind 3 body collider overlaps the visible sprite bounds
+PASS kind 3 has a complete four-pose art definition
+PASS kind 3 uses its authored sprite material
+PASS kind 3 uses the configured body hurtbox rather than decorative fins or claws
+PASS kind 3 pose Seahorse-0 uses point filtering, source transparency and no mipmaps
+PASS kind 3 pose Seahorse-0 retains identical canvas and pivot
+PASS kind 3 pose Seahorse-1 uses point filtering, source transparency and no mipmaps
+PASS kind 3 pose Seahorse-1 retains identical canvas and pivot
+PASS kind 3 pose Seahorse-2 uses point filtering, source transparency and no mipmaps
+PASS kind 3 pose Seahorse-2 retains identical canvas and pivot
+PASS kind 3 pose Seahorse-3 uses point filtering, source transparency and no mipmaps
+PASS kind 3 pose Seahorse-3 retains identical canvas and pivot
+PASS kind 3 supplies four distinct pose sprites
+PASS kind 3 renders its assigned replacement art
+PASS kind 3 faces left for deliberate leftward movement
+PASS kind 3 left-facing flip respects the source artwork direction
+PASS kind 3 keeps left facing through alternating near-zero horizontal movement
+PASS kind 3 faces right for deliberate rightward movement
+PASS kind 3 right-facing flip respects the source artwork direction
+PASS kind 3 mirrors its body offset with its facing
+PASS kind 3 keeps right facing through alternating near-zero horizontal movement
+PASS kind 3 swim/pulse cycle visits all four poses
+PASS kind 3 visual pose/direction changes never rescale, rotate or move the gameplay root
+PASS kind 3 pose changes preserve a stable body hurtbox
+PASS kind 3 keeps authored palette throughout pose changes
+PASS kind 3 mouth anchor remains near the visible body
+PASS kind 4 has an untinted body sprite
+PASS kind 4 does not receive legacy FishPixelStyle processing
+PASS kind 4 has an active trigger body collider
+PASS kind 4 body collider overlaps the visible sprite bounds
+PASS kind 4 has a complete four-pose art definition
+PASS kind 4 uses its authored sprite material
+PASS kind 4 uses the configured body hurtbox rather than decorative fins or claws
+PASS kind 4 pose Charger-0 uses point filtering, source transparency and no mipmaps
+PASS kind 4 pose Charger-0 retains identical canvas and pivot
+PASS kind 4 pose Charger-1 uses point filtering, source transparency and no mipmaps
+PASS kind 4 pose Charger-1 retains identical canvas and pivot
+PASS kind 4 pose Charger-2 uses point filtering, source transparency and no mipmaps
+PASS kind 4 pose Charger-2 retains identical canvas and pivot
+PASS kind 4 pose Charger-3 uses point filtering, source transparency and no mipmaps
+PASS kind 4 pose Charger-3 retains identical canvas and pivot
+PASS kind 4 supplies four distinct pose sprites
+PASS kind 4 renders its assigned replacement art
+PASS kind 4 faces left for deliberate leftward movement
+PASS kind 4 left-facing flip respects the source artwork direction
+PASS kind 4 keeps left facing through alternating near-zero horizontal movement
+PASS kind 4 faces right for deliberate rightward movement
+PASS kind 4 right-facing flip respects the source artwork direction
+PASS kind 4 mirrors its body offset with its facing
+PASS kind 4 keeps right facing through alternating near-zero horizontal movement
+PASS kind 4 state 游弋 selects intended pose 0 (actual 0)
+PASS kind 4 current pose reaches the live SpriteRenderer
+PASS kind 4 state 蓄力 selects intended pose 1 (actual 1)
+PASS kind 4 current pose reaches the live SpriteRenderer
+PASS kind 4 state 冲锋 selects intended pose 2 (actual 2)
+PASS kind 4 current pose reaches the live SpriteRenderer
+PASS kind 4 state 撞墙眩晕 selects intended pose 3 (actual 3)
+PASS kind 4 current pose reaches the live SpriteRenderer
+PASS kind 4 combat state checks cover all four pose slots
+PASS kind 4 visual pose/direction changes never rescale, rotate or move the gameplay root
+PASS kind 4 pose changes preserve a stable body hurtbox
+PASS kind 4 keeps authored palette throughout pose changes
+PASS kind 4 mouth anchor remains near the visible body
+PASS kind 5 has an untinted body sprite
+PASS kind 5 does not receive legacy FishPixelStyle processing
+PASS kind 5 has an active trigger body collider
+PASS kind 5 body collider overlaps the visible sprite bounds
+PASS kind 5 has a complete four-pose art definition
+PASS kind 5 uses its authored sprite material
+PASS kind 5 uses the configured body hurtbox rather than decorative fins or claws
+PASS kind 5 pose DeepCrab-0 uses point filtering, source transparency and no mipmaps
+PASS kind 5 pose DeepCrab-0 retains identical canvas and pivot
+PASS kind 5 pose DeepCrab-1 uses point filtering, source transparency and no mipmaps
+PASS kind 5 pose DeepCrab-1 retains identical canvas and pivot
+PASS kind 5 pose DeepCrab-2 uses point filtering, source transparency and no mipmaps
+PASS kind 5 pose DeepCrab-2 retains identical canvas and pivot
+PASS kind 5 pose DeepCrab-3 uses point filtering, source transparency and no mipmaps
+PASS kind 5 pose DeepCrab-3 retains identical canvas and pivot
+PASS kind 5 supplies four distinct pose sprites
+PASS kind 5 renders its assigned replacement art
+PASS kind 5 faces left for deliberate leftward movement
+PASS kind 5 left-facing flip respects the source artwork direction
+PASS kind 5 keeps left facing through alternating near-zero horizontal movement
+PASS kind 5 faces right for deliberate rightward movement
+PASS kind 5 right-facing flip respects the source artwork direction
+PASS kind 5 mirrors its body offset with its facing
+PASS kind 5 keeps right facing through alternating near-zero horizontal movement
+PASS kind 5 state 游弋 selects intended pose 0 (actual 0)
+PASS kind 5 current pose reaches the live SpriteRenderer
+PASS kind 5 state 巨蟹预警 selects intended pose 1 (actual 1)
+PASS kind 5 current pose reaches the live SpriteRenderer
+PASS kind 5 exposes a visible warning for state 巨蟹预警
+PASS kind 5 state 恢复 selects intended pose 2 (actual 2)
+PASS kind 5 current pose reaches the live SpriteRenderer
+PASS kind 5 state 恢复 selects intended pose 3 (actual 3)
+PASS kind 5 current pose reaches the live SpriteRenderer
+PASS kind 5 combat state checks cover all four pose slots
+PASS kind 5 visual pose/direction changes never rescale, rotate or move the gameplay root
+PASS kind 5 pose changes preserve a stable body hurtbox
+PASS kind 5 keeps authored palette throughout pose changes
+PASS kind 5 mouth anchor remains near the visible body
+PASS kind 6 has an untinted body sprite
+PASS kind 6 does not receive legacy FishPixelStyle processing
+PASS kind 6 has an active trigger body collider
+PASS kind 6 body collider overlaps the visible sprite bounds
+PASS kind 6 has a complete four-pose art definition
+PASS kind 6 uses its authored sprite material
+PASS kind 6 uses the configured body hurtbox rather than decorative fins or claws
+PASS kind 6 pose Whale-0 uses point filtering, source transparency and no mipmaps
+PASS kind 6 pose Whale-0 retains identical canvas and pivot
+PASS kind 6 pose Whale-1 uses point filtering, source transparency and no mipmaps
+PASS kind 6 pose Whale-1 retains identical canvas and pivot
+PASS kind 6 pose Whale-2 uses point filtering, source transparency and no mipmaps
+PASS kind 6 pose Whale-2 retains identical canvas and pivot
+PASS kind 6 pose Whale-3 uses point filtering, source transparency and no mipmaps
+PASS kind 6 pose Whale-3 retains identical canvas and pivot
+PASS kind 6 supplies four distinct pose sprites
+PASS kind 6 renders its assigned replacement art
+PASS kind 6 faces left for deliberate leftward movement
+PASS kind 6 left-facing flip respects the source artwork direction
+PASS kind 6 keeps left facing through alternating near-zero horizontal movement
+PASS kind 6 faces right for deliberate rightward movement
+PASS kind 6 right-facing flip respects the source artwork direction
+PASS kind 6 mirrors its body offset with its facing
+PASS kind 6 keeps right facing through alternating near-zero horizontal movement
+PASS kind 6 state 游弋 selects intended pose 0 (actual 0)
+PASS kind 6 current pose reaches the live SpriteRenderer
+PASS kind 6 state 巨浪预警 selects intended pose 1 (actual 1)
+PASS kind 6 current pose reaches the live SpriteRenderer
+PASS kind 6 exposes a visible warning for state 巨浪预警
+PASS kind 6 state 深渊巨口 selects intended pose 2 (actual 2)
+PASS kind 6 current pose reaches the live SpriteRenderer
+PASS kind 6 exposes a visible warning for state 深渊巨口
+PASS kind 6 state 冲锋 selects intended pose 3 (actual 3)
+PASS kind 6 current pose reaches the live SpriteRenderer
+PASS kind 6 combat state checks cover all four pose slots
+PASS kind 6 visual pose/direction changes never rescale, rotate or move the gameplay root
+PASS kind 6 pose changes preserve a stable body hurtbox
+PASS kind 6 keeps authored palette throughout pose changes
+PASS kind 6 mouth anchor remains near the visible body
+PASS kind 0 ignores visual advancement while Time.timeScale is zero
+PASS kind 2 ignores visual advancement while Time.timeScale is zero
+PASS kind 3 ignores visual advancement while Time.timeScale is zero
+PASS kind 4 ignores visual advancement while Time.timeScale is zero
+PASS kind 5 ignores visual advancement while Time.timeScale is zero
+PASS kind 6 ignores visual advancement while Time.timeScale is zero
+PASS kind 0 remains frozen over real elapsed frames
+PASS kind 2 remains frozen over real elapsed frames
+PASS kind 3 remains frozen over real elapsed frames
+PASS kind 4 remains frozen over real elapsed frames
+PASS kind 5 remains frozen over real elapsed frames
+PASS kind 6 remains frozen over real elapsed frames
+PASS Opening the touch-arm menu pauses the game
+PASS Menu pause freezes kind 0 artwork
+PASS Menu pause freezes kind 2 artwork
+PASS Menu pause freezes kind 3 artwork
+PASS Menu pause freezes kind 4 artwork
+PASS Menu pause freezes kind 5 artwork
+PASS Menu pause freezes kind 6 artwork
+PASS Closing the menu restores normal game time
+PASS Original menu open/closed state is restored
+PASS Captured live renderer preview: Logs/MonsterArt/roster-live.png
+PIXELS Neutral output kind 0: rectangle=157,778..324,861; area=13861; background=10266; white=12; coloured=3583; effective colours=120
+PASS Neutral output kind 0 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Neutral output kind 0 is not dominated by an opaque white rectangle
+PASS Neutral output kind 0 preserves visible background through transparent canvas pixels
+PIXELS Neutral output kind 1: rectangle=477,767..643,873; area=17596; background=5927; white=63; coloured=11606; effective colours=351
+PASS Neutral output kind 1 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Neutral output kind 1 is not dominated by an opaque white rectangle
+PASS Neutral output kind 1 preserves visible background through transparent canvas pixels
+PIXELS Neutral output kind 2: rectangle=797,737..963,903; area=27556; background=17996; white=0; coloured=9560; effective colours=57
+PASS Neutral output kind 2 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Neutral output kind 2 is not dominated by an opaque white rectangle
+PASS Neutral output kind 2 preserves visible background through transparent canvas pixels
+PIXELS Neutral output kind 3: rectangle=1144,737..1256,903; area=18592; background=11956; white=25; coloured=6611; effective colours=103
+PASS Neutral output kind 3 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Neutral output kind 3 is not dominated by an opaque white rectangle
+PASS Neutral output kind 3 preserves visible background through transparent canvas pixels
+PIXELS Neutral output kind 4: rectangle=241,434..560,646; area=67628; background=44906; white=233; coloured=22489; effective colours=258
+PASS Neutral output kind 4 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Neutral output kind 4 is not dominated by an opaque white rectangle
+PASS Neutral output kind 4 preserves visible background through transparent canvas pixels
+PIXELS Neutral output kind 5: rectangle=873,420..1207,659; area=79826; background=49649; white=189; coloured=29988; effective colours=403
+PASS Neutral output kind 5 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Neutral output kind 5 is not dominated by an opaque white rectangle
+PASS Neutral output kind 5 preserves visible background through transparent canvas pixels
+PIXELS Neutral output kind 6: rectangle=421,71..1020,369; area=178502; background=117834; white=27; coloured=60641; effective colours=272
+PASS Neutral output kind 6 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Neutral output kind 6 is not dominated by an opaque white rectangle
+PASS Neutral output kind 6 preserves visible background through transparent canvas pixels
+Preview rows: normal kinds 0/1/2/3; elite kinds 4/5; boss kind 6. Gameplay world scale is preserved.
+PASS Captured live renderer preview: Logs/MonsterArt/telegraphs-live.png
+PIXELS Attack output kind 0: rectangle=157,778..324,861; area=13861; background=10266; white=12; coloured=3583; effective colours=120
+PASS Attack output kind 0 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Attack output kind 0 is not dominated by an opaque white rectangle
+PIXELS Attack output kind 1: rectangle=477,767..643,873; area=17596; background=5927; white=63; coloured=11606; effective colours=351
+PASS Attack output kind 1 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Attack output kind 1 is not dominated by an opaque white rectangle
+PIXELS Attack output kind 2: rectangle=797,737..963,903; area=27556; background=17647; white=0; coloured=9909; effective colours=58
+PASS Attack output kind 2 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Attack output kind 2 is not dominated by an opaque white rectangle
+PIXELS Attack output kind 3: rectangle=1144,737..1256,903; area=18592; background=11760; white=25; coloured=6807; effective colours=104
+PASS Attack output kind 3 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Attack output kind 3 is not dominated by an opaque white rectangle
+PIXELS Attack output kind 4: rectangle=241,434..560,646; area=67628; background=40807; white=247; coloured=26574; effective colours=279
+PASS Attack output kind 4 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Attack output kind 4 is not dominated by an opaque white rectangle
+PIXELS Attack output kind 5: rectangle=873,420..1207,659; area=79826; background=37463; white=81; coloured=42282; effective colours=417
+PASS Attack output kind 5 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Attack output kind 5 is not dominated by an opaque white rectangle
+PIXELS Attack output kind 6: rectangle=421,71..1020,369; area=178502; background=111337; white=9; coloured=67156; effective colours=278
+PASS Attack output kind 6 contains a visible multicolour animal rather than an empty/flat sprite quad
+PASS Attack output kind 6 is not dominated by an opaque white rectangle
+Preview rows: normal kinds 0/1/2/3; elite kinds 4/5; boss kind 6. Gameplay world scale is preserved.
+PASS Player health and position remained unchanged throughout validation
+Checks=310; failures=0
+PASS: monster roster, artwork, visual stability and pause checks completed.
+All enemy controller/visual fields, hierarchy poses, renderers, camera, menu and time scale restored. No damage, rewards, spawning or saves were triggered.

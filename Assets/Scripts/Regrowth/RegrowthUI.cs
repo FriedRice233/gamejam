@@ -38,8 +38,8 @@ public class RegrowthUI : MonoBehaviour
         Label(42,113,280,26,game.UnlockedCount==8?"已完全生长  ·  营养仍可治疗":"生长经验  "+game.Experience+" / 20   ·   下次生长 +1 触手",small);
         Fill(new Rect(946,22,310,100),navy);
         Label(964,30,280,25,game.actor.position.y<game.deepBoundaryY?"深水区  /  THE ABYSS":"浅水区  /  SUNLIT REEF");
-        Label(964,61,280,48,"击败鲸鱼完成本局\n精英击败  "+game.ElitesDefeated+" / 2",small);
-        Label(30,166,440,65,"WASD 游动  ·  空格 咬食\n"+game.explorationHint,small);
+        Label(964,61,280,48,"鲸鱼位于地图左下角\n精英击败  "+game.ElitesDefeated+" / 2",small);
+        Label(30,166,440,65,"WASD 游动  ·  空格 触手鞭打\n"+game.explorationHint,small);
         int[] slots={0,1,4,6};
         for(int i=0;i<4;i++)
         {
@@ -73,7 +73,7 @@ public class RegrowthUI : MonoBehaviour
     {
         Fill(new Rect(0,0,1280,720),new Color(.015f,.035f,.065f,.98f));
         Label(42,28,760,48,"触手档案  /  REGENERATION",title);
-        Label(44,82,790,28,"时间已暂停   ·   点击触手槽查看能力   ·   每条完整触手对应一项能力",small);
+        Label(44,82,790,28,"时间已暂停   ·   点击触手槽查看能力   ·   按键固定，再生时随机获得能力",small);
         if(Button(new Rect(1070,35,165,42),"TAB  返回海洋"))game.ToggleMenu();
         Fill(new Rect(835,125,400,540),new Color(.045f,.10f,.16f));
         // Fixed slot positions keep the four active keys stable throughout growth.
@@ -82,10 +82,14 @@ public class RegrowthUI : MonoBehaviour
         {
             Vector2 p=points[i];Color color=!game.unlocked[i]?new Color(.15f,.19f,.24f):game.intact[i]?cyan:new Color(.46f,.37f,.46f);
             Vector2 start=new Vector2(417,365),end=p+new Vector2(82,35),last=start;
-            for(int j=1;j<=12;j++){float t=j/12f;Vector2 next=Vector2.Lerp(start,end,t)+new Vector2(0,Mathf.Sin(t*Mathf.PI)*35);DrawLine(last,next,new Color(color.r,color.g,color.b,.65f),Mathf.Lerp(7,2,t));last=next;}
+            for(int j=1;j<=12;j++){float t=j/12f;Vector2 next=Vector2.Lerp(start,end,t)+new Vector2(0,Mathf.Sin(t*Mathf.PI)*35);DrawLine(last,next,new Color(color.r,color.g,color.b,.3f),1.2f);last=next;}
         }
-        Sprite sprite=game.bodySprite;Rect uv=new Rect(sprite.rect.x/sprite.texture.width,sprite.rect.y/sprite.texture.height,sprite.rect.width/sprite.texture.width,sprite.rect.height/sprite.texture.height);
-        GUI.DrawTextureWithTexCoords(new Rect(307,232,218,250),sprite.texture,uv,true);
+        if(game.PlayerVisual!=null)game.PlayerVisual.DrawPortrait(new Rect(267,202,300,270));
+        else
+        {
+            Sprite sprite=game.bodySprite;Rect uv=new Rect(sprite.rect.x/sprite.texture.width,sprite.rect.y/sprite.texture.height,sprite.rect.width/sprite.texture.width,sprite.rect.height/sprite.texture.height);
+            GUI.DrawTextureWithTexCoords(new Rect(307,232,218,250),sprite.texture,uv,true);
+        }
         Label(309,481,250,30,"完整触手  "+game.LivingCount+" / "+game.UnlockedCount);
         for(int i=0;i<8;i++)
         {
@@ -110,20 +114,23 @@ public class RegrowthUI : MonoBehaviour
         Label(862,148,347,44,game.SlotName(slot),title);
         Label(864,199,330,30,"槽位 "+(slot+1)+"  ·  "+RegrowthGame.Keys[slot]+"  ·  "+Status(slot));
         Label(864,252,337,73,RegrowthGame.Effects[game.AbilityAt(slot)]);
-        Label(864,337,330,25,"断离残留  /  持续 6 秒",small);
+        Label(864,337,330,25,"受伤断裂后的残留  /  最长 6 秒",small);
         Label(864,370,332,65,RegrowthGame.RemnantEffects[game.AbilityAt(slot)]);
-        Label(864,445,332,80,"本次成长："+(game.upgrades.Count==0?"暂无":string.Join("、",game.upgrades.ToArray())),small);
-        float cut=game.cutReadyAt-Time.time;
-        GUI.enabled=game.SlotAlive(slot)&&game.LivingCount>4&&cut<=0;
-        if(Button(new Rect(862,541,347,48),cut>0?"断离冷却 "+cut.ToString("0.0")+" 秒":"主动断离此触手  /  -3 生命"))game.Detach(slot);
-        GUI.enabled=true;
-        Label(864,604,337,48,game.LivingCount<=4?"至少保留 4 条完整触手；当前不能主动断离。":"断离后立即返回游戏。场上最多保留 2 个残留。",small);
-        Label(44,667,740,28,"生命每 3 点对应一条触手  ·  回血随机再生  ·  少于 4 条立即失败",small);
+        Label(864,445,332,66,"每20经验新增一条触手，生命与上限+3。\n回血再生随机能力，固定按键不变。",small);
+        Fill(new Rect(862,526,347,116),new Color(.065f,.16f,.21f));
+        int breakAt=Mathf.Max(0,(game.LivingCount-1)*3);
+        Label(876,537,320,44,"生命降至 "+breakAt+" 时，随机断裂一条触手。",small);
+        string regrowth=game.LivingCount<game.UnlockedCount
+            ?"回血至"+(game.LivingCount*3+1)+"时重长一条触手。\n随机获得未持有的同类能力。"
+            :"每3点生命对应一条触手。\n受伤跨过阈值才会断裂。";
+        Label(876,582,320,52,regrowth,small);
+        Label(44,667,1160,28,"浅水普通怪不会攻击  ·  触手减少时体型缩小  ·  完整触手少于 4 条立即失败",small);
     }
     void DrawLine(Vector2 a,Vector2 b,Color color,float width)
     {
         Matrix4x4 m=GUI.matrix;float angle=Mathf.Atan2(b.y-a.y,b.x-a.x)*Mathf.Rad2Deg;
-        GUIUtility.RotateAroundPivot(angle,a);Fill(new Rect(a.x,a.y,(b-a).magnitude,width),color);GUI.matrix=m;
+        GUI.matrix=m*Matrix4x4.TRS(a,Quaternion.Euler(0,0,angle),Vector3.one);
+        Fill(new Rect(0,-width*.5f,(b-a).magnitude,width),color);GUI.matrix=m;
     }
     void UpgradeScreen()
     {

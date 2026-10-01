@@ -1,0 +1,36 @@
+本轮完成：采用新螃蟹造型，并让选定角色在第一关实际出现。
+
+之前看不到的原因
+Melvin 已经替换，当前画面中央戴黑帽的橙色鱼就是新造型，但原游戏视角下尺寸较小。
+Phillip 虽然替换了图集，但第一关没有 Phillip 实例。
+螃蟹此前只有美术素材和预览预制件，没有放入游戏场景。
+
+本轮修改
+1. 按用户的新参考图生成红壳、金黄腹部、黑描边、长眼柄螃蟹，替换 Assets/Graphics/Whole/Crab.png。
+2. 保留 Crab_0 到 Crab_29 的 30 个子精灵名字及 GUID/fileID；已有动画继续引用新造型。
+3. 创建 Assets/Prefabs/Crab.prefab，附带 CrabPatrol 地面往返移动与相应动画。
+4. 第一关 Opening Characters 对象下放入两条 Phillip 和两只螃蟹，位于开场可见范围。
+5. Phillip 使用原有鱼类移动、生命与受击组件；只调节开场两条实例的游动范围。
+6. 螃蟹当前是会移动的环境角色，尚未添加攻击、受击或吞食规则。
+7. 其他鱼种与场景原有内容保留，Melvin 的上一轮替换继续生效。
+
+验证
+保存并重新打开 Level 1，新增角色及位置仍在。
+24 个动画片段、107 个精灵关键帧引用有效；新螃蟹 30 个子精灵引用保持不变。
+实际播放时，Melvin、两条 Phillip 和两只螃蟹同时出现在画面中；检查期间没有运行错误。
+gameplay.png 是 Unity Game 视图直接截取的真实运行画面。
+scene-inspection.txt 记录运行时的角色位置、当前精灵和渲染层。
+
+文件
+Crab-reference.png：用户给定的新参考图。
+Crab.png：内置 image_gen 生成的透明动画图集。
+crab-prompt.txt：本轮完整生成提示词。
+import-manifest.json：实际轮廓切片与中心点数据；没有通过脚本重绘 PNG。
+originals/Assets/Scenes/Level 1.unity：本轮添加角色之前的场景备份。
+originals/Assets/Graphics/Whole/Crab.png 及其 meta：上一版螃蟹备份。
+
+查看
+Unity 当前已打开并放大 Game 视图，第一关正在播放。
+橙色戴帽子的是 Melvin，白灰色的是 Phillip，地面两侧红壳黄腹的是 Crab。
+退出播放后可在 Hierarchy 的 Opening Characters 中移动或移除新增角色。
+Unity 菜单 Tools > Codex > Preview Selected Fish Art 仍可逐帧查看导入素材。

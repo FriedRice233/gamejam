@@ -1,0 +1,18 @@
+[
+  {
+    "Path": "Assets\\Graphics\\Whole\\Melvin Orange.png",
+    "SHA256": "4BBBB93085F923C7BAB7ABB6F27C268650D39454EBCFAB3464631CA8243659EB"
+  },
+  {
+    "Path": "Assets\\Graphics\\Whole\\Melvin Orange.png.meta",
+    "SHA256": "E3D9B42A77E2F1663F7304251F2496A07320BFF34F135CEE86E00E23F45AC65A"
+  },
+  {
+    "Path": "Assets\\Prefabs\\Melvin.prefab",
+    "SHA256": "1EC096C0C8D2FD5BA7A6EDB21488AAA0C8467CAF31482C7597EA7633F13DA2B0"
+  },
+  {
+    "Path": "Assets\\Prefabs\\Melvin.prefab.meta",
+    "SHA256": "B7B1688CBB4D25EC943B154BB293B496A1C8474994B94AF0B70061C9BF22A820"
+  }
+]

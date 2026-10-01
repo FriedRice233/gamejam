@@ -1,0 +1,95 @@
+﻿{
+    "path":  "D:\\gamejam-main\\ArtDirection\\marine-life-v01\\generated\\Scallop.png",
+    "width":  1536,
+    "height":  1024,
+    "parts":  [
+                  {
+                      "minX":  790,
+                      "minY":  136,
+                      "maxX":  1123,
+                      "maxY":  404,
+                      "width":  334,
+                      "height":  269,
+                      "centerX":  957,
+                      "centerY":  270.5,
+                      "pixels":  62844
+                  },
+                  {
+                      "minX":  408,
+                      "minY":  152,
+                      "maxX":  736,
+                      "maxY":  406,
+                      "width":  329,
+                      "height":  255,
+                      "centerX":  572.5,
+                      "centerY":  279.5,
+                      "pixels":  59409
+                  },
+                  {
+                      "minX":  30,
+                      "minY":  153,
+                      "maxX":  351,
+                      "maxY":  407,
+                      "width":  322,
+                      "height":  255,
+                      "centerX":  191,
+                      "centerY":  280.5,
+                      "pixels":  57920
+                  },
+                  {
+                      "minX":  1176,
+                      "minY":  153,
+                      "maxX":  1503,
+                      "maxY":  407,
+                      "width":  328,
+                      "height":  255,
+                      "centerX":  1340,
+                      "centerY":  280.5,
+                      "pixels":  58884
+                  },
+                  {
+                      "minX":  796,
+                      "minY":  611,
+                      "maxX":  1127,
+                      "maxY":  879,
+                      "width":  332,
+                      "height":  269,
+                      "centerX":  962,
+                      "centerY":  745.5,
+                      "pixels":  62622
+                  },
+                  {
+                      "minX":  418,
+                      "minY":  622,
+                      "maxX":  746,
+                      "maxY":  879,
+                      "width":  329,
+                      "height":  258,
+                      "centerX":  582.5,
+                      "centerY":  751,
+                      "pixels":  59403
+                  },
+                  {
+                      "minX":  1185,
+                      "minY":  622,
+                      "maxX":  1511,
+                      "maxY":  879,
+                      "width":  327,
+                      "height":  258,
+                      "centerX":  1348.5,
+                      "centerY":  751,
+                      "pixels":  59144
+                  },
+                  {
+                      "minX":  35,
+                      "minY":  627,
+                      "maxX":  360,
+                      "maxY":  879,
+                      "width":  326,
+                      "height":  253,
+                      "centerX":  198,
+                      "centerY":  753.5,
+                      "pixels":  57939
+                  }
+              ]
+}

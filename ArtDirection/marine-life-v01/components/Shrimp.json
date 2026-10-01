@@ -1,0 +1,95 @@
+﻿{
+    "path":  "D:\\gamejam-main\\ArtDirection\\marine-life-v01\\generated\\Shrimp.png",
+    "width":  1536,
+    "height":  1024,
+    "parts":  [
+                  {
+                      "minX":  28,
+                      "minY":  165,
+                      "maxX":  393,
+                      "maxY":  407,
+                      "width":  366,
+                      "height":  243,
+                      "centerX":  211,
+                      "centerY":  286.5,
+                      "pixels":  34222
+                  },
+                  {
+                      "minX":  471,
+                      "minY":  165,
+                      "maxX":  771,
+                      "maxY":  428,
+                      "width":  301,
+                      "height":  264,
+                      "centerX":  621.5,
+                      "centerY":  297,
+                      "pixels":  33427
+                  },
+                  {
+                      "minX":  845,
+                      "minY":  165,
+                      "maxX":  1126,
+                      "maxY":  422,
+                      "width":  282,
+                      "height":  258,
+                      "centerX":  986,
+                      "centerY":  294,
+                      "pixels":  32500
+                  },
+                  {
+                      "minX":  1180,
+                      "minY":  165,
+                      "maxX":  1517,
+                      "maxY":  414,
+                      "width":  338,
+                      "height":  250,
+                      "centerX":  1349,
+                      "centerY":  290,
+                      "pixels":  33627
+                  },
+                  {
+                      "minX":  27,
+                      "minY":  596,
+                      "maxX":  390,
+                      "maxY":  841,
+                      "width":  364,
+                      "height":  246,
+                      "centerX":  209,
+                      "centerY":  719,
+                      "pixels":  35641
+                  },
+                  {
+                      "minX":  795,
+                      "minY":  596,
+                      "maxX":  1078,
+                      "maxY":  861,
+                      "width":  284,
+                      "height":  266,
+                      "centerX":  937,
+                      "centerY":  729,
+                      "pixels":  33807
+                  },
+                  {
+                      "minX":  427,
+                      "minY":  597,
+                      "maxX":  726,
+                      "maxY":  861,
+                      "width":  300,
+                      "height":  265,
+                      "centerX":  577,
+                      "centerY":  729.5,
+                      "pixels":  34073
+                  },
+                  {
+                      "minX":  1124,
+                      "minY":  597,
+                      "maxX":  1506,
+                      "maxY":  836,
+                      "width":  383,
+                      "height":  240,
+                      "centerX":  1315.5,
+                      "centerY":  717,
+                      "pixels":  36183
+                  }
+              ]
+}

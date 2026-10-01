@@ -1,0 +1,89 @@
+Individual limb growth validation - 2026-10-01T03:16:19.8704854Z
+PASS: 1 arms: every individual slot reaches 25/50/75/100 percent at 0/1/2/3 seconds
+PASS: 1 arms: existing limbs keep identical geometry while another grows
+PASS: 1 arms: growth keeps the head and expression locked
+PASS: 1 arms: each newborn visibly changes painted geometry, not just transparent vertices
+PASS: 1 arms: every slot exactly matches the full-size pose at three seconds
+PASS: 1 arms: painted triangles remain unfolded at all newborn stages
+PASS: 1 arms: every newborn portrait keeps painted limbs connected to the body
+PASS: 1 arms: repeated paused rendering does not advance growth
+PASS: 1 arms: drawing the skill portrait does not advance or reset the pose
+PASS: 1 arms: the actual UI portrait reflects newborn growth (663 changed pixels)
+PASS: 2 arms: every individual slot reaches 25/50/75/100 percent at 0/1/2/3 seconds
+PASS: 2 arms: existing limbs keep identical geometry while another grows
+PASS: 2 arms: growth keeps the head and expression locked
+PASS: 2 arms: each newborn visibly changes painted geometry, not just transparent vertices
+PASS: 2 arms: every slot exactly matches the full-size pose at three seconds
+PASS: 2 arms: painted triangles remain unfolded at all newborn stages
+PASS: 2 arms: every newborn portrait keeps painted limbs connected to the body
+PASS: 2 arms: repeated paused rendering does not advance growth
+PASS: 2 arms: drawing the skill portrait does not advance or reset the pose
+PASS: 2 arms: the actual UI portrait reflects newborn growth (478 changed pixels)
+PASS: 3 arms: every individual slot reaches 25/50/75/100 percent at 0/1/2/3 seconds
+PASS: 3 arms: existing limbs keep identical geometry while another grows
+PASS: 3 arms: growth keeps the head and expression locked
+PASS: 3 arms: each newborn visibly changes painted geometry, not just transparent vertices
+PASS: 3 arms: every slot exactly matches the full-size pose at three seconds
+PASS: 3 arms: painted triangles remain unfolded at all newborn stages
+PASS: 3 arms: every newborn portrait keeps painted limbs connected to the body
+PASS: 3 arms: repeated paused rendering does not advance growth
+PASS: 3 arms: drawing the skill portrait does not advance or reset the pose
+PASS: 3 arms: the actual UI portrait reflects newborn growth (325 changed pixels)
+PASS: 4 arms: every individual slot reaches 25/50/75/100 percent at 0/1/2/3 seconds
+PASS: 4 arms: existing limbs keep identical geometry while another grows
+PASS: 4 arms: growth keeps the head and expression locked
+PASS: 4 arms: each newborn visibly changes painted geometry, not just transparent vertices
+PASS: 4 arms: every slot exactly matches the full-size pose at three seconds
+PASS: 4 arms: painted triangles remain unfolded at all newborn stages
+PASS: 4 arms: every newborn portrait keeps painted limbs connected to the body
+PASS: 4 arms: repeated paused rendering does not advance growth
+PASS: 4 arms: drawing the skill portrait does not advance or reset the pose
+PASS: 4 arms: the actual UI portrait reflects newborn growth (711 changed pixels)
+PASS: 5 arms: every individual slot reaches 25/50/75/100 percent at 0/1/2/3 seconds
+PASS: 5 arms: existing limbs keep identical geometry while another grows
+PASS: 5 arms: growth keeps the head and expression locked
+PASS: 5 arms: each newborn visibly changes painted geometry, not just transparent vertices
+PASS: 5 arms: every slot exactly matches the full-size pose at three seconds
+PASS: 5 arms: painted triangles remain unfolded at all newborn stages
+PASS: 5 arms: every newborn portrait keeps painted limbs connected to the body
+PASS: 5 arms: the new odd limb occupies the central painted arm
+PASS: 5 arms: repeated paused rendering does not advance growth
+PASS: 5 arms: drawing the skill portrait does not advance or reset the pose
+PASS: 5 arms: the actual UI portrait reflects newborn growth (694 changed pixels)
+PASS: 6 arms: every individual slot reaches 25/50/75/100 percent at 0/1/2/3 seconds
+PASS: 6 arms: existing limbs keep identical geometry while another grows
+PASS: 6 arms: growth keeps the head and expression locked
+PASS: 6 arms: each newborn visibly changes painted geometry, not just transparent vertices
+PASS: 6 arms: every slot exactly matches the full-size pose at three seconds
+PASS: 6 arms: painted triangles remain unfolded at all newborn stages
+PASS: 6 arms: every newborn portrait keeps painted limbs connected to the body
+PASS: 6 arms: repeated paused rendering does not advance growth
+PASS: 6 arms: drawing the skill portrait does not advance or reset the pose
+PASS: 6 arms: the actual UI portrait reflects newborn growth (707 changed pixels)
+PASS: 7 arms: every individual slot reaches 25/50/75/100 percent at 0/1/2/3 seconds
+PASS: 7 arms: existing limbs keep identical geometry while another grows
+PASS: 7 arms: growth keeps the head and expression locked
+PASS: 7 arms: each newborn visibly changes painted geometry, not just transparent vertices
+PASS: 7 arms: every slot exactly matches the full-size pose at three seconds
+PASS: 7 arms: painted triangles remain unfolded at all newborn stages
+PASS: 7 arms: every newborn portrait keeps painted limbs connected to the body
+PASS: 7 arms: the new odd limb occupies the central painted arm
+PASS: 7 arms: repeated paused rendering does not advance growth
+PASS: 7 arms: drawing the skill portrait does not advance or reset the pose
+PASS: 7 arms: the actual UI portrait reflects newborn growth (620 changed pixels)
+PASS: 8 arms: every individual slot reaches 25/50/75/100 percent at 0/1/2/3 seconds
+PASS: 8 arms: existing limbs keep identical geometry while another grows
+PASS: 8 arms: growth keeps the head and expression locked
+PASS: 8 arms: each newborn visibly changes painted geometry, not just transparent vertices
+PASS: 8 arms: every slot exactly matches the full-size pose at three seconds
+PASS: 8 arms: painted triangles remain unfolded at all newborn stages
+PASS: 8 arms: every newborn portrait keeps painted limbs connected to the body
+PASS: Eight arms: the newest limb occupies one of the bottom pair
+PASS: 8 arms: repeated paused rendering does not advance growth
+PASS: 8 arms: drawing the skill portrait does not advance or reset the pose
+PASS: 8 arms: the actual UI portrait reflects newborn growth (787 changed pixels)
+PASS: Actual four-to-five transition inserts slot four at the center and preserves the four surviving arms in order
+PASS: Simultaneous newborn limbs retain independent birth times and stages
+PASS: One-second size stages have short smooth transitions and finish exactly at three seconds
+All objects were isolated in a preview scene; gameplay and scene state were untouched.
+RESULT: PASS

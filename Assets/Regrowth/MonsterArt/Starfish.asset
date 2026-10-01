@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7bf925c50c586540a9e79dd254fe542, type: 3}
+  m_Name: Starfish
+  m_EditorClassIdentifier: 
+  poses:
+  - {fileID: 21300000, guid: 2c3b08750cc8863458e1be5235bade8f, type: 3}
+  - {fileID: 21300000, guid: 2888102f691e9e04c8f8fad9e32c9d86, type: 3}
+  - {fileID: 21300000, guid: 87aa046a41528754a81239515eebf0d8, type: 3}
+  - {fileID: 21300000, guid: 11804a6d9f6253449bb828abba7d2f8d, type: 3}
+  worldSize: 2.1
+  facesLeft: 0
+  nativeWidth: 40
+  material: {fileID: 2100000, guid: a3811c5da33ee6845be93295f1971134, type: 2}
+  bodySize: {x: 0.46, y: 0.46}
+  bodyOffset: {x: 0, y: 0}
+  mouthOffset: {x: 0.22, y: 0}
+  groundOffset: 0.5

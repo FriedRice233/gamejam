@@ -13,8 +13,15 @@ public static class RegrowthLevelBuilder
     static Material material;static int index;
     static System.Random random=new System.Random(57);
     static float R(float a,float b){return a+(float)random.NextDouble()*(b-a);}
+    public static RegrowthPlayerArt LoadPlayerArt()
+    {
+        var art=AssetDatabase.LoadAssetAtPath<RegrowthPlayerArt>("Assets/Regrowth/PlayerArtV3.asset");
+        if(art==null||!art.IsComplete)throw new Exception("Install the complete V3 player art before rebuilding a scene.");
+        return art;
+    }
     public static void Build()
     {
+        var playerArt=LoadPlayerArt();
         var scene=EditorSceneManager.OpenScene("Assets/Scenes/Level 1.unity");
         if(UnityEngine.Object.FindObjectOfType<RegrowthGame>()!=null)throw new Exception("Level 1 already contains Regrowth; edit the existing scene instead of rebuilding.");
         Directory.CreateDirectory(Folder);AssetDatabase.Refresh();
@@ -49,16 +56,14 @@ public static class RegrowthLevelBuilder
             Plant(i<32?shallow.transform:deep.transform,new Vector2(x,y),i>=32);
         }
         for(int i=0;i<150;i++){float y=R(-42,19);Quad("Plankton",world.transform,new Vector2(R(-34,34),y),Vector2.one*R(.025f,.065f),new Color(.4f,1,.91f,.25f),-30);}
-        var texture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Graphics/Split/章鱼.png");
-        var importer=(TextureImporter)AssetImporter.GetAtPath("Assets/Graphics/Split/章鱼.png");importer.filterMode=FilterMode.Point;importer.SaveAndReimport();
-        var body=Sprite.Create(texture,new Rect(42,41,41,47),new Vector2(.5f,.5f),32);body.name="Octopus body";AssetDatabase.CreateAsset(body,Folder+"/OctopusBody.asset");
+        var body=playerArt.bodyForms[4];
         var actor=new GameObject("Octopus");actor.transform.position=new Vector3(-12,8,0);actor.AddComponent<SpriteRenderer>().sortingOrder=10;
         actor.GetComponent<SpriteRenderer>().sprite=body;
         var cameraObject=new GameObject("Regrowth Camera");cameraObject.tag="MainCamera";cameraObject.transform.position=new Vector3(-12,8,-10);
         var camera=cameraObject.AddComponent<Camera>();camera.orthographic=true;camera.orthographicSize=6.5f;camera.backgroundColor=new Color(.02f,.1f,.18f);camera.clearFlags=CameraClearFlags.SolidColor;
         cameraObject.AddComponent<AudioListener>();
         var tuning=ScriptableObject.CreateInstance<RegrowthTuning>();AssetDatabase.CreateAsset(tuning,Folder+"/RegrowthTuning.asset");
-        var rules=new GameObject("Regrowth Game");var game=rules.AddComponent<RegrowthGame>();game.actor=actor.transform;game.gameCamera=camera;game.bodySprite=body;game.tuning=tuning;
+        var rules=new GameObject("Regrowth Game");var game=rules.AddComponent<RegrowthGame>();game.actor=actor.transform;game.gameCamera=camera;game.playerArt=playerArt;game.bodySprite=body;game.tuning=tuning;
         string[] names={"Whole/Poppy","Burg","Whole/Neel","Whole/Pakora","Whole/Phillip","Whole/Big Al","Whole/2.0"};
         game.fishSprites=names.Select(n=>FirstVisibleSprite("Assets/Graphics/"+n+".png")).ToArray();
         rules.AddComponent<RegrowthUI>().game=game;
@@ -98,11 +103,12 @@ public static class RegrowthLevelBuilder
     }
     public static void FinalizeScene()
     {
+        var playerArt=LoadPlayerArt();
         var scene=EditorSceneManager.OpenScene("Assets/Scenes/Level 1.unity");
         foreach(var root in scene.GetRootGameObjects())foreach(var t in root.GetComponentsInChildren<Transform>(true))
             GameObjectUtility.RemoveMonoBehavioursWithMissingScript(t.gameObject);
-        var importer=(TextureImporter)AssetImporter.GetAtPath("Assets/Graphics/Split/章鱼.png");importer.filterMode=FilterMode.Point;importer.SaveAndReimport();
         var game=UnityEngine.Object.FindObjectOfType<RegrowthGame>();
+        game.playerArt=playerArt;game.bodySprite=playerArt.bodyForms[4];game.actor.GetComponent<SpriteRenderer>().sprite=game.bodySprite;
         for(int i=0;i<game.fishSprites.Length;i++)
         {
             string path=Folder+"/Fish"+i+".asset";

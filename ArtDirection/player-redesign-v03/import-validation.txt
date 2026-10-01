@@ -1,0 +1,35 @@
+Player art import validation - 2026-10-01T03:12:02.4800354Z
+PASS: Player art data exists
+PASS: body-0: sprite, alpha, point filter, full rectangle and root pivot
+PASS: body-0: readable alpha is available for individual limb ownership
+PASS: body-1: sprite, alpha, point filter, full rectangle and root pivot
+PASS: body-1: readable alpha is available for individual limb ownership
+PASS: body-2: sprite, alpha, point filter, full rectangle and root pivot
+PASS: body-2: readable alpha is available for individual limb ownership
+PASS: body-3: sprite, alpha, point filter, full rectangle and root pivot
+PASS: body-3: readable alpha is available for individual limb ownership
+PASS: body-4: sprite, alpha, point filter, full rectangle and root pivot
+PASS: body-4: readable alpha is available for individual limb ownership
+PASS: body-8: sprite, alpha, point filter, full rectangle and root pivot
+PASS: body-8: readable alpha is available for individual limb ownership
+PASS: body-5: sprite, alpha, point filter, full rectangle and root pivot
+PASS: body-5: readable alpha is available for individual limb ownership
+PASS: body-6: sprite, alpha, point filter, full rectangle and root pivot
+PASS: body-6: readable alpha is available for individual limb ownership
+PASS: body-7: sprite, alpha, point filter, full rectangle and root pivot
+PASS: body-7: readable alpha is available for individual limb ownership
+PASS: face-idle: sprite, alpha, point filter, full rectangle and root pivot
+PASS: face-blink: sprite, alpha, point filter, full rectangle and root pivot
+PASS: face-bite: sprite, alpha, point filter, full rectangle and root pivot
+PASS: face-hurt: sprite, alpha, point filter, full rectangle and root pivot
+PASS: face-dash: sprite, alpha, point filter, full rectangle and root pivot
+PASS: face-dead: sprite, alpha, point filter, full rectangle and root pivot
+PASS: tentacle-detached: sprite, alpha, point filter, full rectangle and root pivot
+PASS: All nine seamless body forms assigned, including defeated zero-to-three-limb forms
+PASS: All six transparent expression overlays assigned
+PASS: Expression overlays preserve common bounds and pivot
+PASS: Detached tentacle artwork assigned
+PASS: Explicit body-only collision size and offset match the production manifest
+PASS: Face attachment and fixed-head animation boundary match the production manifest
+PASS: Every silhouette has a matching set of individual limb roots and tips
+RESULT: PASS

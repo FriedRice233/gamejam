@@ -1,0 +1,6 @@
+Melvin: 36 sprites; all original GUID/fileID references preserved.
+Phillip: 30 sprites; all original GUID/fileID references preserved.
+Crab: 30 sprites, 6 preview clips and standalone art prefab; no existing fish replaced.
+Melvin: 6 swim + 6 bite clips connected to full-body frames; existing controllers/gameplay retained.
+Validation: 24 animation clips, 107 non-null sprite keyframes; prefab sprite references valid.
+Installed UTC: 2026-09-30T05:19:55.2838053Z

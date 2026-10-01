@@ -1,0 +1,22 @@
+场景：Assets/Scenes/Level 1.unity
+
+本次已在 Reference Reef - Playable Ruins 下新增：
+Depth presentation - independent visual planes
+
+相对于原地形的屏幕移动速度：
+远处遗迹 0.28；中远景断柱 0.58；水光及浮游颗粒 0.85；近景珊瑚海草 1.20。
+岩壁、碰撞、角色和可食用海洋生物保持原有世界坐标。
+前景沿用原项目 Shroud 与 seaweed 精灵，主角周围自动淡出，避免遮挡。
+远景使用独立石拱网格，采样参考图岩石纹理；几何遮罩避免遗迹画到实体岩壁上。
+水光和蓝色雾层保持低亮度。M 总览隐藏装饰视差层，返回游戏自动恢复。F 聚焦主角。
+
+调整：选中新层根物体的 ReferenceReefDepth，可调整四层 scrollSpeed。
+材质在 Assets/Textures/ReferenceReef/Depth/，可分别调整远景及前景强度。
+临时关闭新增层：禁用 Depth presentation 根物体即可恢复原有场景呈现。
+安装前场景备份：before-depth/scene-before-install.unity。
+
+检查结果：
+depth-validation.txt：四层视差位移、总览切换、67 个原碰撞体不变、主角尺寸通过。
+startup-validation.txt：真实启动 0.1 / 1 / 5 秒检查通过，主角居中，720px 高画面宽约 61px。
+runtime-validation.txt：游动、冲刺、碰撞滑动、防穿墙与地图边界检查通过。
+gameplay-depth-live.png：最终运行画面。

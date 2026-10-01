@@ -1,0 +1,22 @@
+背景概念设计 V01：青蓝海底遗迹
+生成方式：Codex 内置 image_gen；完整提示词见 prompt.txt。
+设计稿：azure-sunken-garden-v01.png。
+参考：当前 Level 1 运行截图、fish-redesign-v01 角色设计板、现有 Level 1 Bg.png。
+方向：统一像素画风；青蓝水体与靛蓝前景；远景遗迹弱化对比；两侧和底部集中珊瑚、海草细节；中间留出清晰的游动空间。
+接入状态：用户已选择此稿，现已接入 Level 1。新图保存为 Assets/Textures/BackgroundVariants/Azure Sunken Garden.png。
+新背景以 25% 的镜头位移产生屏幕内视差滚动，支持横向与纵向移动。根据关卡镜头移动范围预留图像边缘，等比缩放且移动时不变焦，避免露出空白。为预留移动空间，视野会比最初的静态版本略有裁切。
+保留像素采样，关闭 mipmap 与纹理压缩。新版启用独立的 Azure Pixel Profile：关闭景深模糊、将泛光强度降低到 0.35；原关卡后处理资源不修改，切回原背景时自动停用此覆盖，恢复原画面效果。
+图中的远近层次仍是一张完整图的美术表现，目前整张背景做视差滚动，尚未拆分为多张独立图层。
+关卡平台、珊瑚等前景与碰撞保留，因此实际游戏画面会叠加这些已有元素。见 gameplay-azure.png。
+旧背景 PNG、导入设置与原摄像机预制件未覆盖；原渲染器保留在关卡中，由背景切换组件控制显示。
+
+恢复旧版：退出 Unity 播放模式；如场景提示未保存，先 Ctrl+S；选择 Tools > Codex > Background > Use Original Background。
+重新使用新版：Tools > Codex > Background > Use Azure Sunken Garden。
+也可以直接让 Codex “撤回背景”，使用 Tools/Unity-Link.ps1 useOriginalBackground 即可；角色与其他关卡修改不会回退。
+回退验证：已实际切回原版运行并截图，随后重新切回新版。原版截图见 gameplay-original.png，检查记录见 rollback-check.txt 与 verification.txt。
+
+备份：originals/ 保存原背景、元数据、场景和摄像机预制件，backup-manifest.json 记录 SHA256。
+originals/scene-immediately-before-install.unity 是真正接入前的场景快照。正常回退使用切换菜单，不整份覆盖场景，避免覆盖后续的角色或关卡更新。
+技术文件：Assets/Scripts/BackgroundVariant.cs 负责显示切换与窗口适配；Assets/Editor/BackgroundArtSetup.cs 提供切换菜单和检查工具。
+移动检查：camera-motion-verification.txt 记录运行时对镜头中心和四个边界的验证；确认背景有横向/纵向屏幕位移、覆盖整个视野、移动时尺寸固定，并验证像素采样和原效果回退。
+此次修复前的文件保存于 before-camera-motion-fix/，原背景备份 originals/ 保留。

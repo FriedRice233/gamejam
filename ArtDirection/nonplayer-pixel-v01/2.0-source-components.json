@@ -1,0 +1,73 @@
+﻿{
+    "path":  "D:\\gamejam-main\\ArtDirection\\nonplayer-pixel-v01\\generated\\2.0.png",
+    "width":  1536,
+    "height":  1024,
+    "parts":  [
+                  {
+                      "minX":  75,
+                      "minY":  96,
+                      "maxX":  506,
+                      "maxY":  479,
+                      "width":  432,
+                      "height":  384,
+                      "centerX":  291,
+                      "centerY":  288,
+                      "pixels":  76574
+                  },
+                  {
+                      "minX":  586,
+                      "minY":  108,
+                      "maxX":  1007,
+                      "maxY":  479,
+                      "width":  422,
+                      "height":  372,
+                      "centerX":  797,
+                      "centerY":  294,
+                      "pixels":  74832
+                  },
+                  {
+                      "minX":  1109,
+                      "minY":  143,
+                      "maxX":  1478,
+                      "maxY":  469,
+                      "width":  370,
+                      "height":  327,
+                      "centerX":  1294,
+                      "centerY":  306.5,
+                      "pixels":  66931
+                  },
+                  {
+                      "minX":  64,
+                      "minY":  576,
+                      "maxX":  491,
+                      "maxY":  960,
+                      "width":  428,
+                      "height":  385,
+                      "centerX":  278,
+                      "centerY":  768.5,
+                      "pixels":  79724
+                  },
+                  {
+                      "minX":  565,
+                      "minY":  586,
+                      "maxX":  971,
+                      "maxY":  948,
+                      "width":  407,
+                      "height":  363,
+                      "centerX":  768.5,
+                      "centerY":  767.5,
+                      "pixels":  74292
+                  },
+                  {
+                      "minX":  1095,
+                      "minY":  608,
+                      "maxX":  1476,
+                      "maxY":  938,
+                      "width":  382,
+                      "height":  331,
+                      "centerX":  1286,
+                      "centerY":  773.5,
+                      "pixels":  70419
+                  }
+              ]
+}

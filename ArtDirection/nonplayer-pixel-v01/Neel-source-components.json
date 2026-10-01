@@ -1,0 +1,205 @@
+﻿{
+    "path":  "D:\\gamejam-main\\ArtDirection\\nonplayer-pixel-v01\\generated\\Neel.png",
+    "width":  916,
+    "height":  1718,
+    "parts":  [
+                  {
+                      "minX":  325,
+                      "minY":  66,
+                      "maxX":  592,
+                      "maxY":  256,
+                      "width":  268,
+                      "height":  191,
+                      "centerX":  459,
+                      "centerY":  161.5,
+                      "pixels":  21101
+                  },
+                  {
+                      "minX":  15,
+                      "minY":  82,
+                      "maxX":  290,
+                      "maxY":  244,
+                      "width":  276,
+                      "height":  163,
+                      "centerX":  153,
+                      "centerY":  163.5,
+                      "pixels":  20825
+                  },
+                  {
+                      "minX":  627,
+                      "minY":  89,
+                      "maxX":  900,
+                      "maxY":  247,
+                      "width":  274,
+                      "height":  159,
+                      "centerX":  764,
+                      "centerY":  168.5,
+                      "pixels":  19772
+                  },
+                  {
+                      "minX":  329,
+                      "minY":  329,
+                      "maxX":  598,
+                      "maxY":  520,
+                      "width":  270,
+                      "height":  192,
+                      "centerX":  464,
+                      "centerY":  425,
+                      "pixels":  21165
+                  },
+                  {
+                      "minX":  623,
+                      "minY":  345,
+                      "maxX":  899,
+                      "maxY":  503,
+                      "width":  277,
+                      "height":  159,
+                      "centerX":  761.5,
+                      "centerY":  424.5,
+                      "pixels":  19688
+                  },
+                  {
+                      "minX":  21,
+                      "minY":  347,
+                      "maxX":  299,
+                      "maxY":  513,
+                      "width":  279,
+                      "height":  167,
+                      "centerX":  160.5,
+                      "centerY":  430.5,
+                      "pixels":  21339
+                  },
+                  {
+                      "minX":  16,
+                      "minY":  584,
+                      "maxX":  292,
+                      "maxY":  765,
+                      "width":  277,
+                      "height":  182,
+                      "centerX":  154.5,
+                      "centerY":  675,
+                      "pixels":  20784
+                  },
+                  {
+                      "minX":  324,
+                      "minY":  587,
+                      "maxX":  592,
+                      "maxY":  776,
+                      "width":  269,
+                      "height":  190,
+                      "centerX":  458.5,
+                      "centerY":  682,
+                      "pixels":  21136
+                  },
+                  {
+                      "minX":  628,
+                      "minY":  591,
+                      "maxX":  899,
+                      "maxY":  768,
+                      "width":  272,
+                      "height":  178,
+                      "centerX":  764,
+                      "centerY":  680,
+                      "pixels":  20091
+                  },
+                  {
+                      "minX":  20,
+                      "minY":  845,
+                      "maxX":  299,
+                      "maxY":  1025,
+                      "width":  280,
+                      "height":  181,
+                      "centerX":  160,
+                      "centerY":  935.5,
+                      "pixels":  21228
+                  },
+                  {
+                      "minX":  324,
+                      "minY":  846,
+                      "maxX":  598,
+                      "maxY":  1030,
+                      "width":  275,
+                      "height":  185,
+                      "centerX":  461.5,
+                      "centerY":  938.5,
+                      "pixels":  21044
+                  },
+                  {
+                      "minX":  625,
+                      "minY":  849,
+                      "maxX":  900,
+                      "maxY":  1025,
+                      "width":  276,
+                      "height":  177,
+                      "centerX":  763,
+                      "centerY":  937.5,
+                      "pixels":  19872
+                  },
+                  {
+                      "minX":  18,
+                      "minY":  1102,
+                      "maxX":  291,
+                      "maxY":  1276,
+                      "width":  274,
+                      "height":  175,
+                      "centerX":  155,
+                      "centerY":  1189.5,
+                      "pixels":  21422
+                  },
+                  {
+                      "minX":  327,
+                      "minY":  1102,
+                      "maxX":  593,
+                      "maxY":  1279,
+                      "width":  267,
+                      "height":  178,
+                      "centerX":  460.5,
+                      "centerY":  1191,
+                      "pixels":  21164
+                  },
+                  {
+                      "minX":  626,
+                      "minY":  1118,
+                      "maxX":  899,
+                      "maxY":  1273,
+                      "width":  274,
+                      "height":  156,
+                      "centerX":  763,
+                      "centerY":  1196,
+                      "pixels":  19710
+                  },
+                  {
+                      "minX":  21,
+                      "minY":  1369,
+                      "maxX":  296,
+                      "maxY":  1543,
+                      "width":  276,
+                      "height":  175,
+                      "centerX":  159,
+                      "centerY":  1456.5,
+                      "pixels":  22325
+                  },
+                  {
+                      "minX":  328,
+                      "minY":  1369,
+                      "maxX":  595,
+                      "maxY":  1547,
+                      "width":  268,
+                      "height":  179,
+                      "centerX":  462,
+                      "centerY":  1458.5,
+                      "pixels":  21283
+                  },
+                  {
+                      "minX":  627,
+                      "minY":  1376,
+                      "maxX":  899,
+                      "maxY":  1534,
+                      "width":  273,
+                      "height":  159,
+                      "centerX":  763.5,
+                      "centerY":  1455.5,
+                      "pixels":  19815
+                  }
+              ]
+}

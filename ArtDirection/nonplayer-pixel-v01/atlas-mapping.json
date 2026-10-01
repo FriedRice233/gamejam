@@ -1,0 +1,2492 @@
+[
+  {
+    "Path": "Assets\\Graphics\\Whole\\Poppy.png",
+    "Width": 1600,
+    "Height": 2880,
+    "GUID": "c022d766df92a4b4c826f397c1f28b9b",
+    "Frames": [
+      {
+        "Name": "Poppy_0",
+        "X": 0,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-2717044704282283721"
+      },
+      {
+        "Name": "Poppy_1",
+        "X": 320,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-5442992918697673867"
+      },
+      {
+        "Name": "Poppy_2",
+        "X": 640,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-4576415658507253827"
+      },
+      {
+        "Name": "Poppy_3",
+        "X": 960,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "5473103000557064070"
+      },
+      {
+        "Name": "Poppy_4",
+        "X": 1280,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-528603667612370529"
+      },
+      {
+        "Name": "Poppy_5",
+        "X": 0,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-5321628665797669514"
+      },
+      {
+        "Name": "Poppy_6",
+        "X": 320,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-8616848664998306439"
+      },
+      {
+        "Name": "Poppy_7",
+        "X": 640,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "3823882276979424978"
+      },
+      {
+        "Name": "Poppy_8",
+        "X": 960,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-7224447841709583274"
+      },
+      {
+        "Name": "Poppy_9",
+        "X": 1280,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "4660190596845086174"
+      },
+      {
+        "Name": "Poppy_10",
+        "X": 0,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "1528096756111220499"
+      },
+      {
+        "Name": "Poppy_11",
+        "X": 320,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "4389940730910006643"
+      },
+      {
+        "Name": "Poppy_12",
+        "X": 640,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-6495093075275078336"
+      },
+      {
+        "Name": "Poppy_13",
+        "X": 960,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-2208986778122955773"
+      },
+      {
+        "Name": "Poppy_14",
+        "X": 1280,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "9092832169940686916"
+      },
+      {
+        "Name": "Poppy_15",
+        "X": 0,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "2953139073003743130"
+      },
+      {
+        "Name": "Poppy_16",
+        "X": 320,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "4282595873714632559"
+      },
+      {
+        "Name": "Poppy_17",
+        "X": 640,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "4940737664815416494"
+      },
+      {
+        "Name": "Poppy_18",
+        "X": 960,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "2614225515101948764"
+      },
+      {
+        "Name": "Poppy_19",
+        "X": 1280,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-1374649099929615746"
+      },
+      {
+        "Name": "Poppy_20",
+        "X": 0,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-3387715809514890130"
+      },
+      {
+        "Name": "Poppy_21",
+        "X": 320,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "5480050971163259326"
+      },
+      {
+        "Name": "Poppy_22",
+        "X": 640,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "4785681454474752826"
+      },
+      {
+        "Name": "Poppy_23",
+        "X": 960,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-170615687169506234"
+      },
+      {
+        "Name": "Poppy_24",
+        "X": 1280,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-3548939830048795255"
+      },
+      {
+        "Name": "Poppy_25",
+        "X": 0,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-5164427046826541347"
+      },
+      {
+        "Name": "Poppy_26",
+        "X": 320,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-599046557261010424"
+      },
+      {
+        "Name": "Poppy_27",
+        "X": 640,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "5946328608219674078"
+      },
+      {
+        "Name": "Poppy_28",
+        "X": 960,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-4433632345582093330"
+      },
+      {
+        "Name": "Poppy_29",
+        "X": 1280,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "7607350212322270390"
+      },
+      {
+        "Name": "Poppy_30",
+        "X": 0,
+        "Y": 1920,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-3133559417734561404"
+      },
+      {
+        "Name": "Poppy_31",
+        "X": 320,
+        "Y": 1920,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-6668665677481289528"
+      },
+      {
+        "Name": "Poppy_32",
+        "X": 640,
+        "Y": 1920,
+        "Width": 320,
+        "Height": 320,
+        "ID": "6943758227344625085"
+      },
+      {
+        "Name": "Poppy_33",
+        "X": 960,
+        "Y": 1920,
+        "Width": 320,
+        "Height": 320,
+        "ID": "7319414099289006695"
+      },
+      {
+        "Name": "Poppy_34",
+        "X": 1280,
+        "Y": 1920,
+        "Width": 320,
+        "Height": 320,
+        "ID": "7054278063329622349"
+      },
+      {
+        "Name": "Poppy_35",
+        "X": 0,
+        "Y": 2240,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-7744897492041543710"
+      },
+      {
+        "Name": "Poppy_36",
+        "X": 320,
+        "Y": 2240,
+        "Width": 320,
+        "Height": 320,
+        "ID": "4418430448075665805"
+      },
+      {
+        "Name": "Poppy_37",
+        "X": 640,
+        "Y": 2240,
+        "Width": 320,
+        "Height": 320,
+        "ID": "8177845332092644231"
+      },
+      {
+        "Name": "Poppy_38",
+        "X": 960,
+        "Y": 2240,
+        "Width": 320,
+        "Height": 320,
+        "ID": "2088239159361280288"
+      },
+      {
+        "Name": "Poppy_39",
+        "X": 1280,
+        "Y": 2240,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-6046683688691791734"
+      },
+      {
+        "Name": "Poppy_40",
+        "X": 0,
+        "Y": 2560,
+        "Width": 320,
+        "Height": 320,
+        "ID": "2355610206382169889"
+      },
+      {
+        "Name": "Poppy_41",
+        "X": 320,
+        "Y": 2560,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-1855639071400333713"
+      },
+      {
+        "Name": "Poppy_42",
+        "X": 640,
+        "Y": 2560,
+        "Width": 320,
+        "Height": 320,
+        "ID": "1688512290655174059"
+      },
+      {
+        "Name": "Poppy_43",
+        "X": 960,
+        "Y": 2560,
+        "Width": 320,
+        "Height": 320,
+        "ID": "8373831445350614807"
+      },
+      {
+        "Name": "Poppy_44",
+        "X": 1280,
+        "Y": 2560,
+        "Width": 320,
+        "Height": 320,
+        "ID": "431680722141179120"
+      }
+    ],
+    "Clips": [
+      {
+        "Name": "Assets\\Animations\\Poppy\\Move Left Down.anim",
+        "Frames": [
+          "Poppy_25",
+          "Poppy_26",
+          "Poppy_27",
+          "Poppy_28",
+          "Poppy_29"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Poppy\\Move Left.anim",
+        "Frames": [
+          "Poppy_5",
+          "Poppy_6",
+          "Poppy_7",
+          "Poppy_8",
+          "Poppy_9"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Poppy\\Move Right Down.anim",
+        "Frames": [
+          "Poppy_20",
+          "Poppy_21",
+          "Poppy_22",
+          "Poppy_23",
+          "Poppy_24"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Poppy\\Move Right.anim",
+        "Frames": [
+          "Poppy_0",
+          "Poppy_1",
+          "Poppy_2",
+          "Poppy_3",
+          "Poppy_4"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Poppy\\MoveLeftUp.anim",
+        "Frames": [
+          "Poppy_15",
+          "Poppy_16",
+          "Poppy_17",
+          "Poppy_18",
+          "Poppy_19"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Poppy\\MoveRightUp.anim",
+        "Frames": [
+          "Poppy_10",
+          "Poppy_11",
+          "Poppy_12",
+          "Poppy_13",
+          "Poppy_14"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Poppy\\Spawn.anim",
+        "Frames": [
+          "Poppy_40",
+          "Poppy_41",
+          "Poppy_42",
+          "Poppy_43",
+          "Poppy_44"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Poppy\\SpawnLeft.anim",
+        "Frames": [
+          "Poppy_30",
+          "Poppy_31",
+          "Poppy_32",
+          "Poppy_33",
+          "Poppy_34",
+          "Poppy_34"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Poppy\\SpawnRight.anim",
+        "Frames": [
+          "Poppy_39",
+          "Poppy_38",
+          "Poppy_37",
+          "Poppy_36",
+          "Poppy_35",
+          "Poppy_35"
+        ],
+        "Valid": true
+      }
+    ]
+  },
+  {
+    "Path": "Assets\\Graphics\\Whole\\Phillip.png",
+    "Width": 1145,
+    "Height": 1374,
+    "GUID": "64d3328f9422c0c448ff66b04a3d79d8",
+    "Frames": [
+      {
+        "Name": "Phillip_0",
+        "X": 26,
+        "Y": 65,
+        "Width": 196,
+        "Height": 150,
+        "ID": "-2816695855088024904"
+      },
+      {
+        "Name": "Phillip_2",
+        "X": 479,
+        "Y": 65,
+        "Width": 197,
+        "Height": 153,
+        "ID": "7182678375917743875"
+      },
+      {
+        "Name": "Phillip_3",
+        "X": 706,
+        "Y": 65,
+        "Width": 195,
+        "Height": 153,
+        "ID": "5111469060105523361"
+      },
+      {
+        "Name": "Phillip_1",
+        "X": 256,
+        "Y": 67,
+        "Width": 196,
+        "Height": 149,
+        "ID": "1686582684220202638"
+      },
+      {
+        "Name": "Phillip_4",
+        "X": 926,
+        "Y": 67,
+        "Width": 202,
+        "Height": 147,
+        "ID": "-8960263042235133699"
+      },
+      {
+        "Name": "Phillip_6",
+        "X": 258,
+        "Y": 270,
+        "Width": 203,
+        "Height": 150,
+        "ID": "7040661628876249642"
+      },
+      {
+        "Name": "Phillip_7",
+        "X": 483,
+        "Y": 270,
+        "Width": 205,
+        "Height": 154,
+        "ID": "1154291041479772206"
+      },
+      {
+        "Name": "Phillip_8",
+        "X": 706,
+        "Y": 270,
+        "Width": 201,
+        "Height": 154,
+        "ID": "-7250220746076292800"
+      },
+      {
+        "Name": "Phillip_5",
+        "X": 32,
+        "Y": 273,
+        "Width": 202,
+        "Height": 144,
+        "ID": "4077892032953805982"
+      },
+      {
+        "Name": "Phillip_9",
+        "X": 937,
+        "Y": 273,
+        "Width": 196,
+        "Height": 149,
+        "ID": "-6056043728592906510"
+      },
+      {
+        "Name": "Phillip_13",
+        "X": 706,
+        "Y": 475,
+        "Width": 198,
+        "Height": 158,
+        "ID": "7331703729598591076"
+      },
+      {
+        "Name": "Phillip_12",
+        "X": 478,
+        "Y": 476,
+        "Width": 198,
+        "Height": 157,
+        "ID": "-563986883523757480"
+      },
+      {
+        "Name": "Phillip_14",
+        "X": 932,
+        "Y": 476,
+        "Width": 198,
+        "Height": 157,
+        "ID": "2952309729061152096"
+      },
+      {
+        "Name": "Phillip_10",
+        "X": 26,
+        "Y": 478,
+        "Width": 197,
+        "Height": 155,
+        "ID": "2717828433353151034"
+      },
+      {
+        "Name": "Phillip_11",
+        "X": 263,
+        "Y": 481,
+        "Width": 192,
+        "Height": 152,
+        "ID": "8752188196530184151"
+      },
+      {
+        "Name": "Phillip_16",
+        "X": 255,
+        "Y": 693,
+        "Width": 201,
+        "Height": 161,
+        "ID": "-4910490664902748191"
+      },
+      {
+        "Name": "Phillip_17",
+        "X": 479,
+        "Y": 695,
+        "Width": 200,
+        "Height": 157,
+        "ID": "-6268153685716431009"
+      },
+      {
+        "Name": "Phillip_18",
+        "X": 705,
+        "Y": 695,
+        "Width": 203,
+        "Height": 157,
+        "ID": "9062298803160366639"
+      },
+      {
+        "Name": "Phillip_15",
+        "X": 35,
+        "Y": 696,
+        "Width": 198,
+        "Height": 155,
+        "ID": "6475431553459970734"
+      },
+      {
+        "Name": "Phillip_19",
+        "X": 940,
+        "Y": 697,
+        "Width": 193,
+        "Height": 154,
+        "ID": "5564965121764914497"
+      },
+      {
+        "Name": "Phillip_23",
+        "X": 706,
+        "Y": 909,
+        "Width": 196,
+        "Height": 154,
+        "ID": "4317383988163044169"
+      },
+      {
+        "Name": "Phillip_21",
+        "X": 253,
+        "Y": 910,
+        "Width": 192,
+        "Height": 154,
+        "ID": "-8056022075921341200"
+      },
+      {
+        "Name": "Phillip_20",
+        "X": 32,
+        "Y": 912,
+        "Width": 192,
+        "Height": 147,
+        "ID": "7659681307967791417"
+      },
+      {
+        "Name": "Phillip_24",
+        "X": 927,
+        "Y": 915,
+        "Width": 200,
+        "Height": 147,
+        "ID": "8520959420247615016"
+      },
+      {
+        "Name": "Phillip_22",
+        "X": 483,
+        "Y": 916,
+        "Width": 195,
+        "Height": 143,
+        "ID": "6436282428294383477"
+      },
+      {
+        "Name": "Phillip_28",
+        "X": 706,
+        "Y": 1122,
+        "Width": 201,
+        "Height": 154,
+        "ID": "8076166227554622737"
+      },
+      {
+        "Name": "Phillip_29",
+        "X": 930,
+        "Y": 1122,
+        "Width": 200,
+        "Height": 154,
+        "ID": "-465824009781773560"
+      },
+      {
+        "Name": "Phillip_25",
+        "X": 28,
+        "Y": 1124,
+        "Width": 211,
+        "Height": 150,
+        "ID": "-3721731779817230654"
+      },
+      {
+        "Name": "Phillip_26",
+        "X": 253,
+        "Y": 1126,
+        "Width": 204,
+        "Height": 155,
+        "ID": "-9091354373123985123"
+      },
+      {
+        "Name": "Phillip_27",
+        "X": 483,
+        "Y": 1126,
+        "Width": 202,
+        "Height": 151,
+        "ID": "3930632860860635263"
+      }
+    ],
+    "Clips": [
+      {
+        "Name": "Assets\\Animations\\Phillip\\Move Left Down.anim",
+        "Frames": [
+          "Phillip_25",
+          "Phillip_26",
+          "Phillip_27",
+          "Phillip_28",
+          "Phillip_29"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Phillip\\Move Left Up.anim",
+        "Frames": [
+          "Phillip_15",
+          "Phillip_16",
+          "Phillip_17",
+          "Phillip_18",
+          "Phillip_19"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Phillip\\Move Left.anim",
+        "Frames": [
+          "Phillip_5",
+          "Phillip_6",
+          "Phillip_7",
+          "Phillip_8",
+          "Phillip_9"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Phillip\\Move Right Down.anim",
+        "Frames": [
+          "Phillip_20",
+          "Phillip_21",
+          "Phillip_22",
+          "Phillip_23",
+          "Phillip_24"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Phillip\\Move Right Up.anim",
+        "Frames": [
+          "Phillip_10",
+          "Phillip_11",
+          "Phillip_12",
+          "Phillip_13",
+          "Phillip_14"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Phillip\\Move Right.anim",
+        "Frames": [
+          "Phillip_0",
+          "Phillip_1",
+          "Phillip_2",
+          "Phillip_3",
+          "Phillip_4"
+        ],
+        "Valid": true
+      }
+    ]
+  },
+  {
+    "Path": "Assets\\Graphics\\Burg.png",
+    "Width": 1600,
+    "Height": 2560,
+    "GUID": "2a9d4eddbae469a4787601d02cce4677",
+    "Frames": [
+      {
+        "Name": "Burg_0",
+        "X": 0,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-4891309630329965189"
+      },
+      {
+        "Name": "Burg_1",
+        "X": 320,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "4225140629863353878"
+      },
+      {
+        "Name": "Burg_2",
+        "X": 640,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-4154624709671208170"
+      },
+      {
+        "Name": "Burg_3",
+        "X": 960,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-4791589042608992639"
+      },
+      {
+        "Name": "Burg_4",
+        "X": 1280,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "7126108122953894059"
+      },
+      {
+        "Name": "Burg_5",
+        "X": 0,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "6758899459895822451"
+      },
+      {
+        "Name": "Burg_6",
+        "X": 320,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "4523569403099115057"
+      },
+      {
+        "Name": "Burg_7",
+        "X": 640,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "7983699073591170869"
+      },
+      {
+        "Name": "Burg_8",
+        "X": 960,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-6429732629875005724"
+      },
+      {
+        "Name": "Burg_9",
+        "X": 1280,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "186425529556075758"
+      },
+      {
+        "Name": "Burg_10",
+        "X": 0,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-2464789733758181910"
+      },
+      {
+        "Name": "Burg_11",
+        "X": 320,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "8339362951961678963"
+      },
+      {
+        "Name": "Burg_12",
+        "X": 640,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "4733584941928026345"
+      },
+      {
+        "Name": "Burg_13",
+        "X": 960,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "4585682461888698563"
+      },
+      {
+        "Name": "Burg_14",
+        "X": 1280,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-162096034682210817"
+      },
+      {
+        "Name": "Burg_15",
+        "X": 0,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-6941650018985998242"
+      },
+      {
+        "Name": "Burg_16",
+        "X": 320,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-4237965972281217474"
+      },
+      {
+        "Name": "Burg_17",
+        "X": 640,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-1939963349920565648"
+      },
+      {
+        "Name": "Burg_18",
+        "X": 960,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "5366944489305593795"
+      },
+      {
+        "Name": "Burg_19",
+        "X": 1280,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "7504781826119585827"
+      },
+      {
+        "Name": "Burg_20",
+        "X": 0,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "7033620232139537402"
+      },
+      {
+        "Name": "Burg_21",
+        "X": 320,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-2160637174911493023"
+      },
+      {
+        "Name": "Burg_22",
+        "X": 640,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-3620924289424025153"
+      },
+      {
+        "Name": "Burg_23",
+        "X": 960,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "3351642532552407877"
+      },
+      {
+        "Name": "Burg_24",
+        "X": 1280,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "8178478553626829828"
+      },
+      {
+        "Name": "Burg_25",
+        "X": 0,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "1704516312848592925"
+      },
+      {
+        "Name": "Burg_26",
+        "X": 320,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-838057217592220956"
+      },
+      {
+        "Name": "Burg_27",
+        "X": 640,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "4627974997337295307"
+      },
+      {
+        "Name": "Burg_28",
+        "X": 960,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "1563877600924817698"
+      },
+      {
+        "Name": "Burg_29",
+        "X": 1280,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "451588669467825676"
+      },
+      {
+        "Name": "Burg_30",
+        "X": 0,
+        "Y": 1920,
+        "Width": 320,
+        "Height": 320,
+        "ID": "1208832341398049034"
+      },
+      {
+        "Name": "Burg_31",
+        "X": 320,
+        "Y": 1920,
+        "Width": 320,
+        "Height": 320,
+        "ID": "5631088313052222879"
+      },
+      {
+        "Name": "Burg_32",
+        "X": 640,
+        "Y": 1920,
+        "Width": 320,
+        "Height": 320,
+        "ID": "7029874051314850554"
+      },
+      {
+        "Name": "Burg_33",
+        "X": 960,
+        "Y": 1920,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-3551235331629992545"
+      },
+      {
+        "Name": "Burg_34",
+        "X": 1280,
+        "Y": 1920,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-5644995960673653071"
+      },
+      {
+        "Name": "Burg_35",
+        "X": 0,
+        "Y": 2240,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-6582423096256772780"
+      }
+    ],
+    "Clips": [
+      {
+        "Name": "Assets\\Animations\\Burg\\BiteLeft.anim",
+        "Frames": [
+          "Burg_31"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Burg\\BiteLeftDown.anim",
+        "Frames": [
+          "Burg_33"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Burg\\BiteLeftUp.anim",
+        "Frames": [
+          "Burg_32"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Burg\\BiteRight.anim",
+        "Frames": [
+          "Burg_30"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Burg\\BiteRightDown.anim",
+        "Frames": [
+          "Burg_35"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Burg\\BiteRightUp.anim",
+        "Frames": [
+          "Burg_34"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Burg\\MoveLeft.anim",
+        "Frames": [
+          "Burg_5",
+          "Burg_6",
+          "Burg_7",
+          "Burg_8",
+          "Burg_9"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Burg\\MoveLeftDown.anim",
+        "Frames": [
+          "Burg_25",
+          "Burg_26",
+          "Burg_27",
+          "Burg_26",
+          "Burg_25"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Burg\\MoveLeftUp.anim",
+        "Frames": [
+          "Burg_15",
+          "Burg_16",
+          "Burg_17",
+          "Burg_18",
+          "Burg_19"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Burg\\MoveRight.anim",
+        "Frames": [
+          "Burg_0",
+          "Burg_1",
+          "Burg_2",
+          "Burg_3",
+          "Burg_4"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Burg\\MoveRightDown.anim",
+        "Frames": [
+          "Burg_20",
+          "Burg_21",
+          "Burg_22",
+          "Burg_21",
+          "Burg_20"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Burg\\MoveRightUp.anim",
+        "Frames": [
+          "Burg_10",
+          "Burg_11",
+          "Burg_12",
+          "Burg_11",
+          "Burg_10"
+        ],
+        "Valid": true
+      }
+    ]
+  },
+  {
+    "Path": "Assets\\Graphics\\Whole\\2.0.png",
+    "Width": 1920,
+    "Height": 1280,
+    "GUID": "9284ebdc5a03df94bb3ed0bcaf0ca4db",
+    "Frames": [
+      {
+        "Name": "2.0_0",
+        "X": 0,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "5077796063864613774"
+      },
+      {
+        "Name": "2.0_1",
+        "X": 640,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "8479888960673886002"
+      },
+      {
+        "Name": "2.0_2",
+        "X": 1280,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "3469117869723206636"
+      },
+      {
+        "Name": "2.0_3",
+        "X": 0,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "9113780285904862589"
+      },
+      {
+        "Name": "2.0_4",
+        "X": 640,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "7815222924329541773"
+      },
+      {
+        "Name": "2.0_5",
+        "X": 1280,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "1289299658277268867"
+      }
+    ],
+    "Clips": [
+      {
+        "Name": "Assets\\Animations\\2.0\\Move Left.anim",
+        "Frames": [
+          "2.0_0",
+          "2.0_1",
+          "2.0_2",
+          "2.0_1",
+          "2.0_0"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\2.0\\Move Right.anim",
+        "Frames": [
+          "2.0_5",
+          "2.0_4",
+          "2.0_3",
+          "2.0_4",
+          "2.0_5"
+        ],
+        "Valid": true
+      }
+    ]
+  },
+  {
+    "Path": "Assets\\Graphics\\Whole\\Big Al.png",
+    "Width": 3200,
+    "Height": 3840,
+    "GUID": "8c40e62efbb46ec42bd9125b8eb953f5",
+    "Frames": [
+      {
+        "Name": "Big Al_0",
+        "X": 0,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "5339300382578386156"
+      },
+      {
+        "Name": "Big Al_1",
+        "X": 640,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "7139362307316440148"
+      },
+      {
+        "Name": "Big Al_2",
+        "X": 1280,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-1909147090187209415"
+      },
+      {
+        "Name": "Big Al_3",
+        "X": 1920,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "1883067703943853967"
+      },
+      {
+        "Name": "Big Al_4",
+        "X": 2560,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-994952083814182107"
+      },
+      {
+        "Name": "Big Al_5",
+        "X": 0,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-5007461337545609209"
+      },
+      {
+        "Name": "Big Al_6",
+        "X": 640,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-8696451448320262035"
+      },
+      {
+        "Name": "Big Al_7",
+        "X": 1280,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "284250011482590636"
+      },
+      {
+        "Name": "Big Al_8",
+        "X": 1920,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-599194666396606937"
+      },
+      {
+        "Name": "Big Al_9",
+        "X": 2560,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-4478036199269827647"
+      },
+      {
+        "Name": "Big Al_10",
+        "X": 0,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "2021699047704895466"
+      },
+      {
+        "Name": "Big Al_11",
+        "X": 640,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-9189647771100549988"
+      },
+      {
+        "Name": "Big Al_12",
+        "X": 1280,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-71968522713569497"
+      },
+      {
+        "Name": "Big Al_13",
+        "X": 1920,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-7030859232648891078"
+      },
+      {
+        "Name": "Big Al_14",
+        "X": 2560,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-5484242042595663277"
+      },
+      {
+        "Name": "Big Al_15",
+        "X": 0,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-6562405498287674905"
+      },
+      {
+        "Name": "Big Al_16",
+        "X": 640,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-4608253976851565309"
+      },
+      {
+        "Name": "Big Al_17",
+        "X": 1280,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-2761617138261675340"
+      },
+      {
+        "Name": "Big Al_18",
+        "X": 1920,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "8679803335646083579"
+      },
+      {
+        "Name": "Big Al_19",
+        "X": 2560,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-6007307743259139372"
+      },
+      {
+        "Name": "Big Al_20",
+        "X": 0,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-1754396603907304925"
+      },
+      {
+        "Name": "Big Al_21",
+        "X": 640,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-1943608584546413751"
+      },
+      {
+        "Name": "Big Al_22",
+        "X": 1280,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-8090141696257980077"
+      },
+      {
+        "Name": "Big Al_23",
+        "X": 1920,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "4546468180842851007"
+      },
+      {
+        "Name": "Big Al_24",
+        "X": 2560,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-221251675803606089"
+      },
+      {
+        "Name": "Big Al_25",
+        "X": 0,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-3859414547262167080"
+      },
+      {
+        "Name": "Big Al_26",
+        "X": 640,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "9103199994505497904"
+      },
+      {
+        "Name": "Big Al_27",
+        "X": 1280,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "8049969377750792634"
+      },
+      {
+        "Name": "Big Al_28",
+        "X": 1920,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "8981209930724537047"
+      },
+      {
+        "Name": "Big Al_29",
+        "X": 2560,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-3582170077135867945"
+      }
+    ],
+    "Clips": [
+      {
+        "Name": "Assets\\Animations\\Big Al\\Move Left Down.anim",
+        "Frames": [
+          "Big Al_25",
+          "Big Al_26",
+          "Big Al_27",
+          "Big Al_28",
+          "Big Al_29"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Big Al\\Move Left Up.anim",
+        "Frames": [
+          "Big Al_15",
+          "Big Al_16",
+          "Big Al_17",
+          "Big Al_18",
+          "Big Al_19"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Big Al\\Move Left.anim",
+        "Frames": [
+          "Big Al_5",
+          "Big Al_6",
+          "Big Al_7",
+          "Big Al_8",
+          "Big Al_9"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Big Al\\Move Right Down.anim",
+        "Frames": [
+          "Big Al_20",
+          "Big Al_21",
+          "Big Al_22",
+          "Big Al_23",
+          "Big Al_24"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Big Al\\Move Right Up.anim",
+        "Frames": [
+          "Big Al_10",
+          "Big Al_11",
+          "Big Al_12",
+          "Big Al_13",
+          "Big Al_14"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Big Al\\Move Right.anim",
+        "Frames": [
+          "Big Al_0",
+          "Big Al_1",
+          "Big Al_2",
+          "Big Al_3",
+          "Big Al_4"
+        ],
+        "Valid": true
+      }
+    ]
+  },
+  {
+    "Path": "Assets\\Graphics\\Whole\\Neel.png",
+    "Width": 1920,
+    "Height": 3840,
+    "GUID": "98008e5a543fb8c4cb7e713125b7bfd7",
+    "Frames": [
+      {
+        "Name": "Neel_0",
+        "X": 0,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "6871116758628249371"
+      },
+      {
+        "Name": "Neel_1",
+        "X": 640,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "280670512702638507"
+      },
+      {
+        "Name": "Neel_2",
+        "X": 1280,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-1724778125479507869"
+      },
+      {
+        "Name": "Neel_3",
+        "X": 0,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-9199702489363143071"
+      },
+      {
+        "Name": "Neel_4",
+        "X": 640,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "8172807025566424604"
+      },
+      {
+        "Name": "Neel_5",
+        "X": 1280,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-8910112940226715001"
+      },
+      {
+        "Name": "Neel_6",
+        "X": 0,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-5437450007086731244"
+      },
+      {
+        "Name": "Neel_7",
+        "X": 640,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "7015623899510471939"
+      },
+      {
+        "Name": "Neel_8",
+        "X": 1280,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "3392659284572423894"
+      },
+      {
+        "Name": "Neel_9",
+        "X": 0,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "1409041422603654270"
+      },
+      {
+        "Name": "Neel_10",
+        "X": 640,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "1689588490670079927"
+      },
+      {
+        "Name": "Neel_11",
+        "X": 1280,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-9092748833818777656"
+      },
+      {
+        "Name": "Neel_12",
+        "X": 0,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-8572061327348551403"
+      },
+      {
+        "Name": "Neel_13",
+        "X": 640,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-7441009342300052351"
+      },
+      {
+        "Name": "Neel_14",
+        "X": 1280,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "5447980682037784165"
+      },
+      {
+        "Name": "Neel_15",
+        "X": 0,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "3541290942080660153"
+      },
+      {
+        "Name": "Neel_16",
+        "X": 640,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-3906952572767178890"
+      },
+      {
+        "Name": "Neel_17",
+        "X": 1280,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "5278635744978123607"
+      }
+    ],
+    "Clips": [
+      {
+        "Name": "Assets\\Animations\\Neel\\Move Left Down.anim",
+        "Frames": [
+          "Neel_15",
+          "Neel_16",
+          "Neel_17",
+          "Neel_16",
+          "Neel_15"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Neel\\Move Left Up.anim",
+        "Frames": [
+          "Neel_9",
+          "Neel_10",
+          "Neel_11",
+          "Neel_10",
+          "Neel_9"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Neel\\Move Left.anim",
+        "Frames": [
+          "Neel_3",
+          "Neel_4",
+          "Neel_5",
+          "Neel_4",
+          "Neel_3"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Neel\\Move Right Down.anim",
+        "Frames": [
+          "Neel_12",
+          "Neel_13",
+          "Neel_14",
+          "Neel_13",
+          "Neel_12"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Neel\\Move Right Up.anim",
+        "Frames": [
+          "Neel_6",
+          "Neel_7",
+          "Neel_8",
+          "Neel_7",
+          "Neel_6"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Neel\\Move Right.anim",
+        "Frames": [
+          "Neel_0",
+          "Neel_1",
+          "Neel_2",
+          "Neel_1",
+          "Neel_0"
+        ],
+        "Valid": true
+      }
+    ]
+  },
+  {
+    "Path": "Assets\\Graphics\\Whole\\Pakora.png",
+    "Width": 3200,
+    "Height": 3840,
+    "GUID": "9588c9faa61777848aa157addce3ba0d",
+    "Frames": [
+      {
+        "Name": "Pakora_0",
+        "X": 0,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "1721666268849925575"
+      },
+      {
+        "Name": "Pakora_1",
+        "X": 640,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "6807998553844703221"
+      },
+      {
+        "Name": "Pakora_2",
+        "X": 1280,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "4691689269528118914"
+      },
+      {
+        "Name": "Pakora_3",
+        "X": 1920,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-1497585843563180590"
+      },
+      {
+        "Name": "Pakora_4",
+        "X": 2560,
+        "Y": 0,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-787375500676849502"
+      },
+      {
+        "Name": "Pakora_5",
+        "X": 0,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-4771895588298762643"
+      },
+      {
+        "Name": "Pakora_6",
+        "X": 640,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "8656092840303047615"
+      },
+      {
+        "Name": "Pakora_7",
+        "X": 1280,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "4298766545099477354"
+      },
+      {
+        "Name": "Pakora_8",
+        "X": 1920,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-3598523605077272610"
+      },
+      {
+        "Name": "Pakora_9",
+        "X": 2560,
+        "Y": 640,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-5577069387995981959"
+      },
+      {
+        "Name": "Pakora_10",
+        "X": 0,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-5704131294788934138"
+      },
+      {
+        "Name": "Pakora_11",
+        "X": 640,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "9089907285637403073"
+      },
+      {
+        "Name": "Pakora_12",
+        "X": 1280,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "1815916451584470847"
+      },
+      {
+        "Name": "Pakora_13",
+        "X": 1920,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-2750235462316360946"
+      },
+      {
+        "Name": "Pakora_14",
+        "X": 2560,
+        "Y": 1280,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-6453645193460763620"
+      },
+      {
+        "Name": "Pakora_15",
+        "X": 0,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-8892515271333557911"
+      },
+      {
+        "Name": "Pakora_16",
+        "X": 640,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-6778183563805915134"
+      },
+      {
+        "Name": "Pakora_17",
+        "X": 1280,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-8463071716464858588"
+      },
+      {
+        "Name": "Pakora_18",
+        "X": 1920,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "105087929154747622"
+      },
+      {
+        "Name": "Pakora_19",
+        "X": 2560,
+        "Y": 1920,
+        "Width": 640,
+        "Height": 640,
+        "ID": "2892239419334589496"
+      },
+      {
+        "Name": "Pakora_20",
+        "X": 0,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "1622312779111293431"
+      },
+      {
+        "Name": "Pakora_21",
+        "X": 640,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-1003624320247866408"
+      },
+      {
+        "Name": "Pakora_22",
+        "X": 1280,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "4339202382031514677"
+      },
+      {
+        "Name": "Pakora_23",
+        "X": 1920,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-7342904766966923832"
+      },
+      {
+        "Name": "Pakora_24",
+        "X": 2560,
+        "Y": 2560,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-3373634523163457775"
+      },
+      {
+        "Name": "Pakora_25",
+        "X": 0,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "5722770623698977399"
+      },
+      {
+        "Name": "Pakora_26",
+        "X": 640,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "-1351122463001843609"
+      },
+      {
+        "Name": "Pakora_27",
+        "X": 1280,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "7337264807977285383"
+      },
+      {
+        "Name": "Pakora_28",
+        "X": 1920,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "402570122630531039"
+      },
+      {
+        "Name": "Pakora_29",
+        "X": 2560,
+        "Y": 3200,
+        "Width": 640,
+        "Height": 640,
+        "ID": "8179753961150816450"
+      }
+    ],
+    "Clips": [
+      {
+        "Name": "Assets\\Animations\\Pakora\\Move Left Down.anim",
+        "Frames": [
+          "Pakora_25",
+          "Pakora_26",
+          "Pakora_27",
+          "Pakora_28",
+          "Pakora_29"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Pakora\\Move Left Up.anim",
+        "Frames": [
+          "Pakora_15",
+          "Pakora_16",
+          "Pakora_17",
+          "Pakora_18",
+          "Pakora_19"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Pakora\\Move Left.anim",
+        "Frames": [
+          "Pakora_5",
+          "Pakora_6",
+          "Pakora_7",
+          "Pakora_8",
+          "Pakora_9"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Pakora\\Move Right Down.anim",
+        "Frames": [
+          "Pakora_20",
+          "Pakora_21",
+          "Pakora_22",
+          "Pakora_21",
+          "Pakora_20"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Pakora\\Move Right Up.anim",
+        "Frames": [
+          "Pakora_10",
+          "Pakora_11",
+          "Pakora_12",
+          "Pakora_13",
+          "Pakora_14"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Pakora\\Move Right.anim",
+        "Frames": [
+          "Pakora_0",
+          "Pakora_1",
+          "Pakora_2",
+          "Pakora_3",
+          "Pakora_4"
+        ],
+        "Valid": true
+      }
+    ]
+  },
+  {
+    "Path": "Assets\\Graphics\\Whole\\Funguy.png",
+    "Width": 2240,
+    "Height": 1920,
+    "GUID": "39576f0d97458514ea842cfe30fa708a",
+    "Frames": [
+      {
+        "Name": "Funguy_0",
+        "X": 0,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-2767412046900648794"
+      },
+      {
+        "Name": "Funguy_1",
+        "X": 320,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-1194468358340414014"
+      },
+      {
+        "Name": "Funguy_2",
+        "X": 640,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-5858607028576376128"
+      },
+      {
+        "Name": "Funguy_3",
+        "X": 960,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "1294394249151417644"
+      },
+      {
+        "Name": "Funguy_4",
+        "X": 1280,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-4242392764870283121"
+      }
+    ],
+    "Clips": []
+  },
+  {
+    "Path": "Assets\\Graphics\\Shadow Poppu.png",
+    "Width": 1600,
+    "Height": 1920,
+    "GUID": "5660e8732ac5b814ea5bdaee7d7d9199",
+    "Frames": [
+      {
+        "Name": "Shadow Poppu_0",
+        "X": 0,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-8396791848545560968"
+      },
+      {
+        "Name": "Shadow Poppu_1",
+        "X": 320,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-4208075620707252835"
+      },
+      {
+        "Name": "Shadow Poppu_2",
+        "X": 640,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-8103520020859277209"
+      },
+      {
+        "Name": "Shadow Poppu_3",
+        "X": 960,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-4531196770447802241"
+      },
+      {
+        "Name": "Shadow Poppu_4",
+        "X": 1280,
+        "Y": 0,
+        "Width": 320,
+        "Height": 320,
+        "ID": "8568979365543485973"
+      },
+      {
+        "Name": "Shadow Poppu_5",
+        "X": 0,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-3393872641026265563"
+      },
+      {
+        "Name": "Shadow Poppu_6",
+        "X": 320,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-7296158943642090190"
+      },
+      {
+        "Name": "Shadow Poppu_7",
+        "X": 640,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "2523156948258966769"
+      },
+      {
+        "Name": "Shadow Poppu_8",
+        "X": 960,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "286921160466325231"
+      },
+      {
+        "Name": "Shadow Poppu_9",
+        "X": 1280,
+        "Y": 320,
+        "Width": 320,
+        "Height": 320,
+        "ID": "7912912071206787631"
+      },
+      {
+        "Name": "Shadow Poppu_10",
+        "X": 0,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-7239319487215399217"
+      },
+      {
+        "Name": "Shadow Poppu_11",
+        "X": 320,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-9025760686522792467"
+      },
+      {
+        "Name": "Shadow Poppu_12",
+        "X": 640,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-8252907387278837041"
+      },
+      {
+        "Name": "Shadow Poppu_13",
+        "X": 960,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "6572303714926455936"
+      },
+      {
+        "Name": "Shadow Poppu_14",
+        "X": 1280,
+        "Y": 640,
+        "Width": 320,
+        "Height": 320,
+        "ID": "2281100583722090562"
+      },
+      {
+        "Name": "Shadow Poppu_15",
+        "X": 0,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "8848427942884428496"
+      },
+      {
+        "Name": "Shadow Poppu_16",
+        "X": 320,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-4693872886144986025"
+      },
+      {
+        "Name": "Shadow Poppu_17",
+        "X": 640,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-8470145589685544256"
+      },
+      {
+        "Name": "Shadow Poppu_18",
+        "X": 960,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "527599625712953375"
+      },
+      {
+        "Name": "Shadow Poppu_19",
+        "X": 1280,
+        "Y": 960,
+        "Width": 320,
+        "Height": 320,
+        "ID": "8878354562476712267"
+      },
+      {
+        "Name": "Shadow Poppu_20",
+        "X": 0,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "2289369649412110042"
+      },
+      {
+        "Name": "Shadow Poppu_21",
+        "X": 320,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-6801997227846630260"
+      },
+      {
+        "Name": "Shadow Poppu_22",
+        "X": 640,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-8114942669354108722"
+      },
+      {
+        "Name": "Shadow Poppu_23",
+        "X": 960,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-6645373649901695550"
+      },
+      {
+        "Name": "Shadow Poppu_24",
+        "X": 1280,
+        "Y": 1280,
+        "Width": 320,
+        "Height": 320,
+        "ID": "257182369930216130"
+      },
+      {
+        "Name": "Shadow Poppu_25",
+        "X": 0,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "7266627001142313953"
+      },
+      {
+        "Name": "Shadow Poppu_26",
+        "X": 320,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-5088988867463520513"
+      },
+      {
+        "Name": "Shadow Poppu_27",
+        "X": 640,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-4377152262808979288"
+      },
+      {
+        "Name": "Shadow Poppu_28",
+        "X": 960,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-7848985787366623011"
+      },
+      {
+        "Name": "Shadow Poppu_29",
+        "X": 1280,
+        "Y": 1600,
+        "Width": 320,
+        "Height": 320,
+        "ID": "-415757039599376701"
+      }
+    ],
+    "Clips": [
+      {
+        "Name": "Assets\\Animations\\Shadows\\Move Left Down.anim",
+        "Frames": [
+          "Shadow Poppu_25",
+          "Shadow Poppu_26",
+          "Shadow Poppu_27",
+          "Shadow Poppu_28",
+          "Shadow Poppu_29"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Shadows\\Move Left Up.anim",
+        "Frames": [
+          "Shadow Poppu_15",
+          "Shadow Poppu_16",
+          "Shadow Poppu_17",
+          "Shadow Poppu_18",
+          "Shadow Poppu_19"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Shadows\\Move Left.anim",
+        "Frames": [
+          "Shadow Poppu_5",
+          "Shadow Poppu_6",
+          "Shadow Poppu_7",
+          "Shadow Poppu_8",
+          "Shadow Poppu_9"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Shadows\\Move Right Down.anim",
+        "Frames": [
+          "Shadow Poppu_20",
+          "Shadow Poppu_21",
+          "Shadow Poppu_22",
+          "Shadow Poppu_23",
+          "Shadow Poppu_24"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Shadows\\Move Right Up.anim",
+        "Frames": [
+          "Shadow Poppu_10",
+          "Shadow Poppu_11",
+          "Shadow Poppu_12",
+          "Shadow Poppu_13",
+          "Shadow Poppu_14"
+        ],
+        "Valid": true
+      },
+      {
+        "Name": "Assets\\Animations\\Shadows\\Move Right.anim",
+        "Frames": [
+          "Shadow Poppu_0",
+          "Shadow Poppu_1",
+          "Shadow Poppu_2",
+          "Shadow Poppu_3",
+          "Shadow Poppu_4"
+        ],
+        "Valid": true
+      }
+    ]
+  }
+]

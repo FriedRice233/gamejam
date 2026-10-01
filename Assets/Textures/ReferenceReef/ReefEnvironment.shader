@@ -3,6 +3,8 @@ Shader "Reference Reef/Environment"
     Properties
     {
         [PerRendererData] _MainTex ("Reference artwork", 2D) = "white" {}
+        _DetailArtwork ("High resolution reef artwork", 2D) = "white" {}
+        _UseDetailArtwork ("Use high resolution artwork", Float) = 0
         _EnvironmentTint ("Water tint", Color) = (0.60,0.69,0.82,1)
         _Exposure ("Environment brightness", Range(0.2,1.5)) = 0.82
         _Saturation ("Environment saturation", Range(0,1.5)) = 0.78
@@ -27,10 +29,12 @@ Shader "Reference Reef/Environment"
             #include "UnityCG.cginc"
             #include "ReefMood.cginc"
             sampler2D _MainTex;
+            sampler2D _DetailArtwork;
             sampler2D _TerrainMask;
             sampler2D _PassageMask;
             sampler2D _RemovalMask;
             float _SeparateWater;
+            float _UseDetailArtwork;
             struct Attributes { float4 vertex:POSITION; float2 uv:TEXCOORD0; fixed4 color:COLOR; };
             struct Varyings { float4 vertex:SV_POSITION; float2 uv:TEXCOORD0; fixed4 color:COLOR; float4 screen:TEXCOORD1; };
             Varyings vert(Attributes v)
@@ -44,7 +48,12 @@ Shader "Reference Reef/Environment"
             }
             fixed4 frag(Varyings i):SV_Target
             {
-                fixed4 color = tex2D(_MainTex, i.uv) * i.color;
+                fixed4 reference = tex2D(_MainTex, i.uv) * i.color;
+                fixed4 color = reference;
+                // Higher resolution color shares the authored panorama UVs.
+                // The original artwork remains authoritative for all cutouts.
+                if (_UseDetailArtwork > 0.5)
+                    color.rgb = tex2D(_DetailArtwork, i.uv).rgb * i.color.rgb;
                 if (_SeparateWater > 0.5)
                 {
                     float water = tex2D(_TerrainMask,i.uv).r;
@@ -57,8 +66,8 @@ Shader "Reference Reef/Environment"
                                            tex2D(_TerrainMask,i.uv-float2(0,d.y)).r));
                     nearby = min(nearby,min(min(tex2D(_TerrainMask,i.uv+d).r,tex2D(_TerrainMask,i.uv-d).r),
                         min(tex2D(_TerrainMask,i.uv+float2(d.x,-d.y)).r,tex2D(_TerrainMask,i.uv+float2(-d.x,d.y)).r)));
-                    float blueWater = smoothstep(0.02,0.09,color.b-color.r)
-                        * (1-smoothstep(0.67,0.93,color.g/max(color.b,0.001)));
+                    float blueWater = smoothstep(0.02,0.09,reference.b-reference.r)
+                        * (1-smoothstep(0.67,0.93,reference.g/max(reference.b,0.001)));
                     float details = (1-nearby)*(1-blueWater);
                     color.a *= max(1-smoothstep(0,0.35,water),details);
                     color.a *= 1-tex2D(_PassageMask,i.uv).r;

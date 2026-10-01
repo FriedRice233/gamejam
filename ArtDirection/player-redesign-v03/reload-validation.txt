@@ -1,0 +1,29 @@
+Player runtime validation - 2026-10-01T01:58:22.7262125Z
+PASS: Fresh player shows exactly four tentacles
+PASS: Existing four-limb detach floor preserved
+PASS: Nutrition unlock displays the seamless 5-limb form
+PASS: Nutrition unlock displays the seamless 6-limb form
+PASS: Nutrition unlock displays the seamless 7-limb form
+PASS: Nutrition unlock displays the seamless 8-limb form
+PASS: All 256 intact-slot combinations select the matching zero-to-eight-limb form
+PASS: An unlocked limb can detach
+PASS: Detaching switches immediately to the seamless seven-limb form
+PASS: Detached remnant uses the matching illustrated tentacle
+PASS: Healing restores the seamless eight-limb form
+PASS: Regeneration visibly animates the lower body without separate limb seams
+PASS: Regeneration leaves the head fixed beneath the separate expression overlay
+PASS: Camouflage skill still activates
+PASS: Camouflage fades the expression overlay
+PASS: Camouflage consistently fades every seamless-body vertex
+PASS: Bite cancels camouflage with new artwork
+PASS: Bite switches to the generated open-mouth frame
+PASS: Jet dash switches to the generated swimming frame
+PASS: Damage switches to the generated hurt frame
+PASS: Defeat switches to the generated defeated frame
+PASS: Normal swimming uses the generated idle frame
+PASS: Periodic blinking uses the generated closed-eye frame
+PASS: Fixed body-only hitbox remains independent of the selected silhouette and expression
+PASS: No old colored line tentacles remain visible
+PASS: Exactly one seamless body and one face overlay; no old limb renderers or reload duplicates
+Original gameplay values, limb slots, enemies, random state and camera restored. Editor remains open.
+RESULT: PASS

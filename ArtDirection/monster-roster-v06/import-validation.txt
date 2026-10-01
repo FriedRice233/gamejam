@@ -1,0 +1,116 @@
+Monster art validation - 2026-10-01T02:10:25.6031715Z
+PASS: Seven monster hierarchy slots
+PASS: Original ordinary crab shares the common creature tier size
+PASS: All seven base sprites assigned
+PASS: Needlefish: four assigned poses
+PASS: Needlefish: correct Level hierarchy and HUD sprite
+PASS: Needlefish: four separate sprite assets
+PASS: Needlefish: native resolution, tier size and facing
+PASS: Needlefish: native sprite material and body-only collider proportions
+PASS: Needlefish pose 0: fixed canvas, center pivot, point, full rect, no compression
+PASS: Needlefish pose 0: binary alpha and visible silhouette
+PASS: Needlefish pose 0: transparent padding
+PASS: Needlefish pose 1: fixed canvas, center pivot, point, full rect, no compression
+PASS: Needlefish pose 1: binary alpha and visible silhouette
+PASS: Needlefish pose 1: transparent padding
+PASS: Needlefish pose 2: fixed canvas, center pivot, point, full rect, no compression
+PASS: Needlefish pose 2: binary alpha and visible silhouette
+PASS: Needlefish pose 2: transparent padding
+PASS: Needlefish pose 3: fixed canvas, center pivot, point, full rect, no compression
+PASS: Needlefish pose 3: binary alpha and visible silhouette
+PASS: Needlefish pose 3: transparent padding
+PASS: Needlefish: four distinct visual poses
+PASS: Starfish: four assigned poses
+PASS: Starfish: correct Level hierarchy and HUD sprite
+PASS: Starfish: four separate sprite assets
+PASS: Starfish: native resolution, tier size and facing
+PASS: Starfish: native sprite material and body-only collider proportions
+PASS: Starfish pose 0: fixed canvas, center pivot, point, full rect, no compression
+PASS: Starfish pose 0: binary alpha and visible silhouette
+PASS: Starfish pose 0: transparent padding
+PASS: Starfish pose 1: fixed canvas, center pivot, point, full rect, no compression
+PASS: Starfish pose 1: binary alpha and visible silhouette
+PASS: Starfish pose 1: transparent padding
+PASS: Starfish pose 2: fixed canvas, center pivot, point, full rect, no compression
+PASS: Starfish pose 2: binary alpha and visible silhouette
+PASS: Starfish pose 2: transparent padding
+PASS: Starfish pose 3: fixed canvas, center pivot, point, full rect, no compression
+PASS: Starfish pose 3: binary alpha and visible silhouette
+PASS: Starfish pose 3: transparent padding
+PASS: Starfish: four distinct visual poses
+PASS: Seahorse: four assigned poses
+PASS: Seahorse: correct Level hierarchy and HUD sprite
+PASS: Seahorse: four separate sprite assets
+PASS: Seahorse: native resolution, tier size and facing
+PASS: Seahorse: native sprite material and body-only collider proportions
+PASS: Seahorse pose 0: fixed canvas, center pivot, point, full rect, no compression
+PASS: Seahorse pose 0: binary alpha and visible silhouette
+PASS: Seahorse pose 0: transparent padding
+PASS: Seahorse pose 1: fixed canvas, center pivot, point, full rect, no compression
+PASS: Seahorse pose 1: binary alpha and visible silhouette
+PASS: Seahorse pose 1: transparent padding
+PASS: Seahorse pose 2: fixed canvas, center pivot, point, full rect, no compression
+PASS: Seahorse pose 2: binary alpha and visible silhouette
+PASS: Seahorse pose 2: transparent padding
+PASS: Seahorse pose 3: fixed canvas, center pivot, point, full rect, no compression
+PASS: Seahorse pose 3: binary alpha and visible silhouette
+PASS: Seahorse pose 3: transparent padding
+PASS: Seahorse: four distinct visual poses
+PASS: Charger: four assigned poses
+PASS: Charger: correct Level hierarchy and HUD sprite
+PASS: Charger: four separate sprite assets
+PASS: Charger: native resolution, tier size and facing
+PASS: Charger: native sprite material and body-only collider proportions
+PASS: Charger pose 0: fixed canvas, center pivot, point, full rect, no compression
+PASS: Charger pose 0: binary alpha and visible silhouette
+PASS: Charger pose 0: transparent padding
+PASS: Charger pose 1: fixed canvas, center pivot, point, full rect, no compression
+PASS: Charger pose 1: binary alpha and visible silhouette
+PASS: Charger pose 1: transparent padding
+PASS: Charger pose 2: fixed canvas, center pivot, point, full rect, no compression
+PASS: Charger pose 2: binary alpha and visible silhouette
+PASS: Charger pose 2: transparent padding
+PASS: Charger pose 3: fixed canvas, center pivot, point, full rect, no compression
+PASS: Charger pose 3: binary alpha and visible silhouette
+PASS: Charger pose 3: transparent padding
+PASS: Charger: four distinct visual poses
+PASS: DeepCrab: four assigned poses
+PASS: DeepCrab: correct Level hierarchy and HUD sprite
+PASS: DeepCrab: four separate sprite assets
+PASS: DeepCrab: native resolution, tier size and facing
+PASS: DeepCrab: native sprite material and body-only collider proportions
+PASS: DeepCrab pose 0: fixed canvas, center pivot, point, full rect, no compression
+PASS: DeepCrab pose 0: binary alpha and visible silhouette
+PASS: DeepCrab pose 0: transparent padding
+PASS: DeepCrab pose 1: fixed canvas, center pivot, point, full rect, no compression
+PASS: DeepCrab pose 1: binary alpha and visible silhouette
+PASS: DeepCrab pose 1: transparent padding
+PASS: DeepCrab pose 2: fixed canvas, center pivot, point, full rect, no compression
+PASS: DeepCrab pose 2: binary alpha and visible silhouette
+PASS: DeepCrab pose 2: transparent padding
+PASS: DeepCrab pose 3: fixed canvas, center pivot, point, full rect, no compression
+PASS: DeepCrab pose 3: binary alpha and visible silhouette
+PASS: DeepCrab pose 3: transparent padding
+PASS: DeepCrab: four distinct visual poses
+PASS: Whale: four assigned poses
+PASS: Whale: correct Level hierarchy and HUD sprite
+PASS: Whale: four separate sprite assets
+PASS: Whale: native resolution, tier size and facing
+PASS: Whale: native sprite material and body-only collider proportions
+PASS: Whale pose 0: fixed canvas, center pivot, point, full rect, no compression
+PASS: Whale pose 0: binary alpha and visible silhouette
+PASS: Whale pose 0: transparent padding
+PASS: Whale pose 1: fixed canvas, center pivot, point, full rect, no compression
+PASS: Whale pose 1: binary alpha and visible silhouette
+PASS: Whale pose 1: transparent padding
+PASS: Whale pose 2: fixed canvas, center pivot, point, full rect, no compression
+PASS: Whale pose 2: binary alpha and visible silhouette
+PASS: Whale pose 2: transparent padding
+PASS: Whale pose 3: fixed canvas, center pivot, point, full rect, no compression
+PASS: Whale pose 3: binary alpha and visible silhouette
+PASS: Whale pose 3: transparent padding
+PASS: Whale: four distinct visual poses
+PASS: Original crab binding baseline exists
+PASS: User-approved orange Pakora crab reuses its original sprite GUID and directional animation
+PASS: No missing scripts in Level
+RESULT: PASS

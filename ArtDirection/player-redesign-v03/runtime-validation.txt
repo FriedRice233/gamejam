@@ -1,0 +1,36 @@
+Player runtime validation - 2026-10-01T03:19:54.0832228Z
+PASS: Fresh player shows exactly four tentacles
+PASS: Manual detach remains disabled under damage-only severing rules
+PASS: Nutrition begins only the new slot at quarter size
+PASS: Nutrition unlock displays the seamless 5-limb form
+PASS: Nutrition begins only the new slot at quarter size
+PASS: Nutrition unlock displays the seamless 6-limb form
+PASS: Nutrition begins only the new slot at quarter size
+PASS: Nutrition unlock displays the seamless 7-limb form
+PASS: Nutrition begins only the new slot at quarter size
+PASS: Nutrition unlock displays the seamless 8-limb form
+PASS: All 256 intact-slot combinations select the matching zero-to-eight-limb form
+PASS: Damage crossing the 24-to-21 health threshold is accepted
+PASS: The health threshold randomly severs exactly one living limb
+PASS: Damage severing switches immediately to the seamless seven-limb form
+PASS: Detached remnant uses the matching illustrated tentacle
+PASS: Healing restores the seamless eight-limb form
+PASS: Healing starts the regenerated limb at quarter size
+PASS: Regenerated limb reaches the one-second half-size stage
+PASS: Regeneration changes the newborn limb geometry as it reaches full size
+PASS: Regeneration leaves the head fixed beneath the separate expression overlay
+PASS: Camouflage skill still activates
+PASS: Camouflage fades the expression overlay
+PASS: Camouflage consistently fades every seamless-body vertex
+PASS: Bite cancels camouflage with new artwork
+PASS: Bite switches to the generated open-mouth frame
+PASS: Jet dash switches to the generated swimming frame
+PASS: Damage switches to the generated hurt frame
+PASS: Defeat switches to the generated defeated frame
+PASS: Normal swimming uses the generated idle frame
+PASS: Periodic blinking uses the generated closed-eye frame
+PASS: Fixed body-only hitbox remains independent of the selected silhouette and expression
+PASS: No old colored line tentacles remain visible
+PASS: Exactly one seamless body and one face overlay; no old limb renderers or reload duplicates
+Original gameplay values, limb slots, enemies, random state and camera restored. Editor remains open.
+RESULT: PASS

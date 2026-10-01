@@ -12,12 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 447b01b7116a481283c51e5023aa309e, type: 3}
   m_Name: LevelTuning
   m_EditorClassIdentifier: 
-  normalDamage: 1
+  normalDamage: 0
   chargeEliteDamage: 2
   slowEliteDamage: 3
   bossDamage: 3
   biteDamage: 2
   sweepDamage: 3
+  remnantSweepDamage: 1
   swimSpeed: 5
   biteCooldown: 0.45
   sweepCooldown: 2.5

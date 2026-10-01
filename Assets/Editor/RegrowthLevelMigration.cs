@@ -30,6 +30,7 @@ public static class RegrowthLevelMigration
     }
     public static void Build()
     {
+        var playerArt=RegrowthLevelBuilder.LoadPlayerArt();
         var scene=EditorSceneManager.OpenScene("Assets/Scenes/Level.unity");
         if(UnityEngine.Object.FindObjectOfType<RegrowthGame>()!=null)throw new Exception("Level already migrated; edit the existing expansion.");
         string original=EnvironmentSnapshot();File.WriteAllText("level-environment-before.txt",original);
@@ -80,10 +81,10 @@ public static class RegrowthLevelMigration
         Boundary(expansion.transform,"Surface boundary",new Vector2(24,28.5f),new Vector2(130,1));
         Boundary(expansion.transform,"Seabed boundary",new Vector2(24,-68.5f),new Vector2(130,1));
         var actor=new GameObject("Octopus");actor.transform.position=Vector3.zero;
-        var body=actor.AddComponent<SpriteRenderer>();body.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Regrowth/OctopusBody.asset");body.sortingLayerName="Player";body.sortingOrder=10;
+        var body=actor.AddComponent<SpriteRenderer>();body.sprite=playerArt.bodyForms[4];body.sortingLayerName="Player";body.sortingOrder=10;
         camera.orthographic=true;camera.orthographicSize=6.5f;camera.transform.position=new Vector3(0,0,-10);
         var rules=new GameObject("Regrowth Game");var game=rules.AddComponent<RegrowthGame>();
-        game.actor=actor.transform;game.gameCamera=camera;game.bodySprite=body.sprite;game.tuning=AssetDatabase.LoadAssetAtPath<RegrowthTuning>("Assets/Regrowth/RegrowthTuning.asset");
+        game.actor=actor.transform;game.gameCamera=camera;game.playerArt=playerArt;game.bodySprite=body.sprite;game.tuning=AssetDatabase.LoadAssetAtPath<RegrowthTuning>("Assets/Regrowth/RegrowthTuning.asset");
         var levelTuning=AssetDatabase.LoadAssetAtPath<RegrowthTuning>("Assets/Regrowth/LevelTuning.asset");
         if(levelTuning==null){levelTuning=UnityEngine.Object.Instantiate(game.tuning);AssetDatabase.CreateAsset(levelTuning,"Assets/Regrowth/LevelTuning.asset");}
         levelTuning.shallowPopulation=32;levelTuning.deepPopulation=20;EditorUtility.SetDirty(levelTuning);game.tuning=levelTuning;

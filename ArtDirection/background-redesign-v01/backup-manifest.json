@@ -1,0 +1,34 @@
+[
+  {
+    "path": "Assets\\Scenes\\Level 1.unity",
+    "sha256": "80AF81DE6E606051C70DAC650E6F343279CB8E8E279E0C5307338D68AB387AA7"
+  },
+  {
+    "path": "Assets\\Scenes\\Level 1.unity.meta",
+    "sha256": "FE82BD3D9897F67C88275610F060BACE75111BE922E3C041CC9DAF4EC9DDDA39"
+  },
+  {
+    "path": "Assets\\Textures\\Level 1 Bg.png",
+    "sha256": "7859D86C1660CDB2A0E0AA0B2AF32B555DBD140D5215C0E7E611BD42C5B32FF1"
+  },
+  {
+    "path": "Assets\\Textures\\Level 1 Bg.png.meta",
+    "sha256": "91D3B363887B3AC17D4EA6DDEE32F20AE63B70F73CC29D1905E534460208CD76"
+  },
+  {
+    "path": "Assets\\Prefabs\\Game Camera.prefab",
+    "sha256": "E95C3FFFEA402CC04AAAD717F5B9CA5839EF4759702C06F29C1ED40FC4C822D0"
+  },
+  {
+    "path": "Assets\\Prefabs\\Game Camera.prefab.meta",
+    "sha256": "1FCDA1D615F1421549E1BC0BE0E5B79ECF2B6355233B0F19228D8D329EA5AD2F"
+  },
+  {
+    "path": "Assets\\Editor\\CodexLocalLink.cs",
+    "sha256": "69F5B10DDFDB79136329DD5ADC640F30B5CC7B6C1A9F5FC043F2D9DDE3CBBFFC"
+  },
+  {
+    "path": "Tools\\Unity-Link.ps1",
+    "sha256": "FB3D88DCAA4AC34E384B94B827226CF5E973891B54816C3D1628A10C7B4C0A95"
+  }
+]

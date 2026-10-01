@@ -13,11 +13,17 @@ public static class RegrowthValidation
 {
     static RegrowthValidation(){EditorApplication.update+=Tick;}
     public static void Run()
-    {RunScene("Level 1");}
+    {RunCurrent();}
     public static void RunLevel()
-    {RegrowthLevelMigration.ValidateLayout();RunScene("Level");}
+    {RunCurrent();}
     public static void RunIntegrated()
-    {RegrowthSceneIntegration.Validate();RunScene("Level",false);}
+    {RunCurrent();}
+    static void RunCurrent()
+    {
+        if(EditorApplication.isPlaying){RegrowthRulesValidation.RunLive();return;}
+        if(SceneManager.GetActiveScene().name!="Level")throw new InvalidOperationException("Open the Level scene before checking current gameplay rules.");
+        SessionState.SetBool("RegrowthProbe",true);EditorApplication.isPlaying=true;
+    }
     static void RunScene(string sceneName,bool originalArt=true)
     {
         if(originalArt){RegrowthLevelBuilder.ValidateFishVisibility();RegrowthLevelBuilder.CaptureFishPreview();}
@@ -29,19 +35,21 @@ public static class RegrowthValidation
         if(!SessionState.GetBool("RegrowthProbe",false)||!EditorApplication.isPlaying||EditorApplication.isCompiling)return;
         if(UnityEngine.Object.FindObjectOfType<RegrowthGame>()==null)return;
         SessionState.SetBool("RegrowthProbe",false);
-        var go=new GameObject("Regrowth validation");UnityEngine.Object.DontDestroyOnLoad(go);go.AddComponent<RegrowthValidationRunner>();
+        RegrowthRulesValidation.RunLive();
     }
 }
 public class RegrowthValidationRunner:MonoBehaviour
 {
     int checks,errors;RegrowthGame g;string report="";string initialScene;
-    void Awake(){Application.logMessageReceived+=Log;StartCoroutine(Guard(Tests()));}
+    // Keep the old probe scenarios below as migration reference. Its component
+    // entry point also uses the current, isolated rules and never edits a run.
+    void Awake(){try{RegrowthRulesValidation.RunLive();}finally{Destroy(gameObject);}}
     void OnDestroy(){Application.logMessageReceived-=Log;}
     void Log(string message,string stack,LogType type){if(type==LogType.Error||type==LogType.Exception){errors++;report+="ERROR "+message+"\n"+stack+"\n";}}
     IEnumerator Guard(IEnumerator tests)
     {
         while(true){object current;try{if(!tests.MoveNext())break;current=tests.Current;}catch(Exception e){report+="FAIL "+e+"\n";errors++;break;}yield return current;}
-        File.WriteAllText("regrowth-validation.txt",report+"\nChecks: "+checks+"; Errors: "+errors);EditorApplication.Exit(errors==0?0:1);
+        File.WriteAllText("regrowth-validation.txt",report+"\nChecks: "+checks+"; Errors: "+errors);
     }
     void Check(bool condition,string name){if(!condition)throw new Exception(name);checks++;report+="PASS "+name+"\n";}
     void Setup(){g=FindObjectOfType<RegrowthGame>();foreach(var e in g.enemies)e.enabled=false;}

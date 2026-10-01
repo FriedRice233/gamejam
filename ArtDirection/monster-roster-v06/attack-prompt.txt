@@ -1,0 +1,21 @@
+Use case: stylized-concept
+Create a second matching PIXEL ART game monster design board for "章鱼再生", landscape 3:2, generous clear panel spacing, about 1920x1280.
+The attached image is the APPROVED-IN-THIS-CONCEPT-SET appearance reference only, NOT a final user approval. Preserve the exact identity, palette, pixel scale and shapes of its THREE monsters: the broad blunt armored head charging fish, the huge blue-violet barnacle covered giant crab, and the immense navy whale with pale throat pleats, cyan sparse marks and scars. Do NOT redesign any of them, do NOT include any ordinary creatures in this sheet. Match the deep blue/teal board design and ivory Chinese labels. This is a combat-pose and visual-telegraph concept sheet, NOT a game screenshot.
+Top title exactly "精英与 Boss · 攻击表现设计". Subtitle "轮廓区分 / 动作前摇 / 清晰预警".
+Two large panels on top half, three wide panels on bottom half. Short clear legible Chinese type only; no small paragraphs. All five panels must have breathing room and every body is fully visible, not obscured by FX. Hard square pixel clusters, nearest neighbor enlargement, limited palettes, no blurred painterly illustration.
+TOP LEFT PANEL:
+Heading "冲锋鱼".
+Three sequential side-view frames connected by thin design arrows. SAME stout armored fish each frame, at equal size. Frame 1 curls slightly back, tail flexes, head glints amber, a clearly visible narrow orange dotted line marks the impending straight path; no attack has occurred. Frame 2 lunges RIGHT in a horizontal line with a few crisp trailing bubble streaks, body straight. Frame 3 nose contacts a tiny rock wall on the RIGHT, the fish tips downward with two little stars indicating stun (no gore). Labels exactly "蓄力预警", "直线冲锋", "撞墙硬直".
+TOP RIGHT PANEL:
+Heading "深水巨蟹".
+Three sequential poses of the same heavy angular deep-blue crab, equal body scale. 1 feet planted low, enormous claws lifted, clearly outlined orange-red elliptical ground telegraph visible under crab. 2 claws slam down within that exact circular/elliptical range, small jagged pixel shockwave/stone flecks, preserve crab anatomy. 3 claws lowered and body pauses to recover, telegraph fades. Labels "范围预警", "双钳重击", "短暂收招". The recovery pose is a visual concept choice, not a claim of prescribed duration; do not add numeric timing. Crab moves slowly; no flying or jump attack.
+BOTTOM THREE BOSS PANELS:
+Shared strip heading "鲸鱼 Boss · 三种攻击".
+LEFT heading "巨浪拍打".
+Small centered identifiable same reference whale emits concentric BROKEN circular rings that travel radially outward. Clear open safe wedges in EACH ring aligned to make a visible traversable corridor, exactly two obvious open gap sectors, no continuous enclosed ring trapping player. Pixel cyan water arcs. Small plain magenta octopus silhouette tucked into ONE gap only as scale/gameplay marker, do not redesign protagonist, label "躲避间隙". Caption "环形扩散 · 固定空隙".
+CENTER heading "深渊巨口".
+Same whale facing LEFT, cavernous mouth open, pale throat pleats stretched; cyan curved current arrows on LEFT point RIGHTWARD INTO mouth. A SMALL magenta octopus silhouette in suction area with a contrasting amber dash arrow pointing LEFT away from whale, showing counter-dash escape. Mouth largest shape, suction area uses faint dotted wedge boundary not solid fill. Caption "持续吸引 · 反向推进挣脱".
+RIGHT heading "直线冲刺".
+Same whale facing LEFT with arched tail and wound-back charging pose. A long amber dotted rectangular lane extends horizontally LEFT from head; faint translucent future whale outline slightly to LEFT demonstrates a straight collision path. Clear perpendicular up/down evade arrow beside small magenta octopus outside lane. Caption "明显前摇 · 提前横向躲避". Do NOT depict a fast teleport or homing motion. No screen shaking, no overlay UI.
+Footer exactly "设计预览 · 预警特效与动作姿态提案".
+Visual hierarchy: the large whale, armored blunt fish and massive crushing crab instantly recognizable. Caution colors only on attack tells, no giant permanent glows. Polished pixel sprite study with clean educational attack schematics. No numerical HP, damage, frame counts, timers, no new enemies, no unrelated weapons, no text other than specified, no watermark.

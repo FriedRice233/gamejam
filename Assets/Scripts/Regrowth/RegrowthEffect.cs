@@ -29,6 +29,7 @@ public class RegrowthNutrient : MonoBehaviour
     public void Initialize(RegrowthGame owner,int health,int experience){game=owner;heal=health;xp=experience;expires=Time.time+30;gameObject.AddComponent<RegrowthEffect>().Initialize(new Color(.6f,1,.45f),.2f,30);}
     void Update()
     {
+        if(game==null||game.actor==null){Destroy(gameObject);return;}
         if(Time.timeScale==0)return;
         float d=Vector2.Distance(transform.position,game.actor.position);
         if(d<.9f){game.Nutrition(heal,xp);Destroy(gameObject);return;}
@@ -43,12 +44,15 @@ public class RegrowthRemnant : MonoBehaviour
     public void Initialize(RegrowthGame owner,int index,bool longSweep,bool sticky)
     {
         game=owner;slot=index;expires=Time.time+6;activates=Time.time+.35f;
-        gameObject.AddComponent<RegrowthEffect>().Initialize(index==4?new Color(.5f,.3f,.8f):new Color(.35f,1,.8f),2,6);
-        if(slot==0||slot==2)game.Sweep(transform.position,slot==2||longSweep?4.3f:2.8f,sticky,true);
+        GameObject field=gameObject;
+        if(index==5){field=new GameObject("Short-lived slime field");field.transform.SetParent(transform,false);}
+        field.AddComponent<RegrowthEffect>().Initialize(index==4?new Color(.5f,.3f,.8f):new Color(.35f,1,.8f),2,index==5?2:6);
+        if(slot==0||slot==2)game.Sweep(transform.position,slot==2||longSweep?4.3f:2.8f,sticky,true,true);
         if(slot==1)foreach(var e in game.enemies.ToArray())if(e!=null){Vector2 d=e.transform.position-transform.position;if(d.magnitude<3)e.Push(d.normalized*2);}
     }
     void Update()
     {
+        if(game==null||game.actor==null){Destroy(gameObject);return;}
         if(Time.time>=expires){Destroy(gameObject);return;}
         if(Time.timeScale==0)return;
         float distance=Vector2.Distance(transform.position,game.actor.position);

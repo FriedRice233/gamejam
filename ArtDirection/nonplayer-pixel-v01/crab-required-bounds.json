@@ -1,0 +1,272 @@
+[
+  {
+    "Name": "Crab_0",
+    "Left": 68,
+    "Top": 42,
+    "Width": 204,
+    "Height": 169,
+    "OverflowX": 0,
+    "OverflowY": 0
+  },
+  {
+    "Name": "Crab_1",
+    "Left": 330,
+    "Top": 37,
+    "Width": 204,
+    "Height": 174,
+    "OverflowX": 0,
+    "OverflowY": 0
+  },
+  {
+    "Name": "Crab_2",
+    "Left": 591,
+    "Top": 40,
+    "Width": 208,
+    "Height": 173,
+    "OverflowX": 7,
+    "OverflowY": 1
+  },
+  {
+    "Name": "Crab_3",
+    "Left": 854,
+    "Top": 37,
+    "Width": 211,
+    "Height": 176,
+    "OverflowX": 3,
+    "OverflowY": -2
+  },
+  {
+    "Name": "Crab_4",
+    "Left": 1117,
+    "Top": 42,
+    "Width": 208,
+    "Height": 169,
+    "OverflowX": 4,
+    "OverflowY": 0
+  },
+  {
+    "Name": "Crab_5",
+    "Left": 58,
+    "Top": 226,
+    "Width": 202,
+    "Height": 159,
+    "OverflowX": -2,
+    "OverflowY": -1
+  },
+  {
+    "Name": "Crab_6",
+    "Left": 319,
+    "Top": 220,
+    "Width": 205,
+    "Height": 165,
+    "OverflowX": 2,
+    "OverflowY": 1
+  },
+  {
+    "Name": "Crab_7",
+    "Left": 579,
+    "Top": 220,
+    "Width": 210,
+    "Height": 167,
+    "OverflowX": -1,
+    "OverflowY": -1
+  },
+  {
+    "Name": "Crab_8",
+    "Left": 844,
+    "Top": 219,
+    "Width": 210,
+    "Height": 169,
+    "OverflowX": 1,
+    "OverflowY": -3
+  },
+  {
+    "Name": "Crab_9",
+    "Left": 1111,
+    "Top": 221,
+    "Width": 207,
+    "Height": 164,
+    "OverflowX": -3,
+    "OverflowY": 0
+  },
+  {
+    "Name": "Crab_10",
+    "Left": 61,
+    "Top": 400,
+    "Width": 206,
+    "Height": 159,
+    "OverflowX": 2,
+    "OverflowY": 2
+  },
+  {
+    "Name": "Crab_11",
+    "Left": 325,
+    "Top": 400,
+    "Width": 219,
+    "Height": 161,
+    "OverflowX": -1,
+    "OverflowY": 2
+  },
+  {
+    "Name": "Crab_12",
+    "Left": 597,
+    "Top": 397,
+    "Width": 210,
+    "Height": 164,
+    "OverflowX": 0,
+    "OverflowY": 1
+  },
+  {
+    "Name": "Crab_13",
+    "Left": 862,
+    "Top": 401,
+    "Width": 209,
+    "Height": 160,
+    "OverflowX": 2,
+    "OverflowY": -2
+  },
+  {
+    "Name": "Crab_14",
+    "Left": 1129,
+    "Top": 400,
+    "Width": 203,
+    "Height": 158,
+    "OverflowX": 3,
+    "OverflowY": 2
+  },
+  {
+    "Name": "Crab_15",
+    "Left": 58,
+    "Top": 569,
+    "Width": 200,
+    "Height": 174,
+    "OverflowX": -1,
+    "OverflowY": -3
+  },
+  {
+    "Name": "Crab_16",
+    "Left": 325,
+    "Top": 588,
+    "Width": 211,
+    "Height": 154,
+    "OverflowX": 1,
+    "OverflowY": 0
+  },
+  {
+    "Name": "Crab_17",
+    "Left": 586,
+    "Top": 579,
+    "Width": 225,
+    "Height": 163,
+    "OverflowX": 4,
+    "OverflowY": -2
+  },
+  {
+    "Name": "Crab_18",
+    "Left": 866,
+    "Top": 580,
+    "Width": 204,
+    "Height": 157,
+    "OverflowX": 0,
+    "OverflowY": 3
+  },
+  {
+    "Name": "Crab_19",
+    "Left": 1124,
+    "Top": 572,
+    "Width": 199,
+    "Height": 169,
+    "OverflowX": 2,
+    "OverflowY": -1
+  },
+  {
+    "Name": "Crab_20",
+    "Left": 58,
+    "Top": 754,
+    "Width": 193,
+    "Height": 171,
+    "OverflowX": 2,
+    "OverflowY": -4
+  },
+  {
+    "Name": "Crab_21",
+    "Left": 328,
+    "Top": 759,
+    "Width": 192,
+    "Height": 162,
+    "OverflowX": 1,
+    "OverflowY": 1
+  },
+  {
+    "Name": "Crab_22",
+    "Left": 594,
+    "Top": 754,
+    "Width": 200,
+    "Height": 171,
+    "OverflowX": 1,
+    "OverflowY": 1
+  },
+  {
+    "Name": "Crab_23",
+    "Left": 864,
+    "Top": 754,
+    "Width": 203,
+    "Height": 166,
+    "OverflowX": -2,
+    "OverflowY": 3
+  },
+  {
+    "Name": "Crab_24",
+    "Left": 1124,
+    "Top": 758,
+    "Width": 199,
+    "Height": 160,
+    "OverflowX": 3,
+    "OverflowY": 0
+  },
+  {
+    "Name": "Crab_25",
+    "Left": 59,
+    "Top": 928,
+    "Width": 193,
+    "Height": 172,
+    "OverflowX": 1,
+    "OverflowY": -2
+  },
+  {
+    "Name": "Crab_26",
+    "Left": 329,
+    "Top": 926,
+    "Width": 200,
+    "Height": 175,
+    "OverflowX": 2,
+    "OverflowY": -3
+  },
+  {
+    "Name": "Crab_27",
+    "Left": 599,
+    "Top": 926,
+    "Width": 199,
+    "Height": 175,
+    "OverflowX": 1,
+    "OverflowY": -2
+  },
+  {
+    "Name": "Crab_28",
+    "Left": 868,
+    "Top": 926,
+    "Width": 197,
+    "Height": 175,
+    "OverflowX": 0,
+    "OverflowY": -2
+  },
+  {
+    "Name": "Crab_29",
+    "Left": 1133,
+    "Top": 926,
+    "Width": 199,
+    "Height": 175,
+    "OverflowX": 3,
+    "OverflowY": -3
+  }
+]

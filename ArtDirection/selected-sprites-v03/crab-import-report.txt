@@ -1,0 +1,1 @@
+Crab: 30 sprites; all original GUID/fileID references preserved.

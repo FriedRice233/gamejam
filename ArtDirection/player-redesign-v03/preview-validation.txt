@@ -1,0 +1,12 @@
+Isolated player preview validation
+PASS: 4 limbs: matching seamless form and idle face selected
+PASS: 5 limbs: matching seamless form and idle face selected
+PASS: 6 limbs: matching seamless form and idle face selected
+PASS: 7 limbs: matching seamless form and idle face selected
+PASS: 8 limbs: matching seamless form and idle face selected
+PASS: 0 limbs: low-health silhouette renders without a missing sprite
+PASS: 1 limbs: low-health silhouette renders without a missing sprite
+PASS: 2 limbs: low-health silhouette renders without a missing sprite
+PASS: 3 limbs: low-health silhouette renders without a missing sprite
+Only isolated art components and a preview camera instantiated. No gameplay or AI ran.
+RESULT: PASS

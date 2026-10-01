@@ -1,0 +1,31 @@
+{
+  "mode": "built-in image_gen",
+  "outputs": [
+    {
+      "assets": [
+        "Assets/Graphics/Player/RegrowthHeroV3/body-5.png",
+        "Assets/Graphics/Player/RegrowthHeroV3/body-7.png"
+      ],
+      "source": "ArtDirection/player-redesign-v03/growth-revision/balanced-5-7.png",
+      "prompt": "Use case: precise-object-edit. Refine ONLY the tentacle SPACING on this pair of blank-faced cyan/lavender pixel-art octopus game sprites. Preserve heads exactly and preserve FIVE arms on left, SEVEN on right. Current arms are symmetric but bunched sideways; lower diagonal and central arms need to sweep farther DOWN, making a broad evenly-spaced semicircular fan below each body. Think of the tentacle tips lying around the LOWER HALF of a circle centered at the underside of the face: LEFT FIVE tip directions are left, down-left45degrees, straight down, down-right45degrees, right — FIVE equal sectors. RIGHT SEVEN tip directions are left, down-left30degrees, down-left60degrees, straight down, down-right60degrees, down-right30degrees, right — SEVEN equal sectors. Keep gentle upward curls only at the two outermost tips. All gaps should have a similar angular opening: eliminate the large gaps beside the center arm and spread middle arms downward. The two inner diagonal arms on each figure should lean distinctly downward, and the central arm should reach to the bottom of the fan; no tiny central stub. Preserve similar moderate thickness and short plump rounded fingers, with a continuous broad cyan body joining ALL roots without seams. The fan should be roughly as tall below its root as HALF its total tip-to-tip width; do not make a flat horizontal row or long dangling noodle arms. EXACTLY 5 and 7 tips, bilateral symmetry. Same original round head proportions, lavender patches, mint highlight, navy pixel borders; no eyes or mouths, no labels. Genuine TRANSPARENT alpha with generous bottom margin, no haze/shadows/text. Two large sprites side by side, heads same size and aligned. Only redistribute the lower fan into evenly spaced directions."
+    },
+    {
+      "assets": [
+        "Assets/Graphics/Player/RegrowthHeroV3/body-8.png"
+      ],
+      "source": "ArtDirection/player-redesign-v03/growth-revision/equal-eight.png",
+      "prompt": "Edit target: the attached transparent cyan/lavender pixel-art octopus body sprite. Production game sprite, blank face because eyes are a separate game overlay. Preserve the reference's exact round cyan head proportions and lavender crown patches, its cute chunky low-resolution pixel-art style, dark navy one-pixel contour and ivory tip highlights. Redesign ONLY the EIGHT tentacles below/around the mantle so they can grow separately in the game. Exactly EIGHT clearly countable tentacles, FOUR on the left and FOUR on the right, mirrored balanced fan. Every tentacle attaches DIRECTLY to the compact underside of the body, all eight roots adjacent along the lower rim of the body. Absolutely no tentacle forks out of another tentacle, no shared long stems, no connected webbing beyond the compact body. Deep transparent negative-space valleys between ALL neighboring tentacles must reach almost to the body's underside; each tentacle is a distinct free shaft for at least 80 percent of its length. Keep the two lowest central tentacles JUST AS LONG AND THICK as every other arm. They extend down then curl gently outward. Outer arms spread gracefully; uppermost pair has a restrained upward tip curl. All eight have equal medium-short rounded tapering lengths, adorable and compact, not long noodles. This must remain one organic continuous body silhouette at all roots. Match original cyan fill, subtle deep aqua underside, cream rounded tip glints, and lavender head. DO NOT draw eyes, face, letters, labels, diagrams, background, shadows, ground or extra creatures. One centered sprite on real transparent alpha canvas, generous margins. Make the separate eight arm roots unambiguous; do not repeat the reference's branching lower pair. Output a large clean pixel-art master, about1536x1024 canvas."
+    }
+  ],
+  "motion": {
+    "growthSeconds": 3,
+    "fourUpperArmUpwardScale": 0.65,
+    "transitionSeconds": 0.15,
+    "growthMilestones": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  }
+}

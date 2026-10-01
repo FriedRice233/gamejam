@@ -1,0 +1,42 @@
+Reference reef depth validation - 2026-09-30T08:46:13.5355690Z
+Scene: Assets/Scenes/Level 1.unity
+Edit Mode only; no player movement, physics simulation, or input injection.
+PASS: Depth presentation belongs to the reef world
+PASS: Gameplay camera is orthographic
+PASS: At least three independent, assigned depth layer roots: 8
+PASS: Depth renderers are assigned: 203
+PASS: Presentation adds no Collider2D components
+PASS: Original terrain retains all 67 colliders: 67
+PASS: Original world-anchored panorama exists
+PASS: Depth renderers are enabled in the gameplay view
+PASS: Actual character sprite exists and is enabled
+PASS: Character width at 720px screen height is at least 48px: 62.8
+PASS: Character sprites retain visible alpha and camera layer inclusion
+CAPTURE: ArtDirection/reference-reef-depth-v01/depth-spawn.png (1672 x 941)
+PASS: 01 Distant masonry - 22 percent travel parallax: speed=0.220; actual=(1.950, 0.585, 0.000); expected=(1.950, 0.585, 0.000)
+PASS: 01 Distant masonry - 22 percent travel has a finite positive scrolling speed
+PASS: 02 Sunken halls - 52 percent travel parallax: speed=0.520; actual=(1.200, 0.360, 0.000); expected=(1.200, 0.360, 0.000)
+PASS: 02 Sunken halls - 52 percent travel has a finite positive scrolling speed
+PASS: 03 Suspended water light - 88 percent travel parallax: speed=0.880; actual=(0.300, 0.090, 0.000); expected=(0.300, 0.090, 0.000)
+PASS: 03 Suspended water light - 88 percent travel has a finite positive scrolling speed
+PASS: 04 Close coral and kelp - 120 percent terrain travel parallax: speed=1.055; actual=(-0.137, -0.041, 0.000); expected=(-0.137, -0.041, 0.000)
+PASS: 04 Close coral and kelp - 120 percent terrain travel has a finite positive scrolling speed
+PASS: 05 Reef gardens - terrain anchored parallax: speed=1.000; actual=(0.000, 0.000, 0.000); expected=(0.000, 0.000, 0.000)
+PASS: 05 Reef gardens - terrain anchored has a finite positive scrolling speed
+PASS: 06 Independent deep water parallax: speed=0.120; actual=(2.200, 0.660, 0.000); expected=(2.200, 0.660, 0.000)
+PASS: 06 Independent deep water has a finite positive scrolling speed
+PASS: 07 Middle kelp and ledges - 78 percent travel parallax: speed=0.780; actual=(0.550, 0.165, 0.000); expected=(0.550, 0.165, 0.000)
+PASS: 07 Middle kelp and ledges - 78 percent travel has a finite positive scrolling speed
+PASS: 08 Close rock and coral - 118 percent travel parallax: speed=1.180; actual=(-0.450, -0.135, 0.000); expected=(-0.450, -0.135, 0.000)
+PASS: 08 Close rock and coral - 118 percent travel has a finite positive scrolling speed
+PASS: At least three distinct parallax speeds: 8
+PASS: Far scenery scrolls slower and foreground scrolls faster than terrain
+CAPTURE: ArtDirection/reference-reef-depth-v01/depth-offset.png (1672 x 941)
+PASS: Map overview disables all added depth renderers
+PASS: Returning to gameplay restores depth renderers
+PASS: Original panorama stays world anchored during parallax
+PASS: Terrain collider identities and count remain unchanged
+PASS: Terrain transforms and collision shapes remain unchanged
+PASS: Player position remains unchanged
+Restored camera transform, size, projection, viewport aspect, overview, layer positions and renderer states.
+RESULT: PASS

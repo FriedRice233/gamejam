@@ -8,27 +8,48 @@ public class RegrowthEnemy : MonoBehaviour
     public float slowedUntil;
     public RegrowthEnemy schoolLeader;
     public int schoolIndex;
-    int bossAttack;
-    Vector2 attackCenter;
-    SpriteRenderer visual;
-    public Collider2D BodyCollider { get; private set; }
-    Vector2 heading, committedDirection;
-    Vector2 swimVelocity;
-    RegrowthSwimFrames frames;
-    float animationTime,bodyHeight;
-    bool faceLeft;
-    float nextDecision, stateUntil, nextAttack;
-    bool dead;
-    Material crabMaterial;
+    [SerializeField] int bossAttack;
+    [SerializeField] Vector2 attackCenter;
+    [SerializeField] SpriteRenderer visual;
+    [SerializeField] Collider2D bodyCollider;
+    public Collider2D BodyCollider { get { return bodyCollider; } }
+    public RegrowthEnemyVisual EnemyVisual { get { return enemyVisual; } }
+    public Vector2 CommittedDirection { get { return committedDirection; } }
+    public Vector2 AttackCenter { get { return attackCenter; } }
+    public float StateTimeRemaining { get { return Mathf.Max(0,stateUntil-Time.time); } }
+    public bool IsHostile { get { return kind>=4; } }
+    public bool IsDefeated { get { return dead; } }
+    bool CanTargetPlayer { get { return IsHostile&&game.actor.position.y<game.deepBoundaryY; } }
+    [SerializeField] Vector2 heading, committedDirection;
+    [SerializeField] Vector2 swimVelocity;
+    [SerializeField] RegrowthSwimFrames frames;
+    [SerializeField] RegrowthEnemyVisual enemyVisual;
+    [SerializeField] float animationTime,bodyHeight;
+    [SerializeField] bool faceLeft;
+    [SerializeField] float nextDecision, stateUntil, nextAttack;
+    [SerializeField] bool dead;
+    [SerializeField] Material crabMaterial;
     public void Initialize(RegrowthGame owner,int type,Sprite sprite)
     {
         game=owner;kind=type;sizeTier=kind<4?4:9;
         health=maxHealth=kind<4?game.tuning.normalHealth:kind==6?game.tuning.bossHealth:game.tuning.eliteHealth;
+        RegrowthEnemyArt art=owner.enemyArt!=null&&type<owner.enemyArt.Length?owner.enemyArt[type]:null;
+        bool hasArt=art!=null&&art.IsComplete;
+        if(hasArt)sprite=art.poses[0];
         visual=gameObject.AddComponent<SpriteRenderer>();visual.sprite=sprite;visual.sortingLayerName="GameObjects";visual.sortingOrder=8;
-        BodyCollider=RegrowthContact.AddBody(visual);
-        float size=kind<4?1.3f:kind==6?5:3;
+        if(hasArt)
+        {
+            var capsule=gameObject.AddComponent<CapsuleCollider2D>();
+            capsule.size=Vector2.Scale(art.bodySize,sprite.bounds.size);
+            capsule.offset=Vector2.Scale(art.bodyOffset,sprite.bounds.size);
+            capsule.direction=capsule.size.x>capsule.size.y?CapsuleDirection2D.Horizontal:CapsuleDirection2D.Vertical;
+            capsule.isTrigger=true;bodyCollider=capsule;
+        }
+        else bodyCollider=RegrowthContact.AddBody(visual);
+        float size=hasArt?art.worldSize:kind<4?game.normalEnemyWorldSize:kind==6?5:3;
         transform.localScale=Vector3.one*(size/Mathf.Max(sprite.bounds.size.x,sprite.bounds.size.y));
         bodyHeight=sprite.bounds.size.y*transform.localScale.y;
+        if(hasArt&&kind==5)bodyHeight*=Mathf.Clamp(art.groundOffset,.05f,.5f)*2;
         if(kind==5)
         {
             var floor=Physics2D.Raycast(transform.position,Vector2.down,15,game.terrainLayers);
@@ -36,8 +57,11 @@ public class RegrowthEnemy : MonoBehaviour
         }
         if(owner.swimFrames!=null&&type<owner.swimFrames.Length)frames=owner.swimFrames[type];
         animationTime=Random.value*5;
-        if(game.fishPixelMaterial!=null){var pixels=gameObject.AddComponent<FishPixelStyle>();pixels.pixelMaterial=game.fishPixelMaterial;pixels.referenceBodyWidth=sprite.bounds.size.x;pixels.Refresh(true);}
-        visual.color=kind==1?new Color(1,.62f,.4f):kind==4?new Color(1,.65f,.8f):kind==5?new Color(.7f,.75f,1):Color.white;
+        // These are already authored pixel sprites; the preserved crab frames
+        // also keep their original palette rather than being tinted a second time.
+        if(!hasArt&&kind!=1&&game.fishPixelMaterial!=null){var pixels=gameObject.AddComponent<FishPixelStyle>();pixels.pixelMaterial=game.fishPixelMaterial;pixels.referenceBodyWidth=sprite.bounds.size.x;pixels.Refresh(true);}
+        visual.color=Color.white;
+        if(hasArt){enemyVisual=gameObject.AddComponent<RegrowthEnemyVisual>();enemyVisual.Initialize(this,art,visual);}
         heading=Random.insideUnitCircle.normalized;nextAttack=Time.time+2;
         if(kind==1&&game.fishPixelMaterial==null)
         {
@@ -56,15 +80,19 @@ public class RegrowthEnemy : MonoBehaviour
     void OnDestroy(){if(crabMaterial!=null)Destroy(crabMaterial);}
     void Update()
     {
-        if(game.Phase!=RegrowthPhase.Playing||Time.timeScale==0||dead)return;
+        if(game==null||game.actor==null||game.Phase!=RegrowthPhase.Playing||Time.timeScale==0||dead)return;
+        Vector2 before=transform.position;
         Vector2 delta=(Vector2)game.actor.position-(Vector2)transform.position;
         float distance=delta.magnitude;
+        // All shallow-water species are passive, including the crawling crab.
+        // Also clear any combat state retained across an editor domain reload.
+        if(!IsHostile&&state!="游弋")state="游弋";
         if(state=="巨蟹预警")
         {
             if(Time.time>=stateUntil)
             {
-                game.Flash(attackCenter,new Color(1,.35f,.15f),3,.3f);
-                if(Vector2.Distance(game.actor.position,attackCenter)<3)game.Damage(game.tuning.slowEliteDamage);
+                if(enemyVisual==null)game.Flash(attackCenter,new Color(1,.35f,.15f),3,.3f);
+                if(CanTargetPlayer&&Vector2.Distance(game.actor.position,attackCenter)<3)game.Damage(game.tuning.slowEliteDamage);
                 state="恢复";stateUntil=Time.time+1.3f;
             }
         }
@@ -74,8 +102,10 @@ public class RegrowthEnemy : MonoBehaviour
         {if(Time.time>=stateUntil){state="深渊巨口";stateUntil=Time.time+3;}}
         else if(state=="深渊巨口")
         {
-            if(distance<9&&distance>.1f)game.MoveActor(-delta.normalized*3.5f*Time.deltaTime);
-            if(RegrowthContact.Touching(BodyCollider,game.BodyCollider))game.Damage(game.tuning.bossDamage);
+            Vector2 mouth=enemyVisual!=null?enemyVisual.MouthWorldPosition:(Vector2)transform.position;
+            Vector2 towardMouth=mouth-(Vector2)game.actor.position;
+            if(CanTargetPlayer&&towardMouth.magnitude<9&&towardMouth.sqrMagnitude>.01f)game.MoveActor(towardMouth.normalized*3.5f*Time.deltaTime);
+            if(CanTargetPlayer&&RegrowthContact.Touching(BodyCollider,game.BodyCollider))game.Damage(game.tuning.bossDamage);
             if(Time.time>=stateUntil){state="恢复";stateUntil=Time.time+1;}
         }
         else if(state=="蓄力")
@@ -86,22 +116,23 @@ public class RegrowthEnemy : MonoBehaviour
         {
             if(!Move(committedDirection*(kind==6?7:12)*Time.deltaTime)){state="撞墙眩晕";stateUntil=Time.time+1.8f;game.Flash(transform.position,Color.yellow,1,.35f);}
             else if(Time.time>=stateUntil){state="恢复";stateUntil=Time.time+1;}
-            if(RegrowthContact.Touching(BodyCollider,game.BodyCollider))game.Damage(kind==6?game.tuning.bossDamage:game.tuning.chargeEliteDamage);
+            if(CanTargetPlayer&&RegrowthContact.Touching(BodyCollider,game.BodyCollider))game.Damage(kind==6?game.tuning.bossDamage:game.tuning.chargeEliteDamage);
         }
         else if(state=="撞墙眩晕"||state=="恢复") {if(Time.time>=stateUntil)state="游弋";}
         else
         {
-            bool detected=(kind==1||kind>=4)&&distance<(kind<4?5:12)&&!game.HiddenFrom(transform.position);
+            bool detected=CanTargetPlayer&&distance<12&&!game.HiddenFrom(transform.position);
             if(detected)
             {
                 heading=delta.normalized;
                 if(kind>=4&&Time.time>=nextAttack)
                 {
                     nextAttack=Time.time+(kind==6?3.5f:4);
-                    if(kind==5){attackCenter=transform.position;state="巨蟹预警";stateUntil=Time.time+1.2f;game.Flash(attackCenter,new Color(1,.6f,.15f),3,1.2f);}
-                    else if(kind==6&&bossAttack%3==0){bossAttack++;state="巨浪预警";stateUntil=Time.time+1.2f;game.Flash(transform.position,Color.cyan,3,1.2f);}
-                    else if(kind==6&&bossAttack%3==1){bossAttack++;state="巨口预警";stateUntil=Time.time+1.3f;game.Flash(transform.position,new Color(.7f,.2f,.9f),9,4.3f);}
-                    else{bossAttack++;committedDirection=heading;state="蓄力";stateUntil=Time.time+(kind==6?1.8f:.9f);game.Flash(transform.position,new Color(1,.3f,.35f),kind==6?2.5f:1.6f,kind==6?1.8f:.9f);}
+                    if(enemyVisual!=null)enemyVisual.FaceToward(heading);
+                    if(kind==5){attackCenter=transform.position;state="巨蟹预警";stateUntil=Time.time+1.2f;if(enemyVisual==null)game.Flash(attackCenter,new Color(1,.6f,.15f),3,1.2f);}
+                    else if(kind==6&&bossAttack%3==0){bossAttack++;state="巨浪预警";stateUntil=Time.time+1.2f;if(enemyVisual==null)game.Flash(transform.position,Color.cyan,3,1.2f);}
+                    else if(kind==6&&bossAttack%3==1){bossAttack++;state="巨口预警";stateUntil=Time.time+1.3f;if(enemyVisual==null)game.Flash(transform.position,new Color(.7f,.2f,.9f),9,4.3f);}
+                    else{bossAttack++;committedDirection=heading;state="蓄力";stateUntil=Time.time+(kind==6?1.8f:.9f);if(enemyVisual==null)game.Flash(transform.position,new Color(1,.3f,.35f),kind==6?2.5f:1.6f,kind==6?1.8f:.9f);}
                 }
             }
             else if(Time.time>=nextDecision){heading=kind==0||kind==3?new Vector2(Random.value<.5f?-1:1,0):Random.insideUnitCircle.normalized;nextDecision=Time.time+Random.Range(3f,6f);}
@@ -116,10 +147,12 @@ public class RegrowthEnemy : MonoBehaviour
                 Vector2 desired=heading*speed*(Time.time<slowedUntil?.35f:1);
                 swimVelocity=Vector2.MoveTowards(swimVelocity,desired,speed*3*Time.deltaTime);
                 if(!Move(swimVelocity*Time.deltaTime)){heading=-heading;swimVelocity=Vector2.zero;nextDecision=Time.time+.6f;}
-                if((kind==1||kind==4||kind==6)&&RegrowthContact.Touching(BodyCollider,game.BodyCollider))game.Damage(kind==6?game.tuning.bossDamage:kind==4?game.tuning.chargeEliteDamage:game.tuning.normalDamage);
+                if(CanTargetPlayer&&(kind==4||kind==6)&&RegrowthContact.Touching(BodyCollider,game.BodyCollider))game.Damage(kind==6?game.tuning.bossDamage:game.tuning.chargeEliteDamage);
             }
         }
-        Vector2 facingMotion=state=="冲锋"?committedDirection:swimVelocity;
+        Vector2 actualVelocity=Time.deltaTime>0?((Vector2)transform.position-before)/Time.deltaTime:Vector2.zero;
+        if(enemyVisual!=null){enemyVisual.TickVisual(Time.deltaTime,actualVelocity);return;}
+        Vector2 facingMotion=state=="冲锋"||state=="蓄力"?committedDirection:state=="游弋"?actualVelocity:Vector2.zero;
         if(Mathf.Abs(facingMotion.x)>.18f)faceLeft=facingMotion.x<0;
         if(frames!=null&&frames.right.Length>0)
         {
@@ -134,10 +167,20 @@ public class RegrowthEnemy : MonoBehaviour
     {
         if(kind==1||kind==5)return Crawl(step.x);
         float radius=kind==6?1.3f:kind>=4?.7f:.35f;
-        var hit=Physics2D.CircleCast(transform.position,radius,step.normalized,step.magnitude,game.terrainLayers);
+        RaycastHit2D hit;
+        var capsule=kind==6?bodyCollider as CapsuleCollider2D:null;
+        if(capsule!=null)
+        {
+            // Cover the whale's long torso and its offset in either facing.
+            // The old 1.3-radius sweep allowed its head to enter cavern walls.
+            Vector2 scale=new Vector2(Mathf.Abs(transform.lossyScale.x),Mathf.Abs(transform.lossyScale.y));
+            Vector2 size=Vector2.Scale(capsule.size+new Vector2(Mathf.Abs(capsule.offset.x)*2,Mathf.Abs(capsule.offset.y)*2),scale);
+            hit=Physics2D.CapsuleCast(transform.position,size,capsule.direction,0,step.normalized,step.magnitude,game.terrainLayers);
+        }
+        else hit=Physics2D.CircleCast(transform.position,radius,step.normalized,step.magnitude,game.terrainLayers);
         if(hit.collider!=null)return false;
         Vector2 target=(Vector2)transform.position+step;
-        if(!game.world.Contains(target)||(kind<4&&target.y<game.deepBoundaryY))return false;
+        if(!IsWithinHabitat(target))return false;
         transform.position=target;return true;
     }
     bool Crawl(float step)
@@ -148,15 +191,28 @@ public class RegrowthEnemy : MonoBehaviour
         // A crab turns at a ledge instead of swimming across a gap or chasing vertically.
         if(ground.collider==null||ground.normal.y<.65f)return false;
         Vector2 target=new Vector2(ahead.x,ground.point.y+bodyHeight*.5f+.035f);
-        if(!game.world.Contains(target)||(kind==1&&target.y<game.deepBoundaryY)||Mathf.Abs(target.y-pos.y)>.35f)return false;
+        if(!IsWithinHabitat(target)||Mathf.Abs(target.y-pos.y)>.35f)return false;
         if(Physics2D.CircleCast(pos,.18f,(target-pos).normalized,Vector2.Distance(pos,target),game.terrainLayers).collider!=null)return false;
         transform.position=target;return true;
     }
+    public bool IsWithinHabitat(Vector2 point)
+    {
+        if(game==null||!game.world.Contains(point))return false;
+        if(IsHostile?point.y>=game.deepBoundaryY:point.y<game.deepBoundaryY)return false;
+        // Keep the whale encounter in its authored bottom-left cavern even
+        // during a chase or a committed charge. Terrain still resolves first.
+        if(kind==6)
+        {
+            Vector2 fromHome=point-game.bossPosition;
+            if(Mathf.Abs(fromHome.x)>9||Mathf.Abs(fromHome.y)>6)return false;
+        }
+        return true;
+    }
     public void Push(Vector2 step){Move(step);}
-    public void Hit(int damage,Vector2 push,bool slow)
+    public void Hit(int damage,Vector2 push,bool slow,bool showRing=true)
     {
         if(dead)return;health-=damage;Push(push);if(slow)slowedUntil=Time.time+2;
-        game.Flash(transform.position,new Color(1,.6f,.4f),.6f,.18f);
+        if(showRing)game.Flash(transform.position,new Color(1,.6f,.4f),.6f,.18f);
         if(health<=0)Defeat(false);
     }
     public void Defeat(bool eaten){if(dead)return;dead=true;game.EnemyDefeated(this,eaten);Destroy(gameObject);}
@@ -175,6 +231,14 @@ public class RegrowthEnemy : MonoBehaviour
 public class RegrowthBubble : MonoBehaviour
 {
     RegrowthGame game;Vector2 direction;float expires;CircleCollider2D bodyCollider;
-    public void Initialize(RegrowthGame owner,Vector2 move){game=owner;direction=move;expires=Time.time+5;gameObject.AddComponent<RegrowthEffect>().Initialize(new Color(.8f,.4f,1),.38f,5);bodyCollider=gameObject.AddComponent<CircleCollider2D>();bodyCollider.radius=.38f;bodyCollider.isTrigger=true;}
-    void Update(){if(Time.timeScale==0)return;transform.position+=(Vector3)(direction*6*Time.deltaTime);if(RegrowthContact.Touching(bodyCollider,game.BodyCollider)){game.Damage(game.tuning.bossDamage);Destroy(gameObject);}else if(Time.time>expires||Physics2D.OverlapCircle(transform.position,.3f,game.terrainLayers)!=null)Destroy(gameObject);}
+    public void Initialize(RegrowthGame owner,Vector2 move){game=owner;direction=move;expires=Time.time+5;gameObject.AddComponent<RegrowthEffect>().Initialize(new Color(.3f,.9f,1),.38f,5);bodyCollider=gameObject.AddComponent<CircleCollider2D>();bodyCollider.radius=.38f;bodyCollider.isTrigger=true;}
+    void Update()
+    {
+        if(Time.timeScale==0||game==null||game.Phase!=RegrowthPhase.Playing)return;
+        transform.position+=(Vector3)(direction*6*Time.deltaTime);
+        // A lingering wave must not turn the shallow feeding area into combat.
+        if(transform.position.y>=game.deepBoundaryY||!game.world.Contains(transform.position)) {Destroy(gameObject);return;}
+        if(game.actor.position.y<game.deepBoundaryY&&RegrowthContact.Touching(bodyCollider,game.BodyCollider)) {game.Damage(game.tuning.bossDamage);Destroy(gameObject);}
+        else if(Time.time>expires||Physics2D.OverlapCircle(transform.position,.3f,game.terrainLayers)!=null)Destroy(gameObject);
+    }
 }

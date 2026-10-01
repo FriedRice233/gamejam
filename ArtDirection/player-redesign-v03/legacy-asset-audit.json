@@ -1,0 +1,251 @@
+{
+  "createdUtc": "2026-10-01T01:52:02.6936405Z",
+  "phase": "Before V3 installation; no assets deleted",
+  "safeDeletionAfterSceneReassignment": [
+    {
+      "relativePath": "Assets/Graphics/Player/RegrowthHeroV1",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Graphics\\Player\\RegrowthHeroV1",
+      "directory": true
+    },
+    {
+      "relativePath": "Assets/Graphics/Player/RegrowthHeroV1.meta",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Graphics\\Player\\RegrowthHeroV1.meta",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Graphics/Player/RegrowthHeroV2",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Graphics\\Player\\RegrowthHeroV2",
+      "directory": true
+    },
+    {
+      "relativePath": "Assets/Graphics/Player/RegrowthHeroV2.meta",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Graphics\\Player\\RegrowthHeroV2.meta",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Regrowth/PlayerArtV1.asset",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Regrowth\\PlayerArtV1.asset",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Regrowth/PlayerArtV1.asset.meta",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Regrowth\\PlayerArtV1.asset.meta",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Regrowth/PlayerArtV1.mat",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Regrowth\\PlayerArtV1.mat",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Regrowth/PlayerArtV1.mat.meta",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Regrowth\\PlayerArtV1.mat.meta",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Regrowth/PlayerArtV2.asset",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Regrowth\\PlayerArtV2.asset",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Regrowth/PlayerArtV2.asset.meta",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Regrowth\\PlayerArtV2.asset.meta",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Regrowth/PlayerArtV2.mat",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Regrowth\\PlayerArtV2.mat",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Regrowth/PlayerArtV2.mat.meta",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Regrowth\\PlayerArtV2.mat.meta",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Regrowth/OctopusBody.asset",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Regrowth\\OctopusBody.asset",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Regrowth/OctopusBody.asset.meta",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Regrowth\\OctopusBody.asset.meta",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Graphics/Split/章鱼.png",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Graphics\\Split\\章鱼.png",
+      "directory": false
+    },
+    {
+      "relativePath": "Assets/Graphics/Split/章鱼.png.meta",
+      "absolutePath": "D:\\gamejam-main\\Assets\\Graphics\\Split\\章鱼.png.meta",
+      "directory": false
+    },
+    {
+      "relativePath": "ArtDirection/player-redesign-v01",
+      "absolutePath": "D:\\gamejam-main\\ArtDirection\\player-redesign-v01",
+      "directory": true
+    },
+    {
+      "relativePath": "ArtDirection/player-redesign-v02",
+      "absolutePath": "D:\\gamejam-main\\ArtDirection\\player-redesign-v02",
+      "directory": true
+    }
+  ],
+  "guids": [
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV1/body-bite.png",
+      "guid": "7044d7ac82c53434caab5fc8bd6f26e1"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV1/body-blink.png",
+      "guid": "37d63eda50f9ca249bfd94ff4a98e729"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV1/body-dash.png",
+      "guid": "e9ba147ca2caccb4d851b273950c172d"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV1/body-dead.png",
+      "guid": "216c5dcadb0161b4586de347a6e4e722"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV1/body-hurt.png",
+      "guid": "af5f181b2f0574c47b9efaecc44d54ed"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV1/body-idle.png",
+      "guid": "9e4ae6f8e2dbf3e46a09b2115f86c351"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV1/tentacle-0.png",
+      "guid": "114e5606e45ace240ba32f400499b982"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV1/tentacle-1.png",
+      "guid": "a2a658402162d4347a811ade601618b6"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV1/tentacle-2.png",
+      "guid": "f4acb06bb8b36cd47a327dbf08010840"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV1/tentacle-3.png",
+      "guid": "6c305d94220818b45ab5b07291c798ca"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV2/body-bite.png",
+      "guid": "f0e6421cdf3cbfc4ab76b0deccb2bb40"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV2/body-blink.png",
+      "guid": "2be340fd53c5dc44fb7738c2d30b3116"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV2/body-dash.png",
+      "guid": "424c38af9a549d54ab381f00cb9c0adb"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV2/body-dead.png",
+      "guid": "e1260ba933ee1f149a1cb030af304cf6"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV2/body-hurt.png",
+      "guid": "963eaa9af17bc4841a5be22a5d22f735"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV2/body-idle.png",
+      "guid": "cc82264d19d28df48bc93dca163d9259"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV2/tentacle-0.png",
+      "guid": "b806f0840698c464498c1e651ca94162"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV2/tentacle-1.png",
+      "guid": "b1f98d457f323d84cb8060eeaa60a064"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV2/tentacle-2.png",
+      "guid": "e100df1427d91614988f23c707b05501"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV2/tentacle-3.png",
+      "guid": "757d0ba4a6ac5d049ac0c11f7f5e0b9e"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV1",
+      "guid": "ac21c65dbd08b6244bd924f18cfcb79c"
+    },
+    {
+      "asset": "Assets/Graphics/Player/RegrowthHeroV2",
+      "guid": "9b2619e189049294c83d42f0aa4e000c"
+    },
+    {
+      "asset": "Assets/Regrowth/PlayerArtV1.asset",
+      "guid": "f3010aef23d3a2c4a826beb6c2a58092"
+    },
+    {
+      "asset": "Assets/Regrowth/PlayerArtV1.mat",
+      "guid": "a292a795916f81942a39ac31cab4db2f"
+    },
+    {
+      "asset": "Assets/Regrowth/PlayerArtV2.asset",
+      "guid": "ad0d6511caebc2645970da310e954bb5"
+    },
+    {
+      "asset": "Assets/Regrowth/PlayerArtV2.mat",
+      "guid": "95c2bfbb2f8bd54429c2c6bbe15808b9"
+    },
+    {
+      "asset": "Assets/Regrowth/OctopusBody.asset",
+      "guid": "ae8bec9caae9eeb46a98ed4a8a4859a3"
+    },
+    {
+      "asset": "Assets/Graphics/Split/章鱼.png",
+      "guid": "76615717b1e55864a95e52e8b55ea7a1"
+    }
+  ],
+  "references": [
+    "Assets\\Scenes\\Level.unity:45131:  bodySprite: {fileID: 21300000, guid: cc82264d19d28df48bc93dca163d9259, type: 3}",
+    "Assets\\Scenes\\Level.unity:45132:  playerArt: {fileID: 11400000, guid: ad0d6511caebc2645970da310e954bb5, type: 2}",
+    "Assets\\Scenes\\Level.unity:52713:  - {fileID: 2100000, guid: 95c2bfbb2f8bd54429c2c6bbe15808b9, type: 2}",
+    "Assets\\Scenes\\Level.unity:52734:  m_Sprite: {fileID: 21300000, guid: cc82264d19d28df48bc93dca163d9259, type: 3}",
+    "Assets\\Regrowth\\OctopusBody.asset:30:    texture: {fileID: 2800000, guid: 76615717b1e55864a95e52e8b55ea7a1, type: 3}",
+    "Assets\\Regrowth\\OctopusBody.asset:121:    texture: {fileID: 2800000, guid: 76615717b1e55864a95e52e8b55ea7a1, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV1.asset:15:  bodyIdle: {fileID: 21300000, guid: 9e4ae6f8e2dbf3e46a09b2115f86c351, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV1.asset:16:  bodyBlink: {fileID: 21300000, guid: 37d63eda50f9ca249bfd94ff4a98e729, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV1.asset:17:  bodyBite: {fileID: 21300000, guid: 7044d7ac82c53434caab5fc8bd6f26e1, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV1.asset:18:  bodyHurt: {fileID: 21300000, guid: af5f181b2f0574c47b9efaecc44d54ed, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV1.asset:19:  bodyDash: {fileID: 21300000, guid: e9ba147ca2caccb4d851b273950c172d, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV1.asset:20:  bodyDead: {fileID: 21300000, guid: 216c5dcadb0161b4586de347a6e4e722, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV1.asset:22:  - {fileID: 21300000, guid: 114e5606e45ace240ba32f400499b982, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV1.asset:23:  - {fileID: 21300000, guid: a2a658402162d4347a811ade601618b6, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV1.asset:24:  - {fileID: 21300000, guid: f4acb06bb8b36cd47a327dbf08010840, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV1.asset:25:  - {fileID: 21300000, guid: 6c305d94220818b45ab5b07291c798ca, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV2.asset:15:  bodyIdle: {fileID: 21300000, guid: cc82264d19d28df48bc93dca163d9259, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV2.asset:16:  bodyBlink: {fileID: 21300000, guid: 2be340fd53c5dc44fb7738c2d30b3116, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV2.asset:17:  bodyBite: {fileID: 21300000, guid: f0e6421cdf3cbfc4ab76b0deccb2bb40, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV2.asset:18:  bodyHurt: {fileID: 21300000, guid: 963eaa9af17bc4841a5be22a5d22f735, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV2.asset:19:  bodyDash: {fileID: 21300000, guid: 424c38af9a549d54ab381f00cb9c0adb, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV2.asset:20:  bodyDead: {fileID: 21300000, guid: e1260ba933ee1f149a1cb030af304cf6, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV2.asset:22:  - {fileID: 21300000, guid: b806f0840698c464498c1e651ca94162, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV2.asset:23:  - {fileID: 21300000, guid: b1f98d457f323d84cb8060eeaa60a064, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV2.asset:24:  - {fileID: 21300000, guid: e100df1427d91614988f23c707b05501, type: 3}",
+    "Assets\\Regrowth\\PlayerArtV2.asset:25:  - {fileID: 21300000, guid: 757d0ba4a6ac5d049ac0c11f7f5e0b9e, type: 3}"
+  ],
+  "externalReferencesRequiringReplacement": [
+    "Assets\\Scenes\\Level.unity:45131:  bodySprite: {fileID: 21300000, guid: cc82264d19d28df48bc93dca163d9259, type: 3}",
+    "Assets\\Scenes\\Level.unity:45132:  playerArt: {fileID: 11400000, guid: ad0d6511caebc2645970da310e954bb5, type: 2}",
+    "Assets\\Scenes\\Level.unity:52713:  - {fileID: 2100000, guid: 95c2bfbb2f8bd54429c2c6bbe15808b9, type: 2}",
+    "Assets\\Scenes\\Level.unity:52734:  m_Sprite: {fileID: 21300000, guid: cc82264d19d28df48bc93dca163d9259, type: 3}"
+  ],
+  "notes": [
+    "Level.unity V2 art, material, and body references must be updated before deleting.",
+    "Three historical editor builders and explanatory document migrated to V3.",
+    "Preserve Graphics/Player parent and all V3 assets.",
+    "Preserve Melvin and other legacy fish assets because reference scenes and enemies still use them.",
+    "V1 and V2 ArtDirection directories are isolated historical art; deletion does not break external file paths."
+  ]
+}

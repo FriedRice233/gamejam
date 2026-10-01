@@ -1,0 +1,37 @@
+本轮选定角色替换：Melvin、Phillip、Crab
+
+更新：后续 v03 已按新的红壳黄腹参考图替换螃蟹，并在第一关开场放入两条 Phillip 和两只螃蟹。
+最新状态与运行截图请查看 ../selected-sprites-v03/使用说明.txt 和 gameplay.png。
+以下保留 v02 当时的交付说明；螃蟹未入关卡的状态已在 v03 解决。
+
+已接入
+Melvin：36 帧透明图集，六个方向；更新 6 个游动片段、6 个咬合片段。新图为完整身体，关闭旧尾巴的渲染，保留两个 Animator 及游戏脚本引用。
+Phillip：30 帧透明图集，六个方向；保留原有动画与预制件引用。
+两条鱼均保留原图集 GUID 和子精灵 fileID；根据轮廓重新切片、设置中心点及像素比例，避免等分网格裁断鱼鳍。
+
+新增素材
+Crab：30 帧透明图集、6 个预览动画、Assets/Prefabs/Crab Art Preview.prefab。
+尚未指定它替换哪条现有鱼，因此当前仅为独立美术预制件，未加入关卡，也未绑定新的移动、碰撞或攻击逻辑。其他鱼保持原样。
+
+查看输出
+Unity 菜单 Tools > Codex > Preview Selected Fish Art 可查看三个角色、切换六组方向和暂停逐帧查看。
+Assets/Graphics/Whole 中的 Melvin Orange、Phillip、Crab 是已导入并切片的游戏素材。
+本目录的 Melvin.png、Phillip.png、Crab.png 是生成原图。
+unity-game-check.png 是 Level 1 中替换后 Melvin 的运行截图。
+unity-art-preview.png 是 Unity 实际导入精灵的并列预览截图。
+
+回退
+原素材和此次修改的动画、预制件保存在 originals 子目录。
+退出播放后，Unity 菜单 Tools > Codex > Restore Original Selected Fish Art 可恢复 Melvin 和 Phillip 的原图、原切片、原动画和原预制件。
+恢复会使用本轮替换前的备份；如之后手工修改了这些资产，请先保存后续修改。
+Crab 新增素材不影响其他角色，回退时保留。
+
+验证
+安装时检查 66 个原有精灵的 GUID/fileID 均保留。
+24 个选定动画片段、107 个精灵关键帧均有有效引用。
+Level 1 已运行检查，Melvin 显示为新造型，检查期间未记录运行错误。
+这属于美术接入验证，不等于完整关卡与玩法回归测试。
+
+生成方式
+使用内置 image_gen 生成，提示词分别保存在 melvin-prompt.txt、phillip-prompt.txt、crab-prompt.txt、crab-cleanup-prompt.txt。
+PNG 图像未通过脚本重绘；脚本仅分析轮廓和修改 Unity 切片、动画引用。

@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7bf925c50c586540a9e79dd254fe542, type: 3}
+  m_Name: Whale
+  m_EditorClassIdentifier: 
+  poses:
+  - {fileID: 21300000, guid: f3f22a33f6e76934987c9fdc8bc8f527, type: 3}
+  - {fileID: 21300000, guid: b4860f68f6064cd4887c2848963a36df, type: 3}
+  - {fileID: 21300000, guid: beeb2e472a869c847b3a229cda47e0a6, type: 3}
+  - {fileID: 21300000, guid: f3627bd4a47e1d145ac8d71e4b5320d9, type: 3}
+  worldSize: 7.5
+  facesLeft: 1
+  nativeWidth: 192
+  material: {fileID: 2100000, guid: a3811c5da33ee6845be93295f1971134, type: 2}
+  bodySize: {x: 0.62, y: 0.52}
+  bodyOffset: {x: -0.08, y: 0}
+  mouthOffset: {x: -0.34, y: 0}
+  groundOffset: 0.5

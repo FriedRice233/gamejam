@@ -1,0 +1,4 @@
+120 PNG frames, 900x400, 30 FPS, 4 seconds.
+Frames: frames/frame-%04d.png
+Four, six and eight arms use the actual runtime motion integrator.
+0-1.1s swim up; 1.1-2.2s swim down; 2.2-4s coast and settle.

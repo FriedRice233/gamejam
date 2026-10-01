@@ -1,0 +1,11 @@
+RESULT: PASS
+Ordinary monsters: four passive shallow-water species; ordinary damage=0; deep ordinary population=0.
+Detached-arm sweep damage=1, as specified by the revised skill document.
+Deep boundary Y=-18
+Validated shallow-water spawn points=1030
+Charger=(21.500, -26.500); giant crab=(60.000, -34.562)
+Whale boss bottom-left cavern=(-8.000, -35.500)
+Whale full sprite bounds clear of terrain; center clearance >= 3 world units.
+Player route checked with swept radius 0.45 and grid step 0.5; reachable water cells=11232
+Reachable local maneuver cells=388; patrol/chase/charge bounded to 9 horizontal and 6 vertical units from home.
+Original terrain, passages, six monster art assets and camera setup preserved.

@@ -1,0 +1,41 @@
+章鱼再生 MVP v0.6：怪物素材安装记录
+日期：2026-10-01
+项目：D:/gamejam-main
+场景：Assets/Scenes/Level.unity
+
+按已确认的两张设计图制作六类怪物，普通橙色螃蟹复用现有造型和双向动画。阵容为四种普通怪、两种精英、一种鲸鱼Boss。
+生成工具：内置 image_gen，透明背景；六次生成，一种怪物一张四姿态源图。完整提示词保存在 production-prompts.json；原始输出保存在 generated/。
+Unity导入器按身体锚点对齐四姿态，以同一裁切范围和缩放转换为运行精灵。使用硬像素边缘、透明背景、Point过滤、无压缩、无mipmap；不随动画帧改变根节点缩放或碰撞盒尺寸。
+
+运行素材：Assets/Graphics/RegrowthMonsters/<种类>/<种类>-0.png 至 -3.png，共24张。
+配置：Assets/Regrowth/MonsterArt/<种类>.asset。
+种类 / 单帧画布 / 世界画布最大边：
+Needlefish 尖嘴鱼 / 64×32 / 2.1
+Starfish 海星 / 40×40 / 2.1
+Seahorse 海马 / 32×48 / 2.1
+Charger 冲锋鱼 / 96×64 / 4.0
+DeepCrab 深水巨蟹 / 112×80 / 4.2
+Whale 鲸鱼 / 192×96 / 7.5
+普通蟹：IntegratedFish3.asset + Swim3.asset，源纹理 Whole/Pakora.png，普通怪体型参数2.1。
+以上世界尺寸包含透明留白，实际可见轮廓略小；已参照当前主角的可见轮廓确认普通怪、精英、Boss的大小关系。
+
+动作与表现：
+普通怪使用四帧游动或漂浮循环，蟹使用既有双向动画。
+冲锋鱼使用游动、蓄力、冲刺、眩晕姿态，冲锋方向预警与已锁定攻击方向一致。
+深水巨蟹使用待机、抬钳、重击、收招姿态，地面预警对应攻击范围，脚部高度与地面贴合。
+鲸鱼使用待机、蓄力、张口、冲锋姿态；环形波浪预警保留躲避缺口，吸引中心对应嘴部。
+转向带水平移动阈值，减少静止或低速时反复翻面；暂停或菜单状态冻结动画。
+
+检查结果：
+import-validation.txt：导入检查通过，24张图片透明边缘、固定尺寸、锚点、四个不同姿态及场景引用正确。
+runtime-validation.txt：310项检查，0失败。覆盖阵容、贴图、材质、实际GPU渲染像素、转向、姿态、缩放、碰撞尺寸及暂停恢复。
+发现并修复普通怪切帧时白色矩形问题：不再每帧清空精灵纹理属性。
+gameplay-capture.txt：实际Level关卡相机截图位置；截图不移动怪物、不推进模拟。
+已目视检查出生点、冲锋鱼、巨蟹、鲸鱼的实际关卡显示和所在空间。
+此记录验证素材接入及呈现，不代表已进行完整通关或所有战斗平衡测试。
+
+交付预览：
+installed-roster.png：Unity运行时实际七类怪物，按普通/精英/Boss三行排列，保留体型比例。
+installed-poses.png：全部新素材四姿态预览。
+installed-telegraphs.png：实际运行时攻击预警预览。
+gameplay-spawn.png / gameplay-charger.png / gameplay-crab.png / gameplay-whale.png：实际关卡截图；gameplay-crab为深水巨蟹。

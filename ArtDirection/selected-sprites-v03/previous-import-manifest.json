@@ -1,0 +1,892 @@
+{
+  "atlases": [
+    {
+      "frames": [
+        {
+          "pivotY": 0.5,
+          "y": 1073,
+          "x": 22,
+          "height": 117,
+          "name": "Melvin Orange_0",
+          "pivotX": 0.5,
+          "width": 172
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1073,
+          "x": 233,
+          "height": 117,
+          "name": "Melvin Orange_1",
+          "pivotX": 0.5,
+          "width": 169
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1073,
+          "x": 445,
+          "height": 117,
+          "name": "Melvin Orange_2",
+          "pivotX": 0.5,
+          "width": 169
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1073,
+          "x": 653,
+          "height": 118,
+          "name": "Melvin Orange_3",
+          "pivotX": 0.5,
+          "width": 168
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1073,
+          "x": 859,
+          "height": 117,
+          "name": "Melvin Orange_4",
+          "pivotX": 0.5,
+          "width": 168
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1073,
+          "x": 1067,
+          "height": 118,
+          "name": "Melvin Orange_5",
+          "pivotX": 0.5,
+          "width": 170
+        },
+        {
+          "pivotY": 0.5,
+          "y": 880,
+          "x": 44,
+          "height": 117,
+          "name": "Melvin Orange_6",
+          "pivotX": 0.5,
+          "width": 167
+        },
+        {
+          "pivotY": 0.5,
+          "y": 880,
+          "x": 248,
+          "height": 117,
+          "name": "Melvin Orange_7",
+          "pivotX": 0.5,
+          "width": 169
+        },
+        {
+          "pivotY": 0.5,
+          "y": 879,
+          "x": 453,
+          "height": 118,
+          "name": "Melvin Orange_8",
+          "pivotX": 0.5,
+          "width": 170
+        },
+        {
+          "pivotY": 0.5,
+          "y": 880,
+          "x": 661,
+          "height": 117,
+          "name": "Melvin Orange_9",
+          "pivotX": 0.5,
+          "width": 167
+        },
+        {
+          "pivotY": 0.5,
+          "y": 880,
+          "x": 868,
+          "height": 118,
+          "name": "Melvin Orange_10",
+          "pivotX": 0.5,
+          "width": 166
+        },
+        {
+          "pivotY": 0.5,
+          "y": 880,
+          "x": 1074,
+          "height": 117,
+          "name": "Melvin Orange_11",
+          "pivotX": 0.5,
+          "width": 160
+        },
+        {
+          "pivotY": 0.5,
+          "y": 678,
+          "x": 29,
+          "height": 122,
+          "name": "Melvin Orange_12",
+          "pivotX": 0.5,
+          "width": 172
+        },
+        {
+          "pivotY": 0.5,
+          "y": 678,
+          "x": 239,
+          "height": 126,
+          "name": "Melvin Orange_13",
+          "pivotX": 0.5,
+          "width": 168
+        },
+        {
+          "pivotY": 0.5,
+          "y": 680,
+          "x": 445,
+          "height": 123,
+          "name": "Melvin Orange_14",
+          "pivotX": 0.5,
+          "width": 168
+        },
+        {
+          "pivotY": 0.5,
+          "y": 679,
+          "x": 653,
+          "height": 121,
+          "name": "Melvin Orange_15",
+          "pivotX": 0.5,
+          "width": 173
+        },
+        {
+          "pivotY": 0.5,
+          "y": 679,
+          "x": 860,
+          "height": 123,
+          "name": "Melvin Orange_16",
+          "pivotX": 0.5,
+          "width": 170
+        },
+        {
+          "pivotY": 0.5,
+          "y": 680,
+          "x": 1073,
+          "height": 123,
+          "name": "Melvin Orange_17",
+          "pivotX": 0.5,
+          "width": 160
+        },
+        {
+          "pivotY": 0.5,
+          "y": 478,
+          "x": 38,
+          "height": 121,
+          "name": "Melvin Orange_18",
+          "pivotX": 0.5,
+          "width": 169
+        },
+        {
+          "pivotY": 0.5,
+          "y": 476,
+          "x": 247,
+          "height": 123,
+          "name": "Melvin Orange_19",
+          "pivotX": 0.5,
+          "width": 169
+        },
+        {
+          "pivotY": 0.5,
+          "y": 478,
+          "x": 451,
+          "height": 122,
+          "name": "Melvin Orange_20",
+          "pivotX": 0.5,
+          "width": 168
+        },
+        {
+          "pivotY": 0.5,
+          "y": 478,
+          "x": 661,
+          "height": 122,
+          "name": "Melvin Orange_21",
+          "pivotX": 0.5,
+          "width": 165
+        },
+        {
+          "pivotY": 0.5,
+          "y": 476,
+          "x": 869,
+          "height": 122,
+          "name": "Melvin Orange_22",
+          "pivotX": 0.5,
+          "width": 166
+        },
+        {
+          "pivotY": 0.5,
+          "y": 477,
+          "x": 1072,
+          "height": 122,
+          "name": "Melvin Orange_23",
+          "pivotX": 0.5,
+          "width": 163
+        },
+        {
+          "pivotY": 0.5,
+          "y": 279,
+          "x": 30,
+          "height": 114,
+          "name": "Melvin Orange_24",
+          "pivotX": 0.5,
+          "width": 172
+        },
+        {
+          "pivotY": 0.5,
+          "y": 281,
+          "x": 241,
+          "height": 110,
+          "name": "Melvin Orange_25",
+          "pivotX": 0.5,
+          "width": 168
+        },
+        {
+          "pivotY": 0.5,
+          "y": 279,
+          "x": 446,
+          "height": 113,
+          "name": "Melvin Orange_26",
+          "pivotX": 0.5,
+          "width": 168
+        },
+        {
+          "pivotY": 0.5,
+          "y": 278,
+          "x": 654,
+          "height": 114,
+          "name": "Melvin Orange_27",
+          "pivotX": 0.5,
+          "width": 173
+        },
+        {
+          "pivotY": 0.5,
+          "y": 281,
+          "x": 865,
+          "height": 110,
+          "name": "Melvin Orange_28",
+          "pivotX": 0.5,
+          "width": 167
+        },
+        {
+          "pivotY": 0.5,
+          "y": 278,
+          "x": 1072,
+          "height": 113,
+          "name": "Melvin Orange_29",
+          "pivotX": 0.5,
+          "width": 167
+        },
+        {
+          "pivotY": 0.5,
+          "y": 76,
+          "x": 38,
+          "height": 115,
+          "name": "Melvin Orange_30",
+          "pivotX": 0.5,
+          "width": 169
+        },
+        {
+          "pivotY": 0.5,
+          "y": 76,
+          "x": 246,
+          "height": 116,
+          "name": "Melvin Orange_31",
+          "pivotX": 0.5,
+          "width": 168
+        },
+        {
+          "pivotY": 0.5,
+          "y": 77,
+          "x": 451,
+          "height": 115,
+          "name": "Melvin Orange_32",
+          "pivotX": 0.5,
+          "width": 169
+        },
+        {
+          "pivotY": 0.5,
+          "y": 77,
+          "x": 660,
+          "height": 115,
+          "name": "Melvin Orange_33",
+          "pivotX": 0.5,
+          "width": 171
+        },
+        {
+          "pivotY": 0.5,
+          "y": 77,
+          "x": 868,
+          "height": 115,
+          "name": "Melvin Orange_34",
+          "pivotX": 0.5,
+          "width": 171
+        },
+        {
+          "pivotY": 0.5,
+          "y": 77,
+          "x": 1068,
+          "height": 115,
+          "name": "Melvin Orange_35",
+          "pivotX": 0.5,
+          "width": 168
+        }
+      ],
+      "source": "ArtDirection/selected-sprites-v02/Melvin.png",
+      "destination": "Assets/Graphics/Whole/Melvin Orange.png",
+      "pixelsPerUnit": 89.62249495106417,
+      "name": "Melvin"
+    },
+    {
+      "frames": [
+        {
+          "pivotY": 0.5,
+          "y": 1159,
+          "x": 26,
+          "height": 150,
+          "name": "Phillip_0",
+          "pivotX": 0.5,
+          "width": 196
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1158,
+          "x": 256,
+          "height": 149,
+          "name": "Phillip_1",
+          "pivotX": 0.5,
+          "width": 196
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1156,
+          "x": 479,
+          "height": 153,
+          "name": "Phillip_2",
+          "pivotX": 0.5,
+          "width": 197
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1156,
+          "x": 706,
+          "height": 153,
+          "name": "Phillip_3",
+          "pivotX": 0.5,
+          "width": 195
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1160,
+          "x": 926,
+          "height": 147,
+          "name": "Phillip_4",
+          "pivotX": 0.5,
+          "width": 202
+        },
+        {
+          "pivotY": 0.5,
+          "y": 957,
+          "x": 32,
+          "height": 144,
+          "name": "Phillip_5",
+          "pivotX": 0.5,
+          "width": 202
+        },
+        {
+          "pivotY": 0.5,
+          "y": 954,
+          "x": 258,
+          "height": 150,
+          "name": "Phillip_6",
+          "pivotX": 0.5,
+          "width": 203
+        },
+        {
+          "pivotY": 0.5,
+          "y": 950,
+          "x": 483,
+          "height": 154,
+          "name": "Phillip_7",
+          "pivotX": 0.5,
+          "width": 205
+        },
+        {
+          "pivotY": 0.5,
+          "y": 950,
+          "x": 706,
+          "height": 154,
+          "name": "Phillip_8",
+          "pivotX": 0.5,
+          "width": 201
+        },
+        {
+          "pivotY": 0.5,
+          "y": 952,
+          "x": 937,
+          "height": 149,
+          "name": "Phillip_9",
+          "pivotX": 0.5,
+          "width": 196
+        },
+        {
+          "pivotY": 0.5,
+          "y": 741,
+          "x": 26,
+          "height": 155,
+          "name": "Phillip_10",
+          "pivotX": 0.5,
+          "width": 197
+        },
+        {
+          "pivotY": 0.5,
+          "y": 741,
+          "x": 263,
+          "height": 152,
+          "name": "Phillip_11",
+          "pivotX": 0.5,
+          "width": 192
+        },
+        {
+          "pivotY": 0.5,
+          "y": 741,
+          "x": 478,
+          "height": 157,
+          "name": "Phillip_12",
+          "pivotX": 0.5,
+          "width": 198
+        },
+        {
+          "pivotY": 0.5,
+          "y": 741,
+          "x": 706,
+          "height": 158,
+          "name": "Phillip_13",
+          "pivotX": 0.5,
+          "width": 198
+        },
+        {
+          "pivotY": 0.5,
+          "y": 741,
+          "x": 932,
+          "height": 157,
+          "name": "Phillip_14",
+          "pivotX": 0.5,
+          "width": 198
+        },
+        {
+          "pivotY": 0.5,
+          "y": 523,
+          "x": 35,
+          "height": 155,
+          "name": "Phillip_15",
+          "pivotX": 0.5,
+          "width": 198
+        },
+        {
+          "pivotY": 0.5,
+          "y": 520,
+          "x": 255,
+          "height": 161,
+          "name": "Phillip_16",
+          "pivotX": 0.5,
+          "width": 201
+        },
+        {
+          "pivotY": 0.5,
+          "y": 522,
+          "x": 479,
+          "height": 157,
+          "name": "Phillip_17",
+          "pivotX": 0.5,
+          "width": 200
+        },
+        {
+          "pivotY": 0.5,
+          "y": 522,
+          "x": 705,
+          "height": 157,
+          "name": "Phillip_18",
+          "pivotX": 0.5,
+          "width": 203
+        },
+        {
+          "pivotY": 0.5,
+          "y": 523,
+          "x": 940,
+          "height": 154,
+          "name": "Phillip_19",
+          "pivotX": 0.5,
+          "width": 193
+        },
+        {
+          "pivotY": 0.5,
+          "y": 315,
+          "x": 32,
+          "height": 147,
+          "name": "Phillip_20",
+          "pivotX": 0.5,
+          "width": 192
+        },
+        {
+          "pivotY": 0.5,
+          "y": 310,
+          "x": 253,
+          "height": 154,
+          "name": "Phillip_21",
+          "pivotX": 0.5,
+          "width": 192
+        },
+        {
+          "pivotY": 0.5,
+          "y": 315,
+          "x": 483,
+          "height": 143,
+          "name": "Phillip_22",
+          "pivotX": 0.5,
+          "width": 195
+        },
+        {
+          "pivotY": 0.5,
+          "y": 311,
+          "x": 706,
+          "height": 154,
+          "name": "Phillip_23",
+          "pivotX": 0.5,
+          "width": 196
+        },
+        {
+          "pivotY": 0.5,
+          "y": 312,
+          "x": 927,
+          "height": 147,
+          "name": "Phillip_24",
+          "pivotX": 0.5,
+          "width": 200
+        },
+        {
+          "pivotY": 0.5,
+          "y": 100,
+          "x": 28,
+          "height": 150,
+          "name": "Phillip_25",
+          "pivotX": 0.5,
+          "width": 211
+        },
+        {
+          "pivotY": 0.5,
+          "y": 93,
+          "x": 253,
+          "height": 155,
+          "name": "Phillip_26",
+          "pivotX": 0.5,
+          "width": 204
+        },
+        {
+          "pivotY": 0.5,
+          "y": 97,
+          "x": 483,
+          "height": 151,
+          "name": "Phillip_27",
+          "pivotX": 0.5,
+          "width": 202
+        },
+        {
+          "pivotY": 0.5,
+          "y": 98,
+          "x": 706,
+          "height": 154,
+          "name": "Phillip_28",
+          "pivotX": 0.5,
+          "width": 201
+        },
+        {
+          "pivotY": 0.5,
+          "y": 98,
+          "x": 930,
+          "height": 154,
+          "name": "Phillip_29",
+          "pivotX": 0.5,
+          "width": 200
+        }
+      ],
+      "source": "ArtDirection/selected-sprites-v02/Phillip.png",
+      "destination": "Assets/Graphics/Whole/Phillip.png",
+      "pixelsPerUnit": 104.015991277485,
+      "name": "Phillip"
+    },
+    {
+      "frames": [
+        {
+          "pivotY": 0.5,
+          "y": 1165,
+          "x": 22,
+          "height": 131,
+          "name": "Crab_0",
+          "pivotX": 0.5,
+          "width": 196
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1167,
+          "x": 245,
+          "height": 139,
+          "name": "Crab_1",
+          "pivotX": 0.5,
+          "width": 201
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1165,
+          "x": 476,
+          "height": 131,
+          "name": "Crab_2",
+          "pivotX": 0.5,
+          "width": 193
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1165,
+          "x": 699,
+          "height": 141,
+          "name": "Crab_3",
+          "pivotX": 0.5,
+          "width": 199
+        },
+        {
+          "pivotY": 0.5,
+          "y": 1165,
+          "x": 925,
+          "height": 138,
+          "name": "Crab_4",
+          "pivotX": 0.5,
+          "width": 197
+        },
+        {
+          "pivotY": 0.5,
+          "y": 966,
+          "x": 21,
+          "height": 127,
+          "name": "Crab_5",
+          "pivotX": 0.5,
+          "width": 196
+        },
+        {
+          "pivotY": 0.5,
+          "y": 966,
+          "x": 245,
+          "height": 129,
+          "name": "Crab_6",
+          "pivotX": 0.5,
+          "width": 202
+        },
+        {
+          "pivotY": 0.5,
+          "y": 965,
+          "x": 476,
+          "height": 130,
+          "name": "Crab_7",
+          "pivotX": 0.5,
+          "width": 193
+        },
+        {
+          "pivotY": 0.5,
+          "y": 965,
+          "x": 698,
+          "height": 130,
+          "name": "Crab_8",
+          "pivotX": 0.5,
+          "width": 200
+        },
+        {
+          "pivotY": 0.5,
+          "y": 966,
+          "x": 926,
+          "height": 129,
+          "name": "Crab_9",
+          "pivotX": 0.5,
+          "width": 199
+        },
+        {
+          "pivotY": 0.5,
+          "y": 758,
+          "x": 21,
+          "height": 132,
+          "name": "Crab_10",
+          "pivotX": 0.5,
+          "width": 197
+        },
+        {
+          "pivotY": 0.5,
+          "y": 758,
+          "x": 244,
+          "height": 132,
+          "name": "Crab_11",
+          "pivotX": 0.5,
+          "width": 202
+        },
+        {
+          "pivotY": 0.5,
+          "y": 761,
+          "x": 470,
+          "height": 129,
+          "name": "Crab_12",
+          "pivotX": 0.5,
+          "width": 204
+        },
+        {
+          "pivotY": 0.5,
+          "y": 759,
+          "x": 700,
+          "height": 125,
+          "name": "Crab_13",
+          "pivotX": 0.5,
+          "width": 201
+        },
+        {
+          "pivotY": 0.5,
+          "y": 761,
+          "x": 927,
+          "height": 129,
+          "name": "Crab_14",
+          "pivotX": 0.5,
+          "width": 203
+        },
+        {
+          "pivotY": 0.5,
+          "y": 535,
+          "x": 19,
+          "height": 133,
+          "name": "Crab_15",
+          "pivotX": 0.5,
+          "width": 208
+        },
+        {
+          "pivotY": 0.5,
+          "y": 535,
+          "x": 255,
+          "height": 162,
+          "name": "Crab_16",
+          "pivotX": 0.5,
+          "width": 182
+        },
+        {
+          "pivotY": 0.5,
+          "y": 535,
+          "x": 480,
+          "height": 132,
+          "name": "Crab_17",
+          "pivotX": 0.5,
+          "width": 186
+        },
+        {
+          "pivotY": 0.5,
+          "y": 534,
+          "x": 700,
+          "height": 137,
+          "name": "Crab_18",
+          "pivotX": 0.5,
+          "width": 189
+        },
+        {
+          "pivotY": 0.5,
+          "y": 535,
+          "x": 920,
+          "height": 133,
+          "name": "Crab_19",
+          "pivotX": 0.5,
+          "width": 208
+        },
+        {
+          "pivotY": 0.5,
+          "y": 310,
+          "x": 20,
+          "height": 144,
+          "name": "Crab_20",
+          "pivotX": 0.5,
+          "width": 196
+        },
+        {
+          "pivotY": 0.5,
+          "y": 312,
+          "x": 248,
+          "height": 143,
+          "name": "Crab_21",
+          "pivotX": 0.5,
+          "width": 192
+        },
+        {
+          "pivotY": 0.5,
+          "y": 309,
+          "x": 477,
+          "height": 148,
+          "name": "Crab_22",
+          "pivotX": 0.5,
+          "width": 193
+        },
+        {
+          "pivotY": 0.5,
+          "y": 311,
+          "x": 704,
+          "height": 147,
+          "name": "Crab_23",
+          "pivotX": 0.5,
+          "width": 195
+        },
+        {
+          "pivotY": 0.5,
+          "y": 310,
+          "x": 924,
+          "height": 144,
+          "name": "Crab_24",
+          "pivotX": 0.5,
+          "width": 194
+        },
+        {
+          "pivotY": 0.5,
+          "y": 91,
+          "x": 26,
+          "height": 139,
+          "name": "Crab_25",
+          "pivotX": 0.5,
+          "width": 198
+        },
+        {
+          "pivotY": 0.5,
+          "y": 93,
+          "x": 245,
+          "height": 140,
+          "name": "Crab_26",
+          "pivotX": 0.5,
+          "width": 201
+        },
+        {
+          "pivotY": 0.5,
+          "y": 91,
+          "x": 473,
+          "height": 139,
+          "name": "Crab_27",
+          "pivotX": 0.5,
+          "width": 201
+        },
+        {
+          "pivotY": 0.5,
+          "y": 91,
+          "x": 700,
+          "height": 142,
+          "name": "Crab_28",
+          "pivotX": 0.5,
+          "width": 202
+        },
+        {
+          "pivotY": 0.5,
+          "y": 91,
+          "x": 926,
+          "height": 142,
+          "name": "Crab_29",
+          "pivotX": 0.5,
+          "width": 201
+        }
+      ],
+      "source": "ArtDirection/selected-sprites-v02/Crab.png",
+      "destination": "Assets/Graphics/Whole/Crab.png",
+      "pixelsPerUnit": 99.80701754385964,
+      "name": "Crab"
+    }
+  ]
+}

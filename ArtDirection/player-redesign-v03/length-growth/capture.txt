@@ -1,0 +1,6 @@
+210 frames, 800x400, 30 FPS, 7 seconds.
+First 3.5 seconds: fifth limb grows. Next 3.5 seconds: eighth limb grows.
+Per-limb length stages: 25/50/75/100 percent at 0/1/2/3 seconds; transverse width stays full.
+Eight portrait PNGs capture the actual UI renderer at those same stages.
+length-stages.png: fifth arm across the top row, eighth arm across the bottom; columns 0/1/2/3 seconds.
+all-eight-newborn-slots.png: logical slots 0,1,2,3 across the top row; 4,5,6,7 across the bottom.

@@ -1,0 +1,535 @@
+{
+  "colliderOffset": {
+    "y": 0,
+    "x": 0
+  },
+  "headLockY": -0.34,
+  "sprites": [
+    {
+      "pivot": {
+        "y": 0.6,
+        "x": 0.5
+      },
+      "width": 192,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/body-0.png",
+      "name": "body-0",
+      "height": 160
+    },
+    {
+      "pivot": {
+        "y": 0.6,
+        "x": 0.5
+      },
+      "width": 192,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/body-1.png",
+      "name": "body-1",
+      "height": 160
+    },
+    {
+      "pivot": {
+        "y": 0.6,
+        "x": 0.5
+      },
+      "width": 192,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/body-2.png",
+      "name": "body-2",
+      "height": 160
+    },
+    {
+      "pivot": {
+        "y": 0.6,
+        "x": 0.5
+      },
+      "width": 192,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/body-3.png",
+      "name": "body-3",
+      "height": 160
+    },
+    {
+      "pivot": {
+        "y": 0.6,
+        "x": 0.5
+      },
+      "width": 192,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/body-4.png",
+      "name": "body-4",
+      "height": 160
+    },
+    {
+      "pivot": {
+        "y": 0.6,
+        "x": 0.5
+      },
+      "width": 192,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/body-8.png",
+      "name": "body-8",
+      "height": 160
+    },
+    {
+      "pivot": {
+        "y": 0.6,
+        "x": 0.5
+      },
+      "width": 192,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/body-5.png",
+      "name": "body-5",
+      "height": 160
+    },
+    {
+      "pivot": {
+        "y": 0.6,
+        "x": 0.5
+      },
+      "width": 192,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/body-6.png",
+      "name": "body-6",
+      "height": 160
+    },
+    {
+      "pivot": {
+        "y": 0.6,
+        "x": 0.5
+      },
+      "width": 192,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/body-7.png",
+      "name": "body-7",
+      "height": 160
+    },
+    {
+      "pivot": {
+        "y": 0.65,
+        "x": 0.5
+      },
+      "width": 64,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/face-idle.png",
+      "name": "face-idle",
+      "height": 40
+    },
+    {
+      "pivot": {
+        "y": 0.65,
+        "x": 0.5
+      },
+      "width": 64,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/face-blink.png",
+      "name": "face-blink",
+      "height": 40
+    },
+    {
+      "pivot": {
+        "y": 0.65,
+        "x": 0.5
+      },
+      "width": 64,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/face-bite.png",
+      "name": "face-bite",
+      "height": 40
+    },
+    {
+      "pivot": {
+        "y": 0.65,
+        "x": 0.5
+      },
+      "width": 64,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/face-hurt.png",
+      "name": "face-hurt",
+      "height": 40
+    },
+    {
+      "pivot": {
+        "y": 0.65,
+        "x": 0.5
+      },
+      "width": 64,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/face-dash.png",
+      "name": "face-dash",
+      "height": 40
+    },
+    {
+      "pivot": {
+        "y": 0.65,
+        "x": 0.5
+      },
+      "width": 64,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/face-dead.png",
+      "name": "face-dead",
+      "height": 40
+    },
+    {
+      "pivot": {
+        "y": 0.5,
+        "x": 0.5
+      },
+      "width": 48,
+      "ppu": 64,
+      "path": "Assets/Graphics/Player/RegrowthHeroV3/tentacle-detached.png",
+      "name": "tentacle-detached",
+      "height": 32
+    }
+  ],
+  "faceOffset": {
+    "y": -0.171875,
+    "x": 0
+  },
+  "colliderSize": {
+    "y": 0.9546875,
+    "x": 0.8328125
+  },
+  "formRigs": [
+    {
+      "roots": [],
+      "tips": []
+    },
+    {
+      "roots": [
+        {
+          "x": 0.078125,
+          "y": -0.4375
+        }
+      ],
+      "tips": [
+        {
+          "x": 0.421875,
+          "y": -0.640625
+        }
+      ]
+    },
+    {
+      "roots": [
+        {
+          "x": -0.328125,
+          "y": -0.375
+        },
+        {
+          "x": 0.359375,
+          "y": -0.375
+        }
+      ],
+      "tips": [
+        {
+          "x": -0.703125,
+          "y": -0.296875
+        },
+        {
+          "x": 0.6875,
+          "y": -0.296875
+        }
+      ]
+    },
+    {
+      "roots": [
+        {
+          "x": -0.34375,
+          "y": -0.375
+        },
+        {
+          "x": 0.0625,
+          "y": -0.421875
+        },
+        {
+          "x": 0.421875,
+          "y": -0.375
+        }
+      ],
+      "tips": [
+        {
+          "x": -0.703125,
+          "y": -0.296875
+        },
+        {
+          "x": 0.421875,
+          "y": -0.609375
+        },
+        {
+          "x": 0.8125,
+          "y": -0.28125
+        }
+      ]
+    },
+    {
+      "roots": [
+        {
+          "x": -0.4375,
+          "y": -0.390625
+        },
+        {
+          "x": -0.21875,
+          "y": -0.546875
+        },
+        {
+          "x": 0.21875,
+          "y": -0.546875
+        },
+        {
+          "x": 0.4375,
+          "y": -0.390625
+        }
+      ],
+      "tips": [
+        {
+          "x": -0.890625,
+          "y": -0.09375
+        },
+        {
+          "x": -0.75,
+          "y": -0.8125
+        },
+        {
+          "x": 0.734375,
+          "y": -0.8125
+        },
+        {
+          "x": 0.890625,
+          "y": -0.09375
+        }
+      ]
+    },
+    {
+      "roots": [
+        {
+          "x": -0.46875,
+          "y": -0.265625
+        },
+        {
+          "x": -0.234375,
+          "y": -0.4375
+        },
+        {
+          "x": 0.0,
+          "y": -0.40625
+        },
+        {
+          "x": 0.234375,
+          "y": -0.4375
+        },
+        {
+          "x": 0.46875,
+          "y": -0.265625
+        }
+      ],
+      "tips": [
+        {
+          "x": -0.875,
+          "y": -0.03125
+        },
+        {
+          "x": -0.625,
+          "y": -0.65625
+        },
+        {
+          "x": 0.0,
+          "y": -0.84375
+        },
+        {
+          "x": 0.640625,
+          "y": -0.65625
+        },
+        {
+          "x": 0.890625,
+          "y": -0.03125
+        }
+      ]
+    },
+    {
+      "roots": [
+        {
+          "x": -0.46875,
+          "y": -0.21875
+        },
+        {
+          "x": -0.46875,
+          "y": -0.390625
+        },
+        {
+          "x": -0.25,
+          "y": -0.546875
+        },
+        {
+          "x": 0.25,
+          "y": -0.546875
+        },
+        {
+          "x": 0.46875,
+          "y": -0.390625
+        },
+        {
+          "x": 0.46875,
+          "y": -0.21875
+        }
+      ],
+      "tips": [
+        {
+          "x": -0.90625,
+          "y": 0.03125
+        },
+        {
+          "x": -1.03125,
+          "y": -0.3125
+        },
+        {
+          "x": -0.765625,
+          "y": -0.765625
+        },
+        {
+          "x": 0.75,
+          "y": -0.765625
+        },
+        {
+          "x": 0.96875,
+          "y": -0.375
+        },
+        {
+          "x": 0.90625,
+          "y": 0.03125
+        }
+      ]
+    },
+    {
+      "roots": [
+        {
+          "x": -0.453125,
+          "y": -0.234375
+        },
+        {
+          "x": -0.359375,
+          "y": -0.359375
+        },
+        {
+          "x": -0.1875,
+          "y": -0.484375
+        },
+        {
+          "x": 0.0,
+          "y": -0.421875
+        },
+        {
+          "x": 0.1875,
+          "y": -0.484375
+        },
+        {
+          "x": 0.359375,
+          "y": -0.359375
+        },
+        {
+          "x": 0.453125,
+          "y": -0.234375
+        }
+      ],
+      "tips": [
+        {
+          "x": -0.875,
+          "y": -0.015625
+        },
+        {
+          "x": -0.75,
+          "y": -0.578125
+        },
+        {
+          "x": -0.46875,
+          "y": -0.765625
+        },
+        {
+          "x": 0.0,
+          "y": -0.84375
+        },
+        {
+          "x": 0.46875,
+          "y": -0.765625
+        },
+        {
+          "x": 0.75,
+          "y": -0.578125
+        },
+        {
+          "x": 0.890625,
+          "y": -0.015625
+        }
+      ]
+    },
+    {
+      "roots": [
+        {
+          "x": -0.4375,
+          "y": -0.265625
+        },
+        {
+          "x": -0.359375,
+          "y": -0.421875
+        },
+        {
+          "x": -0.21875,
+          "y": -0.546875
+        },
+        {
+          "x": -0.109375,
+          "y": -0.53125
+        },
+        {
+          "x": 0.109375,
+          "y": -0.53125
+        },
+        {
+          "x": 0.21875,
+          "y": -0.546875
+        },
+        {
+          "x": 0.359375,
+          "y": -0.421875
+        },
+        {
+          "x": 0.4375,
+          "y": -0.265625
+        }
+      ],
+      "tips": [
+        {
+          "x": -0.859375,
+          "y": 0.03125
+        },
+        {
+          "x": -1.0625,
+          "y": -0.328125
+        },
+        {
+          "x": -0.84375,
+          "y": -0.84375
+        },
+        {
+          "x": -0.390625,
+          "y": -1.125
+        },
+        {
+          "x": 0.390625,
+          "y": -1.125
+        },
+        {
+          "x": 0.828125,
+          "y": -0.84375
+        },
+        {
+          "x": 1.0625,
+          "y": -0.328125
+        },
+        {
+          "x": 0.84375,
+          "y": 0.03125
+        }
+      ]
+    }
+  ]
+}

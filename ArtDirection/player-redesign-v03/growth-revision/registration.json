@@ -1,0 +1,77 @@
+[
+  {
+    "name": "body-5",
+    "scale": 0.18937644341801385,
+    "head": {
+      "Location": {
+        "IsEmpty": false,
+        "X": 371,
+        "Y": 64
+      },
+      "Size": {
+        "IsEmpty": false,
+        "Width": 433,
+        "Height": 225
+      },
+      "X": 371,
+      "Y": 64,
+      "Width": 433,
+      "Height": 225,
+      "Left": 371,
+      "Top": 64,
+      "Right": 804,
+      "Bottom": 289,
+      "IsEmpty": false
+    }
+  },
+  {
+    "name": "body-7",
+    "scale": 0.18807339449541285,
+    "head": {
+      "Location": {
+        "IsEmpty": false,
+        "X": 1312,
+        "Y": 64
+      },
+      "Size": {
+        "IsEmpty": false,
+        "Width": 436,
+        "Height": 225
+      },
+      "X": 1312,
+      "Y": 64,
+      "Width": 436,
+      "Height": 225,
+      "Left": 1312,
+      "Top": 64,
+      "Right": 1748,
+      "Bottom": 289,
+      "IsEmpty": false
+    }
+  },
+  {
+    "name": "body-8",
+    "scale": 0.14590747330960854,
+    "head": {
+      "Location": {
+        "IsEmpty": false,
+        "X": 486,
+        "Y": 74
+      },
+      "Size": {
+        "IsEmpty": false,
+        "Width": 562,
+        "Height": 275
+      },
+      "X": 486,
+      "Y": 74,
+      "Width": 562,
+      "Height": 275,
+      "Left": 486,
+      "Top": 74,
+      "Right": 1048,
+      "Bottom": 349,
+      "IsEmpty": false
+    }
+  }
+]

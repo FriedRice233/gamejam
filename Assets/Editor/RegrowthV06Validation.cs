@@ -11,19 +11,21 @@ using UnityEditor.SceneManagement;
 public static class RegrowthV06Validation
 {
     static RegrowthV06Validation(){EditorApplication.update+=Tick;}
-    public static void Run(){EditorSceneManager.OpenScene("Assets/Scenes/Level.unity");SessionState.SetBool("v06",true);EditorApplication.isPlaying=true;}
-    static void Tick(){if(SessionState.GetBool("v06",false)&&EditorApplication.isPlaying&&!EditorApplication.isCompiling&&UnityEngine.Object.FindObjectOfType<RegrowthGame>()!=null){SessionState.SetBool("v06",false);new GameObject("v06 checks").AddComponent<V06Runner>();}}
+    public static void Run(){RegrowthValidation.RunLevel();}
+    static void Tick(){if(SessionState.GetBool("v06",false)&&EditorApplication.isPlaying&&!EditorApplication.isCompiling&&UnityEngine.Object.FindObjectOfType<RegrowthGame>()!=null){SessionState.SetBool("v06",false);RegrowthRulesValidation.RunLive();}}
 }
 public class V06Runner:MonoBehaviour
 {
     RegrowthGame g;int checks,errors;string report="";
-    void Awake(){DontDestroyOnLoad(gameObject);Application.logMessageReceived+=Log;StartCoroutine(Guard());}
+    // Legacy scenarios remain below for comparison; execution always uses the
+    // current non-destructive suite with damage-driven limb loss.
+    void Awake(){try{RegrowthRulesValidation.RunLive();}finally{Destroy(gameObject);}}
     void OnDestroy(){Application.logMessageReceived-=Log;}
     void Log(string m,string stack,LogType t){if(t==LogType.Error||t==LogType.Exception){errors++;report+=m+"\n"+stack+"\n";}}
     void Check(bool ok,string message){if(!ok)throw new Exception(message);checks++;report+="PASS "+message+"\n";}
     void Field(object target,string name,object value){target.GetType().GetField(name,BindingFlags.Instance|BindingFlags.NonPublic).SetValue(target,value);}
     void Setup(){g=FindObjectOfType<RegrowthGame>();foreach(var e in g.enemies)e.enabled=false;}
-    IEnumerator Guard(){var test=Tests();while(true){object current;try{if(!test.MoveNext())break;current=test.Current;}catch(Exception e){errors++;report+="FAIL "+e+"\n";break;}yield return current;}File.WriteAllText("v06-validation.txt",report+"Checks: "+checks+" Errors: "+errors);EditorApplication.Exit(errors==0?0:1);}
+    IEnumerator Guard(){var test=Tests();while(true){object current;try{if(!test.MoveNext())break;current=test.Current;}catch(Exception e){errors++;report+="FAIL "+e+"\n";break;}yield return current;}File.WriteAllText("v06-validation.txt",report+"Checks: "+checks+" Errors: "+errors);}
     IEnumerator Tests()
     {
         yield return null;Setup();

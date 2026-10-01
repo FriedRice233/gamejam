@@ -1,0 +1,30 @@
+Assets/Graphics/Whole/Melvin Orange.png
+Assets/Graphics/Whole/Melvin Orange.png.meta
+Assets/Graphics/Whole/Phillip.png
+Assets/Graphics/Whole/Phillip.png.meta
+Assets/Animations/Melvin/Face/Right.anim
+Assets/Animations/Melvin/Face/Right.anim.meta
+Assets/Animations/Melvin/Face/Bite/Bite Right.anim
+Assets/Animations/Melvin/Face/Bite/Bite Right.anim.meta
+Assets/Animations/Melvin/Face/Left.anim
+Assets/Animations/Melvin/Face/Left.anim.meta
+Assets/Animations/Melvin/Face/Bite/BiteLeft.anim
+Assets/Animations/Melvin/Face/Bite/BiteLeft.anim.meta
+Assets/Animations/Melvin/Face/RightUp.anim
+Assets/Animations/Melvin/Face/RightUp.anim.meta
+Assets/Animations/Melvin/Face/Bite/BiteRightUp.anim
+Assets/Animations/Melvin/Face/Bite/BiteRightUp.anim.meta
+Assets/Animations/Melvin/Face/LeftUp.anim
+Assets/Animations/Melvin/Face/LeftUp.anim.meta
+Assets/Animations/Melvin/Face/Bite/BiteLeftUp.anim
+Assets/Animations/Melvin/Face/Bite/BiteLeftUp.anim.meta
+Assets/Animations/Melvin/Face/RightDown.anim
+Assets/Animations/Melvin/Face/RightDown.anim.meta
+Assets/Animations/Melvin/Face/Bite/BiteRightDown.anim
+Assets/Animations/Melvin/Face/Bite/BiteRightDown.anim.meta
+Assets/Animations/Melvin/Face/LeftDown.anim
+Assets/Animations/Melvin/Face/LeftDown.anim.meta
+Assets/Animations/Melvin/Face/Bite/BiteLeftDown.anim
+Assets/Animations/Melvin/Face/Bite/BiteLeftDown.anim.meta
+Assets/Prefabs/Melvin.prefab
+Assets/Prefabs/Melvin.prefab.meta

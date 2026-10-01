@@ -1,0 +1,12 @@
+UTC: 2026-09-30T05:53:28.1961609Z
+Scene: Assets/Scenes/Level 1.unity
+Playing: True; paused: True
+Mode: Azure
+Texture: Assets/Textures/BackgroundVariants/Azure Sunken Garden.png
+Background bounds: Center: (0.0, 4.0, -9.0), Extents: (13.9, 7.8, 0.1)
+Screen parallax: 0.25
+Pixel rendering override enabled: True
+Preserved: Level 1 Bg; enabled=False
+Preserved: Level 1 Bg (1); enabled=False
+Viewport coverage: PASS; aspect=1.92626
+Original sprite asset retained; no gameplay colliders added.

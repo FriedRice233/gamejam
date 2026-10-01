@@ -8,7 +8,12 @@ public class RegrowthGame : MonoBehaviour
 {
     public RegrowthTuning tuning;
     public Sprite bodySprite;
+    public RegrowthPlayerArt playerArt;
+    public RegrowthPlayerVisual PlayerVisual { get; private set; }
+    public RegrowthMeleeAttack MeleeAttack { get; private set; }
     public Sprite[] fishSprites;
+    public RegrowthEnemyArt[] enemyArt = new RegrowthEnemyArt[7];
+    [Min(.1f)] public float normalEnemyWorldSize = 2.1f;
     public RegrowthSwimFrames[] swimFrames;
     public Transform actor;
     public Camera gameCamera;
@@ -44,13 +49,15 @@ public class RegrowthGame : MonoBehaviour
     public int UnlockedCount { get; private set; }
     public int MaxHealth { get { return UnlockedCount * 3; } }
     public int LivingCount { get { int n=0;foreach(bool b in intact)if(b)n++;return n; } }
+    public float CurrentBodyScale { get { return Mathf.Max(.48f,1+(LivingCount-4)*.13f); } }
     public RegrowthPhase Phase { get; private set; }
     public bool MenuOpen { get; private set; }
     public int PendingUpgrades { get; private set; }
     public int ElitesDefeated { get; private set; }
     public int selectedSlot;
     public Vector2 facing = Vector2.right;
-    public float cutReadyAt;
+    // Kept for existing editor integrations; manual severing has no runtime path.
+    [HideInInspector] public float cutReadyAt;
     public string notice;
     public float noticeUntil;
     public float CamoUntil { get; private set; }
@@ -60,10 +67,7 @@ public class RegrowthGame : MonoBehaviour
     public float speedBonus, damageBonus, cooldownBonus;
     float nextBite, nextHit, dashUntil, nextRespawn;
     Vector2 dashDirection;
-    LineRenderer[] arms = new LineRenderer[8];
     SpriteRenderer body;
-    Material lineMaterial;
-    static readonly int[] ArmAngles={220,320,245,295,200,340,265,275};
     public static readonly string[] Names = {"触腕横扫","喷射推进","更长的触腕","快速游动","墨雾","具黏性的触腕","伪装","高效消化"};
     public static readonly string[] Keys = {"H","J","被动","被动","K","被动","L","被动"};
     public static readonly string[] Effects = {
@@ -78,22 +82,25 @@ public class RegrowthGame : MonoBehaviour
         Time.timeScale=1;Phase=RegrowthPhase.Playing;UnlockedCount=4;Health=12;
         playCameraSize=gameCamera.orthographicSize;
         for(int i=0;i<4;i++){unlocked[i]=true;intact[i]=true;regrewAt[i]=-10;}
+        if(playerArt!=null&&playerArt.IsComplete)bodySprite=playerArt.bodyForms[4];
         body=actor.GetComponent<SpriteRenderer>();body.sprite=bodySprite;
-        BodyCollider=RegrowthContact.AddBody(body);
-        lineMaterial=new Material(Shader.Find("Sprites/Default"));
-        for(int i=0;i<8;i++)
+        if(playerArt!=null&&playerArt.IsComplete)
         {
-            var go=new GameObject("Tentacle "+(i+1)+" - "+Names[i]);go.transform.SetParent(actor,false);
-            var line=go.AddComponent<LineRenderer>();line.sharedMaterial=lineMaterial;line.useWorldSpace=false;
-            line.positionCount=9;line.numCapVertices=4;line.startWidth=.17f;line.endWidth=.025f;
-            line.startColor=new Color(.38f,.84f,.97f);line.endColor=new Color(.7f,.47f,1);line.sortingLayerID=body.sortingLayerID;line.sortingOrder=9;arms[i]=line;
+            var collider=actor.gameObject.AddComponent<CapsuleCollider2D>();
+            collider.size=playerArt.colliderSize;collider.offset=playerArt.colliderOffset;
+            collider.direction=playerArt.colliderSize.x>playerArt.colliderSize.y?CapsuleDirection2D.Horizontal:CapsuleDirection2D.Vertical;
+            collider.isTrigger=true;BodyCollider=collider;
+            PlayerVisual=actor.GetComponent<RegrowthPlayerVisual>();
+            if(PlayerVisual==null)PlayerVisual=actor.gameObject.AddComponent<RegrowthPlayerVisual>();
+            PlayerVisual.Initialize(this,body);
         }
+        else BodyCollider=RegrowthContact.AddBody(body);
         for(int i=0;enemies.Count<tuning.shallowPopulation&&i<tuning.shallowPopulation*3;i++)SpawnNormal(false,i%4);
         SpawnEnemy(4,chargeElitePosition);SpawnEnemy(5,slowElitePosition);SpawnEnemy(6,bossPosition);
         nextRespawn=Time.time+tuning.respawnSeconds;
-        Say("捕食获得营养与经验。TAB 查看八条触手；向下探索深水区。",8);
+        Say("浅水生物不会攻击。捕食成长，TAB 查看技能；鲸鱼位于地图左下角。",8);
     }
-    void OnDestroy(){Time.timeScale=1;if(lineMaterial!=null)Destroy(lineMaterial);}
+    void OnDestroy(){Time.timeScale=1;}
     void Update()
     {
         if(Phase!=RegrowthPhase.Playing){if(Input.GetKeyDown(KeyCode.R))Restart();return;}
@@ -114,7 +121,7 @@ public class RegrowthGame : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.L))UseSkill(6);
         if(Time.time>=nextRespawn)
         {
-            int shallow=0,deep=0;foreach(var e in enemies)if(e!=null&&e.kind<4){if(e.transform.position.y<deepBoundaryY)deep++;else shallow++;}
+            int shallow=0;foreach(var e in enemies)if(e!=null&&e.kind<4)shallow++;
             if(shallow<tuning.shallowPopulation)SpawnNormal(false,Random.Range(0,4));
             nextRespawn=Time.time+tuning.respawnSeconds;
         }
@@ -130,16 +137,12 @@ public class RegrowthGame : MonoBehaviour
     void LateUpdate()
     {
         if(actor==null)return;
-        float scale=1+(UnlockedCount-4)*.13f;actor.localScale=Vector3.one*scale;
-        body.flipX=facing.x<0;
-        body.color=Time.time<CamoUntil?new Color(.5f,1,1,.4f):Time.time<nextHit?new Color(1,.5f,.7f):Color.white;
-        for(int i=0;i<8;i++)
+        actor.localScale=Vector3.one*CurrentBodyScale;
+        if(PlayerVisual!=null)PlayerVisual.RefreshVisual(Time.time);
+        else
         {
-            arms[i].enabled=unlocked[i];if(!unlocked[i])continue;
-            float length=intact[i]?Mathf.Lerp(.12f,1,Mathf.Clamp01((Time.time-regrewAt[i])/.5f)):.12f;
-            float a=ArmAngles[i]*Mathf.Deg2Rad;
-            for(int j=0;j<9;j++){float t=j/8f;arms[i].SetPosition(j,new Vector3(Mathf.Cos(a)*(.18f+t*.9f*length)+Mathf.Sin(t*6+Time.time*3+i)*.12f*t*length,-.25f+Mathf.Sin(a)*t*1.1f*length,0));}
-            arms[i].startColor=intact[i]?new Color(.4f,.82f,.98f):new Color(.36f,.32f,.45f);
+            body.flipX=facing.x<0;
+            body.color=Time.time<CamoUntil?new Color(.5f,1,1,.4f):Time.time<nextHit?new Color(1,.5f,.7f):Color.white;
         }
         gameCamera.orthographicSize=MapOverview?Mathf.Max(world.height*.5f,world.width*.5f/gameCamera.aspect):playCameraSize;
         if(MapOverview){gameCamera.transform.position=new Vector3(world.center.x,world.center.y,-10);return;}
@@ -160,10 +163,13 @@ public class RegrowthGame : MonoBehaviour
     void PauseState(){Time.timeScale=MenuOpen||PendingUpgrades>0||Phase!=RegrowthPhase.Playing?0:1;}
     public bool Damage(int amount,bool bypassCooldown=false)
     {
-        if(Phase!=RegrowthPhase.Playing||amount<=0||(!bypassCooldown&&Time.time<nextHit))return false;
+        if(Phase!=RegrowthPhase.Playing||MenuOpen||PendingUpgrades>0||amount<=0||(!bypassCooldown&&Time.time<nextHit))return false;
         CamoUntil=0;Health=Mathf.Max(0,Health-amount);nextHit=Time.time+.7f;
+        if(PlayerVisual!=null)PlayerVisual.PlayHurt();
         int target=Mathf.CeilToInt(Health/3f);
-        while(LivingCount>target){var choices=new List<int>();for(int i=0;i<8;i++)if(intact[i])choices.Add(i);Break(choices[Random.Range(0,choices.Count)]);}
+        int broken=0;
+        while(LivingCount>target){var choices=new List<int>();for(int i=0;i<8;i++)if(SlotAlive(i))choices.Add(i);if(choices.Count==0)break;Break(choices[Random.Range(0,choices.Count)]);broken++;}
+        if(broken>0)Say("受伤随机断裂 "+broken+" 条触手；捕食回血可再生。");
         if(LivingCount<4){Phase=RegrowthPhase.Dead;MenuOpen=false;Say("现存触手少于四条，本局结束。",100);PauseState();}
         return true;
     }
@@ -173,12 +179,13 @@ public class RegrowthGame : MonoBehaviour
         int ability=abilities[slot];if(ability==6)CamoUntil=0;
         var obj=new GameObject("Remnant - "+Names[ability]);obj.transform.position=actor.position;
         var rem=obj.AddComponent<RegrowthRemnant>();rem.Initialize(this,ability,longSweep,sticky);remnants.Add(rem);
+        if(PlayerVisual!=null)PlayerVisual.AddDetachedVisual(obj.transform,slot);
         while(remnants.Count>2){var old=remnants[0];remnants.RemoveAt(0);if(old!=null)Destroy(old.gameObject);}
     }
     public bool Detach(int slot)
     {
-        if(Phase!=RegrowthPhase.Playing||!SlotAlive(slot)||LivingCount<=4||Time.time<cutReadyAt)return false;
-        Health-=3;Break(slot);cutReadyAt=Time.time+3;MenuOpen=false;PauseState();Say(SlotName(slot)+" 已断离，残留持续 6 秒。");return true;
+        // Compatibility entry point only: damage thresholds are the sole way to sever a limb.
+        return false;
     }
     public void Heal(int amount)
     {
@@ -217,12 +224,27 @@ public class RegrowthGame : MonoBehaviour
     }
     public void Bite()
     {
-        if(Time.time<nextBite||Phase!=RegrowthPhase.Playing)return;nextBite=Time.time+tuning.biteCooldown;CamoUntil=0;
-        RegrowthEnemy nearest=null;float closest=2.2f;
-        foreach(var enemy in enemies)if(enemy!=null){Vector2 d=(Vector2)enemy.transform.position-(Vector2)actor.position;float dist=d.magnitude;if(dist<closest&&Vector2.Dot(d.normalized,facing)>.2f){nearest=enemy;closest=dist;}}
-        Flash(actor.position+(Vector3)facing*.8f,new Color(.9f,1,.6f),.5f,.18f);
-        if(nearest!=null){if(nearest.kind<4&&UnlockedCount>nearest.sizeTier)nearest.Defeat(true);else nearest.Hit(tuning.biteDamage,facing*.25f,false);}
+        if(Time.time<nextBite||Phase!=RegrowthPhase.Playing||MenuOpen||PendingUpgrades>0)return;
+        if(MeleeAttack==null)MeleeAttack=actor.GetComponent<RegrowthMeleeAttack>();
+        if(MeleeAttack==null)MeleeAttack=actor.gameObject.AddComponent<RegrowthMeleeAttack>();
+        if(!MeleeAttack.Begin(this,facing))return;
+        nextBite=Time.time+tuning.biteCooldown;CamoUntil=0;
     }
+    public RegrowthEnemy MeleeTarget(Vector2 direction)
+    {
+        RegrowthEnemy nearest=null;float closest=RegrowthMeleeAttack.Reach;
+        foreach(var enemy in enemies)
+        {
+            if(enemy==null||enemy.IsDefeated)continue;
+            Vector2 d=(Vector2)enemy.transform.position-(Vector2)actor.position;
+            float distance=d.magnitude;
+            if(distance>=closest||Vector2.Dot(d.normalized,direction)<=.2f)continue;
+            if(Physics2D.Linecast(actor.position,enemy.transform.position,terrainLayers).collider!=null)continue;
+            nearest=enemy;closest=distance;
+        }
+        return nearest;
+    }
+    public bool CanSwallowEnemy(RegrowthEnemy enemy){return enemy!=null&&enemy.kind<4&&LivingCount>enemy.sizeTier;}
     public bool UseSkill(int slot)
     {
         if(Phase!=RegrowthPhase.Playing||MenuOpen||PendingUpgrades>0)return false;
@@ -231,15 +253,16 @@ public class RegrowthGame : MonoBehaviour
         float cooldown;
         int ability=abilities[slot];
         if(ability==0){cooldown=tuning.sweepCooldown;CamoUntil=0;Sweep(actor.position,Has(2)?4.3f:2.8f,Has(5),false);}
-        else if(ability==1){cooldown=tuning.dashCooldown;dashDirection=facing;dashUntil=Time.time+.24f;}
+        else if(ability==1){cooldown=tuning.dashCooldown;dashDirection=facing;dashUntil=Time.time+.24f;if(PlayerVisual!=null)PlayerVisual.PlayDash();}
         else if(ability==4){cooldown=tuning.inkCooldown;inkCenter=actor.position;InkUntil=Time.time+3.5f;Flash(actor.position,new Color(.17f,.08f,.3f,.75f),4,3.5f);}
         else if(ability==6){cooldown=tuning.camouflageCooldown;CamoUntil=Time.time+5;}
         else return false;
         readyAt[slot]=Time.time+cooldown*Mathf.Max(.5f,1-cooldownBonus);return true;
     }
-    public void Sweep(Vector2 center,float radius,bool sticky,bool allDirections)
+    public void Sweep(Vector2 center,float radius,bool sticky,bool allDirections,bool remnant=false)
     {
-        var copy=enemies.ToArray();foreach(var e in copy)if(e!=null){Vector2 d=(Vector2)e.transform.position-center;if(d.magnitude<radius&&(allDirections||Vector2.Dot(d.normalized,facing)>.15f))e.Hit(Mathf.RoundToInt(tuning.sweepDamage*(1+damageBonus)),d.normalized*.8f,sticky);}
+        int damage=Mathf.RoundToInt((remnant?tuning.remnantSweepDamage:tuning.sweepDamage)*(1+damageBonus));
+        var copy=enemies.ToArray();foreach(var e in copy)if(e!=null){Vector2 d=(Vector2)e.transform.position-center;if(d.magnitude<radius&&(allDirections||Vector2.Dot(d.normalized,facing)>.15f))e.Hit(damage,d.normalized*.8f,sticky);}
         Flash(center,new Color(.3f,.9f,1,.25f),radius,.25f);
     }
     public bool HiddenFrom(Vector2 enemyPosition)
@@ -271,9 +294,10 @@ public class RegrowthGame : MonoBehaviour
         {
             Vector2[] points=deep?deepSpawnPoints:shallowSpawnPoints;
             Vector2 pos=points!=null&&points.Length>0?points[Random.Range(0,points.Length)]:new Vector2(Random.Range(area.xMin,area.xMax),Random.Range(area.yMin,area.yMax));
+            if(!world.Contains(pos)||pos.y<deepBoundaryY+.75f)continue;
             if(kind==1)
             {
-                float height=1.3f*fishSprites[1].bounds.size.y/Mathf.Max(fishSprites[1].bounds.size.x,fishSprites[1].bounds.size.y);
+                float height=normalEnemyWorldSize*fishSprites[1].bounds.size.y/Mathf.Max(fishSprites[1].bounds.size.x,fishSprites[1].bounds.size.y);
                 var floor=Physics2D.Raycast(pos,Vector2.down,12,terrainLayers);
                 if(floor.collider==null||floor.normal.y<.65f)continue;
                 pos=floor.point+Vector2.up*(height*.5f+.035f);

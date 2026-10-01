@@ -1,0 +1,49 @@
+Underwater player motion verification - 2026-10-01T03:15:31.7623712Z
+PASS: 4 arms: painted edges trail up/down swimming in opposite directions; up=-0.1182, down=0.0803
+PASS: 4 arms: visible silhouette changes by 23.59 pixels
+PASS: 4 arms: upper curled tips also respond above the old horizontal freeze line
+PASS: 4 arms: head remains fixed inside the protected ellipse
+PASS: 4 arms: facial overlay remains attached
+PASS: 4 arms: motion preserves selected silhouette
+PASS: 4 arms: all mesh vertices are finite and triangles keep their winding
+PASS: 4 arms: repeated rendering at paused time does not advance motion
+PASS: 5 arms: painted edges trail up/down swimming in opposite directions; up=-0.0824, down=0.0664
+PASS: 5 arms: visible silhouette changes by 17.01 pixels
+PASS: 5 arms: upper curled tips also respond above the old horizontal freeze line
+PASS: 5 arms: head remains fixed inside the protected ellipse
+PASS: 5 arms: facial overlay remains attached
+PASS: 5 arms: motion preserves selected silhouette
+PASS: 5 arms: all mesh vertices are finite and triangles keep their winding
+PASS: 5 arms: repeated rendering at paused time does not advance motion
+PASS: 6 arms: painted edges trail up/down swimming in opposite directions; up=-0.1256, down=0.0826
+PASS: 6 arms: visible silhouette changes by 23.51 pixels
+PASS: 6 arms: upper curled tips also respond above the old horizontal freeze line
+PASS: 6 arms: head remains fixed inside the protected ellipse
+PASS: 6 arms: facial overlay remains attached
+PASS: 6 arms: motion preserves selected silhouette
+PASS: 6 arms: all mesh vertices are finite and triangles keep their winding
+PASS: 6 arms: repeated rendering at paused time does not advance motion
+PASS: 7 arms: painted edges trail up/down swimming in opposite directions; up=-0.0857, down=0.0705
+PASS: 7 arms: visible silhouette changes by 19.33 pixels
+PASS: 7 arms: upper curled tips also respond above the old horizontal freeze line
+PASS: 7 arms: head remains fixed inside the protected ellipse
+PASS: 7 arms: facial overlay remains attached
+PASS: 7 arms: motion preserves selected silhouette
+PASS: 7 arms: all mesh vertices are finite and triangles keep their winding
+PASS: 7 arms: repeated rendering at paused time does not advance motion
+PASS: 8 arms: painted edges trail up/down swimming in opposite directions; up=-0.1397, down=0.0966
+PASS: 8 arms: visible silhouette changes by 23.59 pixels
+PASS: 8 arms: upper curled tips also respond above the old horizontal freeze line
+PASS: 8 arms: head remains fixed inside the protected ellipse
+PASS: 8 arms: facial overlay remains attached
+PASS: 8 arms: motion preserves selected silhouette
+PASS: 8 arms: all mesh vertices are finite and triangles keep their winding
+PASS: 8 arms: repeated rendering at paused time does not advance motion
+PASS: Mirroring preserves world-space drag direction; normal=-0.0930, mirrored=-0.0930
+PASS: 30 FPS and 120 FPS follow the same acceleration/reversal/coast profile; max visible error=0.220 pixels
+PASS: Stopping retains a short water-drag follow-through, then settles; at+0.1s=-0.1639, at+3s=0.0000, crossed neutral=True
+PASS: Mesh stays finite and unfolded throughout acceleration, stop and coast
+PASS: Mesh stays finite and unfolded throughout reversal and a full-speed dash
+PASS: Active scene and its unsaved status were preserved
+Only isolated preview renderers were created; no gameplay, AI, scene saves or texture importer changes.
+RESULT: PASS

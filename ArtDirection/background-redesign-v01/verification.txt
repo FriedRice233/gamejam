@@ -1,0 +1,8 @@
+Original background PNG, metadata and camera prefab: SHA256 unchanged.
+Existing serialized scene objects: all retained.
+Existing scene collider components unchanged: 5
+Runtime visual check: Azure background fills the viewport; characters and gameplay foreground render.
+Rollback visual check: switched to Original, ran and captured successfully; switched back to Azure.
+Compile/runtime status: no errors recorded by CodexLocalLink.
+Final saved selection: Azure.
+Scope: Level 1 background only; foreground terrain, coral, characters, collisions and gameplay are retained.

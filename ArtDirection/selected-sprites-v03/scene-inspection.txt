@@ -1,0 +1,24 @@
+Scene: Assets/Scenes/Level 1.unity
+Playing: False; paused: False
+Camera Game Camera position=(0.0, 0.0, -10.0) size=5 aspect=1.92626
+Spawn Spit position=(0.0, 0.0, 1.0) player=Melvin
+Melvin position=(0.0, 0.0, 1.0) scale=(0.5, 0.5, 0.0) active=True
+  Melvin enabled=True sprite=null bounds=Center: (0.0, 0.0, 1.0), Extents: (0.0, 0.0, 0.0) layer=Player
+  Melvin Tail enabled=False sprite=Melvin Tail_9 bounds=Center: (0.0, 0.0, 1.0), Extents: (0.8, 0.8, 0.0) layer=Player
+  Melvin Head enabled=True sprite=Melvin Orange_0 bounds=Center: (0.0, 0.0, 1.0), Extents: (0.5, 0.3, 0.0) layer=Player
+Opening Characters position=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) active=True
+  Bar enabled=True sprite=null bounds=Center: (28.9, 61.8, 1.0), Extents: (0.0, 0.0, 0.0) layer=StatusBars
+  Phillip (Small Fish) enabled=True sprite=Phillip_5 bounds=Center: (-3.8, 2.1, 1.0), Extents: (0.4, 0.3, 0.1) layer=GameObjects
+  Bar enabled=True sprite=null bounds=Center: (36.5, 62.0, 1.0), Extents: (0.0, 0.0, 0.0) layer=StatusBars
+  Phillip (Small Fish) enabled=True sprite=Phillip_5 bounds=Center: (3.8, 2.3, 1.0), Extents: (0.4, 0.3, 0.1) layer=GameObjects
+  Crab - Start Left enabled=True sprite=Crab_0 bounds=Center: (-3.5, -0.8, 1.0), Extents: (0.6, 0.5, 0.1) layer=Player
+  Crab - Start Right enabled=True sprite=Crab_0 bounds=Center: (3.5, -0.8, 1.0), Extents: (0.6, 0.5, 0.1) layer=Player
+Ground x=-6 Floor - Bounds point=(-6.0, -1.3)
+Ground x=-4 Floor - Bounds point=(-4.0, -1.3)
+Ground x=-2 Floor - Bounds point=(-2.0, -1.3)
+Ground x=0 Floor - Bounds point=(0.0, -1.3)
+Ground x=2 Floor - Bounds point=(2.0, -1.3)
+Ground x=4 Floor - Bounds point=(4.0, -1.3)
+Ground x=6 Floor - Bounds point=(6.0, -0.7)
+Ground x=8 Floor - Bounds point=(8.0, 1.1)
+Ground x=8 Wall - Bounds point=(8.0, -7.7)

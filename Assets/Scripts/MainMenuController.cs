@@ -76,7 +76,7 @@ public class MainMenuController : MonoBehaviour
             PlayerPrefs.SetFloat("MasterVolume", volume);
         }
         GUILayout.Space(16f);
-        GUILayout.Label("Move: WASD   Bite: Space   Skills: H J K L   Tentacles: Tab");
+        GUILayout.Label("Move: WASD   Tentacle Whip: Space   Skills: H J K L   Tentacles: Tab");
         GUILayout.Space(20f);
         if (GUILayout.Button("BACK", GUILayout.Height(36f)))
         {

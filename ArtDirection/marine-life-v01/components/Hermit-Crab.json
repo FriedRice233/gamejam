@@ -1,0 +1,95 @@
+﻿{
+    "path":  "D:\\gamejam-main\\ArtDirection\\marine-life-v01\\generated\\Hermit-Crab.png",
+    "width":  1536,
+    "height":  1024,
+    "parts":  [
+                  {
+                      "minX":  32,
+                      "minY":  184,
+                      "maxX":  375,
+                      "maxY":  448,
+                      "width":  344,
+                      "height":  265,
+                      "centerX":  204,
+                      "centerY":  316.5,
+                      "pixels":  60086
+                  },
+                  {
+                      "minX":  1180,
+                      "minY":  184,
+                      "maxX":  1521,
+                      "maxY":  451,
+                      "width":  342,
+                      "height":  268,
+                      "centerX":  1351,
+                      "centerY":  318,
+                      "pixels":  58462
+                  },
+                  {
+                      "minX":  413,
+                      "minY":  185,
+                      "maxX":  746,
+                      "maxY":  451,
+                      "width":  334,
+                      "height":  267,
+                      "centerX":  580,
+                      "centerY":  318.5,
+                      "pixels":  58627
+                  },
+                  {
+                      "minX":  796,
+                      "minY":  186,
+                      "maxX":  1145,
+                      "maxY":  451,
+                      "width":  350,
+                      "height":  266,
+                      "centerX":  971,
+                      "centerY":  319,
+                      "pixels":  59166
+                  },
+                  {
+                      "minX":  788,
+                      "minY":  614,
+                      "maxX":  1127,
+                      "maxY":  875,
+                      "width":  340,
+                      "height":  262,
+                      "centerX":  958,
+                      "centerY":  745,
+                      "pixels":  56770
+                  },
+                  {
+                      "minX":  1169,
+                      "minY":  614,
+                      "maxX":  1511,
+                      "maxY":  875,
+                      "width":  343,
+                      "height":  262,
+                      "centerX":  1340.5,
+                      "centerY":  745,
+                      "pixels":  58012
+                  },
+                  {
+                      "minX":  411,
+                      "minY":  615,
+                      "maxX":  745,
+                      "maxY":  875,
+                      "width":  335,
+                      "height":  261,
+                      "centerX":  578.5,
+                      "centerY":  745.5,
+                      "pixels":  56267
+                  },
+                  {
+                      "minX":  20,
+                      "minY":  618,
+                      "maxX":  360,
+                      "maxY":  875,
+                      "width":  341,
+                      "height":  258,
+                      "centerX":  190.5,
+                      "centerY":  747,
+                      "pixels":  57187
+                  }
+              ]
+}
