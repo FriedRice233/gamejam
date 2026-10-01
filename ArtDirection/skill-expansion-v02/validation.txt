@@ -1,0 +1,359 @@
+v0.9 ability and growth verification / 2026-10-01T06:34:36.1848004Z
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 0
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 0
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 0
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 0
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 0
+PASS All four keys are unique and first-acquired bindings survive growth; seed 0
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 1
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 1
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 1
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 1
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 1
+PASS All four keys are unique and first-acquired bindings survive growth; seed 1
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 2
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 2
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 2
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 2
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 2
+PASS All four keys are unique and first-acquired bindings survive growth; seed 2
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 3
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 3
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 3
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 3
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 3
+PASS All four keys are unique and first-acquired bindings survive growth; seed 3
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 4
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 4
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 4
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 4
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 4
+PASS All four keys are unique and first-acquired bindings survive growth; seed 4
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 5
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 5
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 5
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 5
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 5
+PASS All four keys are unique and first-acquired bindings survive growth; seed 5
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 6
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 6
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 6
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 6
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 6
+PASS All four keys are unique and first-acquired bindings survive growth; seed 6
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 7
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 7
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 7
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 7
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 7
+PASS All four keys are unique and first-acquired bindings survive growth; seed 7
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 8
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 8
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 8
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 8
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 8
+PASS All four keys are unique and first-acquired bindings survive growth; seed 8
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 9
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 9
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 9
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 9
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 9
+PASS All four keys are unique and first-acquired bindings survive growth; seed 9
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 10
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 10
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 10
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 10
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 10
+PASS All four keys are unique and first-acquired bindings survive growth; seed 10
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 11
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 11
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 11
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 11
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 11
+PASS All four keys are unique and first-acquired bindings survive growth; seed 11
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 12
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 12
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 12
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 12
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 12
+PASS All four keys are unique and first-acquired bindings survive growth; seed 12
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 13
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 13
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 13
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 13
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 13
+PASS All four keys are unique and first-acquired bindings survive growth; seed 13
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 14
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 14
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 14
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 14
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 14
+PASS All four keys are unique and first-acquired bindings survive growth; seed 14
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 15
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 15
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 15
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 15
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 15
+PASS All four keys are unique and first-acquired bindings survive growth; seed 15
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 16
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 16
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 16
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 16
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 16
+PASS All four keys are unique and first-acquired bindings survive growth; seed 16
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 17
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 17
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 17
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 17
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 17
+PASS All four keys are unique and first-acquired bindings survive growth; seed 17
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 18
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 18
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 18
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 18
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 18
+PASS All four keys are unique and first-acquired bindings survive growth; seed 18
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 19
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 19
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 19
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 19
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 19
+PASS All four keys are unique and first-acquired bindings survive growth; seed 19
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 20
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 20
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 20
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 20
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 20
+PASS All four keys are unique and first-acquired bindings survive growth; seed 20
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 21
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 21
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 21
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 21
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 21
+PASS All four keys are unique and first-acquired bindings survive growth; seed 21
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 22
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 22
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 22
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 22
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 22
+PASS All four keys are unique and first-acquired bindings survive growth; seed 22
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 23
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 23
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 23
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 23
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 23
+PASS All four keys are unique and first-acquired bindings survive growth; seed 23
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 24
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 24
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 24
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 24
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 24
+PASS All four keys are unique and first-acquired bindings survive growth; seed 24
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 25
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 25
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 25
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 25
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 25
+PASS All four keys are unique and first-acquired bindings survive growth; seed 25
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 26
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 26
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 26
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 26
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 26
+PASS All four keys are unique and first-acquired bindings survive growth; seed 26
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 27
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 27
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 27
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 27
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 27
+PASS All four keys are unique and first-acquired bindings survive growth; seed 27
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 28
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 28
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 28
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 28
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 28
+PASS All four keys are unique and first-acquired bindings survive growth; seed 28
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 29
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 29
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 29
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 29
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 29
+PASS All four keys are unique and first-acquired bindings survive growth; seed 29
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 30
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 30
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 30
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 30
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 30
+PASS All four keys are unique and first-acquired bindings survive growth; seed 30
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 31
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 31
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 31
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 31
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 31
+PASS All four keys are unique and first-acquired bindings survive growth; seed 31
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 32
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 32
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 32
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 32
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 32
+PASS All four keys are unique and first-acquired bindings survive growth; seed 32
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 33
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 33
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 33
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 33
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 33
+PASS All four keys are unique and first-acquired bindings survive growth; seed 33
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 34
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 34
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 34
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 34
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 34
+PASS All four keys are unique and first-acquired bindings survive growth; seed 34
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 35
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 35
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 35
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 35
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 35
+PASS All four keys are unique and first-acquired bindings survive growth; seed 35
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 36
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 36
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 36
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 36
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 36
+PASS All four keys are unique and first-acquired bindings survive growth; seed 36
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 37
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 37
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 37
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 37
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 37
+PASS All four keys are unique and first-acquired bindings survive growth; seed 37
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 38
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 38
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 38
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 38
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 38
+PASS All four keys are unique and first-acquired bindings survive growth; seed 38
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 39
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 39
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 39
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 39
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 39
+PASS All four keys are unique and first-acquired bindings survive growth; seed 39
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 40
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 40
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 40
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 40
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 40
+PASS All four keys are unique and first-acquired bindings survive growth; seed 40
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 41
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 41
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 41
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 41
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 41
+PASS All four keys are unique and first-acquired bindings survive growth; seed 41
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 42
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 42
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 42
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 42
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 42
+PASS All four keys are unique and first-acquired bindings survive growth; seed 42
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 43
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 43
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 43
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 43
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 43
+PASS All four keys are unique and first-acquired bindings survive growth; seed 43
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 44
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 44
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 44
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 44
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 44
+PASS All four keys are unique and first-acquired bindings survive growth; seed 44
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 45
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 45
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 45
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 45
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 45
+PASS All four keys are unique and first-acquired bindings survive growth; seed 45
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 46
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 46
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 46
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 46
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 46
+PASS All four keys are unique and first-acquired bindings survive growth; seed 46
+PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 47
+PASS Growth adds a random unused run entry and nine HP; count 5, seed 47
+PASS Growth adds a random unused run entry and nine HP; count 6, seed 47
+PASS Growth adds a random unused run entry and nine HP; count 7, seed 47
+PASS Growth adds a random unused run entry and nine HP; count 8, seed 47
+PASS All four keys are unique and first-acquired bindings survive growth; seed 47
+PASS All ten candidates appear across seeds; initial active slots can occupy any two positions
+PASS HP threshold/death at 0
+PASS Nutrition cannot revive a zero-HP run
+PASS HP threshold/death at 1
+PASS HP threshold/death at 10
+PASS HP threshold/death at 20
+PASS HP threshold/death at 28
+PASS HP threshold/death at 29
+PASS HP threshold/death at 37
+PASS HP threshold/death at 38
+PASS HP threshold/death at 46
+PASS HP threshold/death at 47
+PASS HP threshold/death at 55
+PASS HP threshold/death at 56
+PASS Low-HP level-up raises the cap without violating the four-limb band
+PASS Healing to 29 grows the unlocked fifth limb
+PASS Two crossed bands break exactly two limbs
+PASS Max-level damage permits XP recovery without raising the cap
+PASS Full recovery rerolls missing entries into a unique four-active/four-passive build, preserves living keys, then stops XP
+PASS A full eight-limb build cannot bank XP
+PASS Unlocking a new slot preserves an older broken slot
+PASS Saliva anticipates before contact
+PASS Saliva freezes a crustacean and emits status feedback
+PASS Larger paralyzed crustacean cannot be swallowed from the front
+PASS Approaching the rear enables swallowing one size tier above the octopus
+PASS Rear swallow still enforces the adjustable size limit
+PASS Rear vulnerability ends with paralysis
+PASS Active saliva only targets crustaceans
+PASS Terrain blocks saliva injection
+PASS One-hit barrier halves damage with ceiling/minimum one; incoming 1
+PASS One-hit barrier halves damage with ceiling/minimum one; incoming 2
+PASS One-hit barrier halves damage with ceiling/minimum one; incoming 3
+PASS One-hit barrier halves damage with ceiling/minimum one; incoming 5
+PASS One-hit barrier halves damage with ceiling/minimum one; incoming 8
+PASS Weak residual protection does not overwrite the full barrier
+PASS Expired barrier cannot reduce damage
+PASS Breaking the barrier limb immediately removes its buff
+PASS Residual barrier reduces one hit by 25 percent
+PASS Nutrient attraction gains exactly 50 percent radius (4 to 6)
+PASS Attraction stops outside the enlarged radius
+PASS Broken attraction limb restores the base radius
+PASS Attraction grants no extra healing at full HP
+PASS Residual absorption moves nutrition to its center without settling rewards
+PASS Residual attraction ceases after its two-second field lifetime
+PASS Residual renders visible feedback: 触腕横扫
+PASS Residual renders visible feedback: 喷射推进
+PASS Residual renders visible feedback: 更长的触腕
+PASS Residual renders visible feedback: 快速游动
+PASS Residual renders visible feedback: 墨雾
+PASS Residual ink conceals inside the field
+PASS One-second residual ink cannot conceal after expiry
+PASS Residual renders visible feedback: 具黏性的触腕
+PASS Residual renders visible feedback: 伪装
+PASS Residual renders visible feedback: 营养吸附
+PASS Residual renders visible feedback: 麻痹唾液
+PASS Saliva residue briefly paralyzes nearby enemies
+PASS Residual renders visible feedback: 水流屏障
+PASS Water bubble pickup grants one residual barrier
+PASS Residual barrier pickup is consumed, not refreshed repeatedly
+PASS A reacquired skill uses its living slot even when a broken slot retains its former label
+PASS Ink uses the v0.9 two-second duration
+PASS Camouflage lasts three seconds
+PASS Melee breaks camouflage without cancelling the attack
+PASS ESC freezes cast, visual and status clocks together
+PASS Resume resolves the injection once
+PASS Death clears pending effects while time is frozen
+PASS Existing three elites and whale boss remain in the scene
+PASS Verification preserves live progress and loadout
+PASS Fixture actors and effects are cleaned up
+357 checks; 0 failures

@@ -1,0 +1,23 @@
+[
+  {
+    "ProcessId": 0,
+    "Name": "Default output endpoint",
+    "Volume": 0.72,
+    "Muted": false,
+    "State": 0
+  },
+  {
+    "ProcessId": 0,
+    "Name": "@%SystemRoot%\\System32\\AudioSrv.Dll,-202",
+    "Volume": 1.0,
+    "Muted": false,
+    "State": 0
+  },
+  {
+    "ProcessId": 30512,
+    "Name": "",
+    "Volume": 1.0,
+    "Muted": false,
+    "State": 1
+  }
+]

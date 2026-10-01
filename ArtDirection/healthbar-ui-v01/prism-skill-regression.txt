@@ -1,0 +1,39 @@
+Prism cross-cut runtime checks - 2026-10-01T06:42:10.2596731Z
+FAIL Exactly one prism shark joins the three-elite roster
+FAIL Original charger, deep crab and whale still spawn once each
+PASS Prism elite has its own 28 HP art and cannot be instant-swallowed
+PASS Initial cooldown blocks immediate casting
+PASS Visible deep-water target starts the prism wind-up
+PASS Wind-up visibly uses the charged pose and causes no damage
+PASS First visible cut deals two damage on the matching line
+PASS The active cut uses the release pose
+PASS A lingering beam cannot repeat damage even after the global invulnerability is cleared
+PASS A real no-damage interval separates the two cuts
+PASS Second cut is distinct but the same cast cannot double-hit a caught player
+PASS Exhausted pose opens a non-damaging counter window
+PASS The elite remains vulnerable to player melee during recovery
+PASS Recovery ends into a cooldown instead of immediately casting again
+PASS Moving out of the fixed warning cross avoids the first cut; targeting never follows
+PASS The open space between rays also avoids the second cut
+PASS Standing only in the second lane avoids the first cut
+PASS The second line independently hits at its own visible release time
+PASS Menu freezes warning animation and damage together
+PASS Unpausing resumes the pending cut once
+PASS Player death clears all remaining hostile prism effects
+PASS Camouflage prevents starting a prism cast
+PASS Targets outside the casting range cannot trigger it
+PASS A player in shallow water cannot be selected
+PASS Moving into shallow water also prevents damage from an already committed cast
+PASS Terrain between shark and player blocks initial target acquisition
+PASS Off-axis wall leaves the target visible
+PASS Both warning and damage ray end before the wall
+PASS The clipped cut cannot damage a player sheltered behind terrain
+PASS The whole beam width is clipped below the shallow-water boundary
+PASS Whale victory clears this elite's unfinished attacks
+PASS Prism defeat increments the elite counter and never triggers the whale victory
+PASS Killing the caster cancels the pending cross and removes it from the roster
+PASS The elite drops the existing single 20-XP nutrition reward
+PASS Repeated defeat cannot duplicate rewards or elite count
+PASS Live player progress, position and enemy roster are preserved
+PASS No test actors remain in the level
+Checks=37; failures=2

@@ -1,0 +1,66 @@
+--- before/Assets/Scripts/Regrowth/RegrowthHealthBars.cs
++++ Assets/Scripts/Regrowth/RegrowthHealthBars.cs
+@@ -3,7 +3,14 @@
+ public partial class RegrowthUI
+ {
+     RegrowthHealthBarSkin healthBars;
+-    GUIStyle barValue,eliteValue,bossValue,enemyCaption;
++    GUIStyle barValue,experienceValue,eliteValue,bossValue,enemyCaption;
++    void OnEnable()
++    {
++        // Rebuild native GUIStyle caches after editor script reloads, including
++        // newly added styles that Unity can restore as empty style instances.
++        healthBars=null;
++        barValue=experienceValue=eliteValue=bossValue=enemyCaption=null;
++    }
+     public static readonly Rect BossHealthBarRect=new Rect(360,44,560,560f*160/1088);
+     public float HealthBarRatio { get { return game==null?0:RegrowthHealthBarSkin.Ratio(game.Health,game.MaxHealth); } }
+     public bool GrowthComplete { get { return game!=null&&game.UnlockedCount==8&&game.LivingCount==8; } }
+@@ -11,9 +18,10 @@
+     void HealthBarStyles()
+     {
+         if(healthBars==null)healthBars=new RegrowthHealthBarSkin();
+-        if(barValue!=null)return;
++        if(barValue!=null&&experienceValue!=null)return;
+         barValue=new GUIStyle(text){fontSize=14,fontStyle=FontStyle.Bold,alignment=TextAnchor.MiddleCenter,wordWrap=false,clipping=TextClipping.Clip};
+         barValue.normal.textColor=Color.white;
++        experienceValue=new GUIStyle(barValue){padding=new RectOffset(0,0,0,0)};
+         eliteValue=new GUIStyle(barValue){fontSize=10,padding=new RectOffset(0,0,0,0)};
+         bossValue=new GUIStyle(barValue){fontSize=18};
+         enemyCaption=new GUIStyle(barValue){fontSize=13};
+@@ -32,10 +40,10 @@
+         HealthBarStyles();
+         if(!healthBars.IsComplete)return;
+         Rect hp=RegrowthHealthBarSkin.Draw(new Rect(18,8,318.5f,101.5f),healthBars.healthFrame,healthBars.healthFill,healthBars.healthWell,HealthBarRatio);
+-        Rect xp=RegrowthHealthBarSkin.Draw(new Rect(18,106,318.5f,100.1f),healthBars.experienceFrame,healthBars.experienceFill,healthBars.experienceWell,ExperienceBarRatio);
++        Rect xp=RegrowthHealthBarSkin.Draw(new Rect(18,100,318.5f*.75f,100.1f*.75f),healthBars.experienceFrame,healthBars.experienceFill,healthBars.experienceWell,ExperienceBarRatio);
+         BarLabel(hp,"生命  "+game.Health+" / "+game.MaxHealth,barValue);
+-        BarLabel(xp,GrowthComplete?"生长经验  MAX":"经验  "+game.Experience+" / 20",barValue);
+-        BarLabel(new Rect(28,209,306,22),"触手  "+game.LivingCount+" / "+game.UnlockedCount+"   ·   "+(GrowthComplete?"完全生长":"升级生命 +9"),enemyCaption);
++        BarLabel(new Rect(xp.x,xp.center.y-12,xp.width,24),GrowthComplete?"生长经验  MAX":"经验  "+game.Experience+" / 20",experienceValue);
++        BarLabel(new Rect(28,181,306,22),"触手  "+game.LivingCount+" / "+game.UnlockedCount+"   ·   "+(GrowthComplete?"完全生长":"升级生命 +9"),enemyCaption);
+     }
+     public RegrowthEnemy ActiveBoss()
+     {
+--- before/Assets/Scripts/Regrowth/RegrowthUI.cs
++++ Assets/Scripts/Regrowth/RegrowthUI.cs
+@@ -39,7 +39,7 @@
+         Fill(new Rect(946,22,310,100),navy);
+         Label(964,30,280,25,game.actor.position.y<game.deepBoundaryY?"深水区  /  THE ABYSS":"浅水区  /  SUNLIT REEF");
+         Label(964,61,280,48,"分数  "+game.Score+"   ·   ESC 暂停\n精英击败  "+game.ElitesDefeated+" / "+game.EliteTotal,small);
+-        Label(30,235,440,65,"WASD 游动  ·  空格 触手鞭打\n"+game.explorationHint,small);
++        Label(30,207,440,65,"WASD 游动  ·  空格 触手鞭打\n"+game.explorationHint,small);
+         SkillHUD();
+         if(Button(new Rect(993,136,255,48),"TAB   触手 / 技能"))game.ToggleMenu();
+         if(Time.unscaledTime<game.noticeUntil){Fill(new Rect(340,548,600,56),navy);Label(358,557,564,46,game.notice,small);}
+@@ -47,8 +47,8 @@
+         if(skillAge>=0&&skillAge<2.4f&&NewSkillStillHeld())
+         {
+             float slide=skillAge<.2f?Mathf.SmoothStep(0,1,skillAge/.2f):skillAge>2.2f?1-Mathf.SmoothStep(0,1,(skillAge-2.2f)/.2f):1;
+-            float x=Mathf.Lerp(-330,24,slide);Fill(new Rect(x,312,288,74),navy);Fill(new Rect(x,312,4,74),cyan);
+-            Label(x+18,323,250,22,"新技能！",small);Label(x+18,351,250,28,game.newSkillName);
++            float x=Mathf.Lerp(-330,24,slide);Fill(new Rect(x,284,288,74),navy);Fill(new Rect(x,284,4,74),cyan);
++            Label(x+18,295,250,22,"新技能！",small);Label(x+18,323,250,28,game.newSkillName);
+         }
+         EnemyHealthBars();
+     }

@@ -1,0 +1,14 @@
+Confirmed contact audio - 2026-10-01T06:34:52.8309997Z
+PASS An empty SPACE strike has no false impact sound
+PASS No impact sound or damage during anticipation
+PASS Confirmed contact plays once at the same moment as real damage
+PASS One committed strike never repeats its impact sound
+Impact peak/RMS=0.2380768/0.04301718; mixed peak=0.248789
+PASS The hit recording has a measurable useful playback level
+PASS The hit plus music reaches the listener without sampled clipping
+PASS Impact sound ends instead of looping
+PASS A subsequent missed strike stays silent
+PASS Sweep hitting multiple targets produces one confirmed impact sound
+PASS An empty sweep has no impact sound
+Checks=10; failures=0
+RESULT: PASS

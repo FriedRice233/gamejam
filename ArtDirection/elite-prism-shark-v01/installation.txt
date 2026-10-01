@@ -1,0 +1,9 @@
+Prism shark installation - 2026-10-01T04:51:26.6223934Z
+Pose 0: opaque=133920, eye=(129, 189)
+Pose 1: opaque=135704, eye=(128, 189)
+Pose 2: opaque=132906, eye=(129, 206)
+Pose 3: opaque=133685, eye=(128, 185)
+Packed four aligned 128x96 RGBA poses, nearest sampling, 32 PPU, binary alpha.
+Existing seven monster bindings preserved. Kind 7 added as the third elite; kind 6 remains the whale boss.
+Deep spawn: (42.50, -25.50); health=28; damage=2
+Player artwork, background and camera unchanged.

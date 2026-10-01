@@ -1,0 +1,34 @@
+Selected audio live validation - 2026-10-01T06:35:52.0916214Z
+Tests call the real RegrowthGame.UseSkill and sample its assigned source; user volume/mute/pause and PlayerPrefs are not changed.
+User controls: listener volume=1; pause=False; Editor mute=False; source mute=False
+PASS Jet recording is loaded before the first skill press
+PASS Ordinary movement does not request the jet sound
+PASS Ready jet skill succeeds and enters its real cooldown
+PASS One successful jet skill requests exactly one sound
+PASS Jet source starts playing on the successful skill press
+PASS Cooldown rejection does not replay the sound
+PASS Invalid skill slots do not replay the sound
+Jet samples: blocks=1423; source peak=0.250021; source RMS=0.0260916; listener peak=0.326785
+PASS The successful jet skill produces nonzero measured source audio
+PASS The listener receives nonzero mixed audio during the skill
+PASS Measured jet-source peak retains headroom without clipping
+PASS Measured jet plus scene mix retains headroom without clipping
+PASS Short jet sound ends and does not loop
+PASS A severed jet arm cannot play its sound
+PASS A locked jet arm cannot play its sound
+PASS The skill menu blocks the jet sound
+PASS A pending upgrade blocks the jet sound
+PASS A dead player cannot trigger the jet sound
+PASS Other active skill has no jet sound: 触腕横扫
+PASS Other active skill has no jet sound: 墨雾
+PASS Other active skill has no jet sound: 伪装
+PASS Other active skill has no jet sound: 麻痹唾液
+PASS Other active skill has no jet sound: 水流屏障
+PASS Passive ability has no jet sound: 更长的触腕
+PASS Passive ability has no jet sound: 快速游动
+PASS Passive ability has no jet sound: 具黏性的触腕
+PASS Passive ability has no jet sound: 营养吸附
+PASS The real player remains at the original position after the skill probes
+Checks=27; failures=0; audio-output skips=0
+RESULT: PASS
+Player state, effects, enemies, controllers, random state and time scale restored. No user volume, mute, pause or PlayerPrefs settings changed.

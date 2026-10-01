@@ -15,16 +15,20 @@ MonoBehaviour:
   normalDamage: 0
   chargeEliteDamage: 2
   slowEliteDamage: 3
+  prismEliteDamage: 2
+  prismEliteHealth: 28
+  prismCastRange: 9.5
+  prismCooldown: 2.2
   bossDamage: 3
   biteDamage: 2
   sweepDamage: 3
   remnantSweepDamage: 1
   swimSpeed: 5
   biteCooldown: 0.45
-  sweepCooldown: 2.5
-  dashCooldown: 3
+  sweepCooldown: 2
+  dashCooldown: 5
   inkCooldown: 7
-  camouflageCooldown: 9
+  camouflageCooldown: 10
   normalHealth: 4
   eliteHealth: 24
   bossHealth: 85

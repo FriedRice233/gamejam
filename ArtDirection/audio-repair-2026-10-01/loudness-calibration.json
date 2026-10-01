@@ -1,0 +1,50 @@
+[
+  {
+    "source": "underwater-seashore.wav",
+    "playback": "Global Underwater.wav",
+    "loudnorm": {
+      "input_i": "-38.96",
+      "input_tp": "-2.75",
+      "input_lra": "2.50",
+      "input_thresh": "-48.96",
+      "output_i": "-26.33",
+      "output_tp": "-9.00",
+      "output_lra": "2.20",
+      "output_thresh": "-36.33",
+      "normalization_type": "dynamic",
+      "target_offset": "0.33"
+    }
+  },
+  {
+    "source": "浅水区 音乐.wav",
+    "playback": "Shallow Water.wav",
+    "loudnorm": {
+      "input_i": "-27.26",
+      "input_tp": "-10.44",
+      "input_lra": "4.60",
+      "input_thresh": "-37.94",
+      "output_i": "-19.39",
+      "output_tp": "-8.00",
+      "output_lra": "3.40",
+      "output_thresh": "-29.93",
+      "normalization_type": "dynamic",
+      "target_offset": "1.39"
+    }
+  },
+  {
+    "source": "744116__viramiller__oceanic-depths.mp3",
+    "playback": "Deep Water.wav",
+    "loudnorm": {
+      "input_i": "-21.55",
+      "input_tp": "-3.17",
+      "input_lra": "6.00",
+      "input_thresh": "-31.96",
+      "output_i": "-19.39",
+      "output_tp": "-8.00",
+      "output_lra": "3.30",
+      "output_thresh": "-29.49",
+      "normalization_type": "dynamic",
+      "target_offset": "1.39"
+    }
+  }
+]

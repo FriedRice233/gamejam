@@ -1,0 +1,60 @@
+Selected audio assets - 2026-10-01T05:55:31.9509699Z
+PASS The current player owns the assigned skill audio controller
+PASS Audio source exists for Assets/Audio/UserSelected/underwater-seashore.wav
+PASS Exact selected recording: Assets/Audio/UserSelected/underwater-seashore.wav
+PASS 2D loop respects listener controls: Water ambience - entire reef
+PASS Audio importer exists: Assets/Audio/UserSelected/underwater-seashore.wav
+PASS Long recording streams in background: Assets/Audio/UserSelected/underwater-seashore.wav
+PASS Long recording imports at the project 48 kHz rate: Assets/Audio/UserSelected/underwater-seashore.wav
+PASS Imported recording contains audio samples: Assets/Audio/UserSelected/underwater-seashore.wav
+PASS Audio source exists for Assets/Audio/UserSelected/浅水区 音乐.wav
+PASS Exact selected recording: Assets/Audio/UserSelected/浅水区 音乐.wav
+PASS 2D loop respects listener controls: Music
+PASS Audio importer exists: Assets/Audio/UserSelected/浅水区 音乐.wav
+PASS Long recording streams in background: Assets/Audio/UserSelected/浅水区 音乐.wav
+PASS Long recording imports at the project 48 kHz rate: Assets/Audio/UserSelected/浅水区 音乐.wav
+PASS Imported recording contains audio samples: Assets/Audio/UserSelected/浅水区 音乐.wav
+PASS Audio source exists for Assets/Audio/UserSelected/744116__viramiller__oceanic-depths.mp3
+PASS Exact selected recording: Assets/Audio/UserSelected/744116__viramiller__oceanic-depths.mp3
+PASS 2D loop respects listener controls: Deep water music
+PASS Audio importer exists: Assets/Audio/UserSelected/744116__viramiller__oceanic-depths.mp3
+PASS Long recording streams in background: Assets/Audio/UserSelected/744116__viramiller__oceanic-depths.mp3
+PASS Long recording imports at the project 48 kHz rate: Assets/Audio/UserSelected/744116__viramiller__oceanic-depths.mp3
+PASS Imported recording contains audio samples: Assets/Audio/UserSelected/744116__viramiller__oceanic-depths.mp3
+PASS Audio source exists for Assets/Audio/UserSelected/_ui-movement-menu-modern-interface-hover-small.mp3
+PASS Exact selected recording: Assets/Audio/UserSelected/_ui-movement-menu-modern-interface-hover-small.mp3
+PASS 2D ability-only one-shot respects listener controls: Jet dash sound
+PASS Audio importer exists: Assets/Audio/UserSelected/_ui-movement-menu-modern-interface-hover-small.mp3
+PASS Short jet recording is preloaded for immediate playback
+PASS Jet uses uncompressed PCM at its original 44.1 kHz rate
+PASS Imported recording contains audio samples: Assets/Audio/UserSelected/_ui-movement-menu-modern-interface-hover-small.mp3
+PASS Jet skill audio belongs to the protagonist hierarchy
+PASS Jet one-shot has an independent source from all three music layers
+PASS Depth music follows the playable character
+PASS Exactly one active audio listener
+PASS Shallow region selects shallow music without the deep recording
+PASS Deep region selects oceanic-depths without the shallow recording
+PASS Whale basin is inside the deep audio region
+PASS Underwater global bed remains enabled at every depth
+PASS Depth blend 0/20 has music coverage and mixing headroom
+PASS Depth blend 1/20 has music coverage and mixing headroom
+PASS Depth blend 2/20 has music coverage and mixing headroom
+PASS Depth blend 3/20 has music coverage and mixing headroom
+PASS Depth blend 4/20 has music coverage and mixing headroom
+PASS Depth blend 5/20 has music coverage and mixing headroom
+PASS Depth blend 6/20 has music coverage and mixing headroom
+PASS Depth blend 7/20 has music coverage and mixing headroom
+PASS Depth blend 8/20 has music coverage and mixing headroom
+PASS Depth blend 9/20 has music coverage and mixing headroom
+PASS Depth blend 10/20 has music coverage and mixing headroom
+PASS Depth blend 11/20 has music coverage and mixing headroom
+PASS Depth blend 12/20 has music coverage and mixing headroom
+PASS Depth blend 13/20 has music coverage and mixing headroom
+PASS Depth blend 14/20 has music coverage and mixing headroom
+PASS Depth blend 15/20 has music coverage and mixing headroom
+PASS Depth blend 16/20 has music coverage and mixing headroom
+PASS Depth blend 17/20 has music coverage and mixing headroom
+PASS Depth blend 18/20 has music coverage and mixing headroom
+PASS Depth blend 19/20 has music coverage and mixing headroom
+PASS Depth blend 20/20 has music coverage and mixing headroom
+RESULT: PASS

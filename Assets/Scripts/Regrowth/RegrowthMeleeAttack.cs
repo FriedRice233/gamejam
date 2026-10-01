@@ -29,6 +29,7 @@ public sealed class RegrowthMeleeAttack : MonoBehaviour
         if (target != null) AimAt(target);
         age = 0; resolved = hit = false;
         EnsurePixels(); Render();
+        if (game.playerAudio != null) game.playerAudio.PlayMeleeSwing();
         return true;
     }
 
@@ -77,7 +78,7 @@ public sealed class RegrowthMeleeAttack : MonoBehaviour
             renderer.enabled = false;
             var meal = new GameObject("Defeated prey - feeding animation");
             meal.transform.SetParent(game.actor, false);
-            meal.AddComponent<RegrowthMealEffect>().Initialize(game, sprite, material, impact, scale, rotation, flip);
+            meal.AddComponent<RegrowthMealEffect>().Initialize(game, sprite, material, impact, scale, rotation, flip, enemy.kind < 4);
         }
     }
 

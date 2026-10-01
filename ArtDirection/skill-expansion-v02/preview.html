@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>章鱼再生 · v0.9 技能预览</title><style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#071a24;color:#e3f4f6;font:16px/1.75 "Microsoft YaHei",sans-serif}main{max-width:1184px;margin:auto;padding:44px 24px 72px}small{color:#81acb9;letter-spacing:.13em}h1{font-size:34px;margin:8px 0 12px}h2{font-size:23px;margin:36px 0 16px}p{color:#abcbd3}img{display:block;width:100%;border:1px solid #244350;border-radius:12px;image-rendering:pixelated}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{padding:20px 22px;border:1px solid #234653;background:#0b2632;border-radius:12px}.card b{display:block;margin-bottom:7px}.tag{color:#7be7d2;font-size:13px}.card p{margin:0;font-size:14px}table{border-collapse:collapse;width:100%;text-align:center}td,th{padding:12px;border:1px solid #254957}a{color:#86e2ef}kbd{background:#123c4b;border:1px solid #426b79;padding:2px 7px;border-radius:4px}@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:26px}main{padding:24px 16px}}
+</style><main><small>REGROWTH / v0.9 / UNITY RUNTIME</small><h1>技能随触手重新生长</h1><p>每局选出 4 个主动与 4 个被动。开局随机获得 2 主动、2 被动；主动技能按首次获得顺序绑定 <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd>，再获得时沿用原键位。</p>
+<img src="skills-v09-preview.gif" alt="游戏内麻痹唾液、水流屏障、营养吸附、墨雾与伪装动效"><p>预览为 Unity 实际渲染。左上：麻痹与背侧提示；右上：屏障生成及受击破碎；左下：营养向残留圈心收拢；右下：墨雾消散及伪装。</p>
+<h2>主动备选 · 每局六选四</h2><div class="grid">
+<div class="card"><b>触腕横扫 <span class="tag">2 秒冷却</span></b><p>前方扇形攻击、击退，造成 1D 伤害；触腕路径留下 1 秒水纹。残留造成 0.3D。</p></div>
+<div class="card"><b>喷射推进 <span class="tag">5 秒冷却</span></b><p>沿最后朝向短距离推进，身后双股水流与细碎拖尾。可穿过普通怪，不提供无敌。</p></div>
+<div class="card"><b>麻痹唾液 <span class="tag">8 秒冷却</span></b><p>近身注射使甲壳类停滞 2 秒。绕到背面可吞食大 1 级以内的甲壳类；残留短暂麻痹周围敌人。</p></div>
+<div class="card"><b>水流屏障 <span class="tag">12 秒冷却</span></b><p>蓝色水膜存在 3 秒，下一击减伤 50% 后碎裂。伤害向上取整且至少 1；残留提供一次 25% 减伤。</p></div>
+<div class="card"><b>墨雾 <span class="tag">7 秒冷却</span></b><p>原地墨团扩散并逐渐消散，干扰追踪 2 秒；断肢残留墨云持续 1 秒。</p></div>
+<div class="card"><b>伪装 <span class="tag">10 秒冷却</span></b><p>身体渐变至半透明，边缘出现淡蓝微光，持续 3 秒。攻击或受击解除；残留授予 1 秒伪装。</p></div></div>
+<h2>被动 · 四种常驻能力</h2><div class="grid">
+<div class="card"><b>更长的触腕</b><p>增大横扫的攻击距离与范围，水纹同步延伸；同样作用于残留横扫。</p></div>
+<div class="card"><b>快速游动</b><p>基础游速提高 25%，移动时留下细碎水流；残留形成短时加速区。</p></div>
+<div class="card"><b>营养吸附</b><p>营养吸引半径增加 50%，收益不变。残留吸附圈持续 2 秒，将营养拉至圈心，不自动结算。</p></div>
+<div class="card"><b>具黏性的触腕</b><p>横扫使敌人减速 2 秒，附着黄绿色黏液并留下短尾迹；残留为 2 秒黏液区。</p></div></div>
+<h2>随机槽位与固定技能按键</h2><img src="skills-tab.png" alt="TAB 显示随机槽位、按首次获得顺序分配的 H J 按键，以及 20 生命开局"><h2>生命档位</h2><table><tr><th>触手</th><th>4 条</th><th>5 条</th><th>6 条</th><th>7 条</th><th>8 条</th></tr><tr><td>当前生命</td><td>1–28</td><td>29–37</td><td>38–46</td><td>47–55</td><td>56</td></tr></table><p>开局 20 生命，升级生命与上限 +9，归零才失败。满级缺肢时仍可积累经验用于回复，生命上限保持 56。</p>
+<p>验证结果：357 项新版规则与技能检查、99 项原有动效检查、32 项近战检查、37 项棱光猎鲨检查全部通过。</p><p><a href="validation.txt">规则与技能验证记录</a> · <a href="实现说明-v0.9.txt">实现说明与回退位置</a></p></main></html>

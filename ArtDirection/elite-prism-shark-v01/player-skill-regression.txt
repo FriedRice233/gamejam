@@ -1,0 +1,75 @@
+Skill VFX integration - 2026-10-01T04:59:02.6691224Z
+PASS H triggers the real sweep controller
+PASS Water arc preserves forward damage and knockback selection
+PASS Long-arm passive is represented by the real extended radius
+PASS Sticky overlay starts only on a confirmed slow hit and lasts two seconds
+PASS Cooldown rejection creates no false cast effect
+PASS Rendered water and player meshes contain finite geometry
+PASS TAB freezes transient effects and tentacle sweep clocks
+PASS Closing TAB resumes the same effect
+PASS Broken long and sticky arms remove their corresponding visual cues
+PASS J can propel along (1.00, 0.00)
+PASS Jet follows actual travel without invalid geometry: (1.00, 0.00)
+PASS Dash visuals grant no invulnerability: (1.00, 0.00)
+PASS J can propel along (-1.00, 0.00)
+PASS Jet follows actual travel without invalid geometry: (-1.00, 0.00)
+PASS Dash visuals grant no invulnerability: (-1.00, 0.00)
+PASS J can propel along (0.00, 1.00)
+PASS Jet follows actual travel without invalid geometry: (0.00, 1.00)
+PASS Dash visuals grant no invulnerability: (0.00, 1.00)
+PASS J can propel along (0.00, -1.00)
+PASS Jet follows actual travel without invalid geometry: (0.00, -1.00)
+PASS Dash visuals grant no invulnerability: (0.00, -1.00)
+PASS J can propel along (0.71, 0.71)
+PASS Jet follows actual travel without invalid geometry: (0.71, 0.71)
+PASS Dash visuals grant no invulnerability: (0.71, 0.71)
+PASS K creates an ink cloud at the real ink center
+PASS Cloud radius, origin and duration match tracking interference
+PASS Ink stays at its release point when the player swims away
+PASS Ink dissipates at the configured end of its lifetime
+PASS L gradually reaches a concealed silhouette
+PASS Attacking ends concealment and restores the silhouette
+PASS Fast-swim passive leaves a small wake while moving
+PASS Efficient digestion shows an absorption burst and grants the existing extra HP once
+PASS Completing a healing effect never grants another reward
+PASS Remnant ability has rendered feedback: 触腕横扫
+PASS Remnant ability has rendered feedback: 喷射推进
+PASS Remnant ability has rendered feedback: 更长的触腕
+PASS Remnant ability has rendered feedback: 快速游动
+PASS Remnant ability has rendered feedback: 墨雾
+PASS Remnant ability has rendered feedback: 具黏性的触腕
+PASS Slime effect ends after two seconds while its detached arm remains for six
+PASS Remnant ability has rendered feedback: 伪装
+PASS Remnant ability has rendered feedback: 高效消化
+PASS Every skill effect is visual only and cannot collide or apply damage
+PASS Elite or boss skill draws water accents: kind 4
+PASS Enemy effect keeps its actor and hurtbox unchanged: kind 4
+PASS Elite or boss skill draws water accents: kind 5
+PASS Enemy effect keeps its actor and hurtbox unchanged: kind 5
+PASS Elite or boss skill draws water accents: kind 6
+PASS Enemy effect keeps its actor and hurtbox unchanged: kind 6
+PASS Boss wave outline matches its existing damage collider radius
+PASS Newborn arm stays connected without folded triangles during 4-arm sweep: (1.00, 0.00)
+PASS Newborn arm stays connected without folded triangles during 4-arm sweep: (-1.00, 0.00)
+PASS Newborn arm stays connected without folded triangles during 4-arm sweep: (0.00, 1.00)
+PASS Newborn arm stays connected without folded triangles during 4-arm sweep: (0.00, -1.00)
+PASS Newborn arm stays connected without folded triangles during 5-arm sweep: (1.00, 0.00)
+PASS Newborn arm stays connected without folded triangles during 5-arm sweep: (-1.00, 0.00)
+PASS Newborn arm stays connected without folded triangles during 5-arm sweep: (0.00, 1.00)
+PASS Newborn arm stays connected without folded triangles during 5-arm sweep: (0.00, -1.00)
+PASS Newborn arm stays connected without folded triangles during 6-arm sweep: (1.00, 0.00)
+PASS Newborn arm stays connected without folded triangles during 6-arm sweep: (-1.00, 0.00)
+PASS Newborn arm stays connected without folded triangles during 6-arm sweep: (0.00, 1.00)
+PASS Newborn arm stays connected without folded triangles during 6-arm sweep: (0.00, -1.00)
+PASS Newborn arm stays connected without folded triangles during 7-arm sweep: (1.00, 0.00)
+PASS Newborn arm stays connected without folded triangles during 7-arm sweep: (-1.00, 0.00)
+PASS Newborn arm stays connected without folded triangles during 7-arm sweep: (0.00, 1.00)
+PASS Newborn arm stays connected without folded triangles during 7-arm sweep: (0.00, -1.00)
+PASS Newborn arm stays connected without folded triangles during 8-arm sweep: (1.00, 0.00)
+PASS Newborn arm stays connected without folded triangles during 8-arm sweep: (-1.00, 0.00)
+PASS Newborn arm stays connected without folded triangles during 8-arm sweep: (0.00, 1.00)
+PASS Newborn arm stays connected without folded triangles during 8-arm sweep: (0.00, -1.00)
+PASS Game over clears skill visuals even while gameplay time is frozen
+PASS Verification preserves live player progress and position
+PASS All isolated actors and owned effects are cleaned up
+73 checks; 0 failures

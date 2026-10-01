@@ -352,13 +352,19 @@ public sealed class RegrowthMonsterArtValidationRunner : MonoBehaviour
         foreach (var snapshot in savedEnemies)
         {
             var enemy = snapshot.enemy;
+            if (enemy.kind == RegrowthPrismShark.Kind)
+            {
+                Check(enemy.sizeTier == 9 && enemy.PrismShark != null, "Prism shark has its dedicated elite behavior");
+                CheckEnemy(enemy);
+                continue; // Its two-beat casts are covered by RegrowthPrismSharkValidation.
+            }
             if (enemy.kind < 0 || enemy.kind > 6) { Fail("Unexpected enemy kind " + enemy.kind); continue; }
             counts[enemy.kind]++;
             if (representatives[enemy.kind] == null) representatives[enemy.kind] = enemy;
             Check(enemy.sizeTier == (enemy.kind < 4 ? 4 : 9), enemy.name + " has the intended normal/inedible elite size tier");
         }
-        Check(game.enemyArt != null && game.enemyArt.Length == 7, "Seven monster slots: four normal, two elite and one boss");
-        if (game.enemyArt == null || game.enemyArt.Length != 7) throw new InvalidOperationException("The seven-slot art array is required for per-kind checks.");
+        Check(game.enemyArt != null && game.enemyArt.Length >= 7, "Original seven monster slots remain available alongside added elites");
+        if (game.enemyArt == null || game.enemyArt.Length < 7) throw new InvalidOperationException("The original seven art slots are required for per-kind checks.");
         for (int kind = 0; kind < 7; kind++)
             Check(counts[kind] > 0 && (kind < 4 || counts[kind] == 1), "kind " + kind + " live count = " + counts[kind]);
         Check(game.enemyArt[1] == null, "Ordinary crab retains its existing sprite/frame asset slot");

@@ -187,7 +187,7 @@ public static class RegrowthMeleeValidation
         }
     }
 
-    sealed class Fixture : IDisposable
+    internal sealed class Fixture : IDisposable
     {
         public readonly GameObject root;
         public readonly RegrowthGame game;
@@ -209,6 +209,8 @@ public static class RegrowthMeleeValidation
             var camera = new GameObject("Probe camera"); camera.transform.SetParent(root.transform); game.gameCamera = camera.AddComponent<Camera>();
             game.gameCamera.enabled = false; game.gameCamera.orthographic = true;
             typeof(RegrowthGame).GetMethod("Awake", Flags).Invoke(game, null);
+            // Isolate baseline whip behavior from the randomized starting pool.
+            for(int i=0;i<8;i++)game.abilities[i]=i;
             foreach (var enemy in game.enemies.ToArray()) Object.DestroyImmediate(enemy.gameObject);
             game.enemies.Clear();
         }

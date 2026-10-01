@@ -358,21 +358,21 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
         return fallback;
     }
 
-    void UpdateLimbMapping(int count, int mask)
+    void UpdateLimbMapping(int count, int mask, bool flip)
     {
         if (count == mappedCount && mask == mappedMask) return;
         if (paintedSlots == null || paintedSlots.Length != 8) paintedSlots = new int[8];
         if (limbGrowth == null || limbGrowth.Length != 8) limbGrowth = new float[8];
         if (mappedCount < 0 && game == null && count > 4)
         {
-            MatchLimbMapping(4, 15);
-            for (int stage = 5; stage <= count; stage++) MatchLimbMapping(stage, (1 << stage) - 1);
+            MatchLimbMapping(4, 15, flip);
+            for (int stage = 5; stage <= count; stage++) MatchLimbMapping(stage, (1 << stage) - 1, flip);
             if (mappedMask == mask) return;
         }
-        MatchLimbMapping(count, mask);
+        MatchLimbMapping(count, mask, flip);
     }
 
-    void MatchLimbMapping(int count, int mask)
+    void MatchLimbMapping(int count, int mask, bool flip)
     {
         var survivors = new List<int>();
         var oldTips = new List<Vector2>();
@@ -385,10 +385,15 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
             oldTips.Add(previous.tips[ordinal]);
         }
         RegrowthPlayerLimbRig next = GetFormRig(count);
+        // Reserve the visible outer edge for the fifth/seventh newborn before
+        // matching survivors. Keep that attachment when the actor later turns.
+        int newbornEdge = -1;
+        if (survivors.Count == count - 1 && (count == 5 || count == 7))
+            newbornEdge = (count == 5) != flip ? 0 : count - 1;
         var chosen = new int[survivors.Count];
         var best = new int[survivors.Count];
         float bestCost = float.PositiveInfinity;
-        MatchTargets(oldTips, next.tips, 0, 0, 0, chosen, best, ref bestCost);
+        MatchTargets(oldTips, next.tips, 0, 0, 0, chosen, best, ref bestCost, newbornEdge);
         for (int i = 0; i < 8; i++) paintedSlots[i] = -1;
         int assigned = 0;
         for (int i = 0; i < survivors.Count; i++)
@@ -407,7 +412,7 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
     }
 
     void MatchTargets(List<Vector2> oldTips, Vector2[] targets, int index, int start, float cost,
-        int[] chosen, int[] best, ref float bestCost)
+        int[] chosen, int[] best, ref float bestCost, int newbornEdge)
     {
         if (cost >= bestCost) return;
         if (index == oldTips.Count)
@@ -421,10 +426,11 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
         int last = targets.Length - (oldTips.Count - index);
         for (int target = start; target <= last; target++)
         {
+            if (target == newbornEdge) continue;
             Vector2 direction = (targets[target] - origin).normalized;
             float distance = (oldDirection - direction).sqrMagnitude + .15f * (oldTips[index] - targets[target]).sqrMagnitude;
             chosen[index] = target;
-            MatchTargets(oldTips, targets, index + 1, target + 1, cost + distance, chosen, best, ref bestCost);
+            MatchTargets(oldTips, targets, index + 1, target + 1, cost + distance, chosen, best, ref bestCost, newbornEdge);
         }
     }
 
@@ -688,8 +694,9 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
         else if (time < dashUntil) expression = art.faceDash;
         else if (feeding) expression = art.faceBite;
         else if (Mathf.Repeat(time + .8f, 4.6f) > 4.43f) expression = art.faceBlink;
-        Color tint = time < game.CamoUntil ? new Color(.5f, 1, 1, .4f) :
-            time < hurtUntil ? new Color(1, .68f, .79f) : Color.white;
+        Color tint = time < hurtUntil ? new Color(1, .68f, .79f) :
+            game.SkillVisual != null ? game.SkillVisual.BodyTint :
+            time < game.CamoUntil ? new Color(.5f, 1, 1, .4f) : Color.white;
         int count = 0, mask = 0;
         for (int i = 0; i < 8; i++)
         {
@@ -705,7 +712,7 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
     {
         if (!EnsureRig()) return;
         count = Mathf.Clamp(count, 0, 8);
-        UpdateLimbMapping(count, mask);
+        UpdateLimbMapping(count, mask, flip);
         SetBodyForm(count);
         float[] births = game != null ? game.regrewAt : previewBirthTimes;
         for (int slot = 0; slot < 8; slot++)
@@ -757,6 +764,9 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
             point.y += flow.y;
             if (game != null && game.MeleeAttack != null)
                 point = game.MeleeAttack.DeformArm(point, rest[i], ordinal, currentRig, flip);
+            if (game != null && game.SkillVisual != null)
+                point = game.SkillVisual.DeformArm(point, rest[i], ordinal, currentRig, flip, size, growthDistances[i],
+                    ordinal >= 0 && ordinal < growthAxes.Length ? growthAxes[ordinal] : Vector2.zero);
             positions[i] = point;
             colors[i] = tint;
         }

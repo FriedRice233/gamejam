@@ -1,0 +1,166 @@
+[
+  {
+    "role": "deep",
+    "file": "D:\\95476\\Documents\\xwechat_files\\wxid_403dgapbktyg22_b5c6\\msg\\file\\2026-10\\744116__viramiller__oceanic-depths.mp3",
+    "size_bytes": 4192390,
+    "source_audio_streams": [
+      "Stream #0:0: Audio: mp3, 48000 Hz, stereo, fltp, 320 kb/s",
+      "Stream #0:0: Audio: pcm_f32le, 48000 Hz, stereo, flt, 3072 kb/s"
+    ],
+    "duration_seconds": 104.808,
+    "channels": 2,
+    "peak_dbfs": -3.168,
+    "rms_dbfs": -22.934,
+    "samples_at_or_over_full_scale": 0,
+    "window_50ms_rms_dbfs_percentiles": {
+      "0": -240.0,
+      "10": -32.104,
+      "50": -23.401,
+      "90": -20.602,
+      "100": -14.242
+    },
+    "activity_by_dbfs_peak_threshold": {
+      "-60": {
+        "leading_seconds": 0.0545,
+        "trailing_seconds": 0.2223,
+        "active_span_seconds": 104.5312
+      },
+      "-50": {
+        "leading_seconds": 0.0596,
+        "trailing_seconds": 0.4495,
+        "active_span_seconds": 104.2989
+      },
+      "-40": {
+        "leading_seconds": 0.0657,
+        "trailing_seconds": 1.0006,
+        "active_span_seconds": 103.7417
+      }
+    },
+    "first_second_rms_dbfs": -39.521,
+    "last_second_rms_dbfs": -53.814,
+    "last_to_first_sample_step": 0.0
+  },
+  {
+    "role": "dash",
+    "file": "D:\\95476\\Documents\\xwechat_files\\wxid_403dgapbktyg22_b5c6\\msg\\file\\2026-10\\_ui-movement-menu-modern-interface-hover-small.mp3",
+    "size_bytes": 79711,
+    "source_audio_streams": [
+      "Stream #0:0: Audio: mp3, 44100 Hz, stereo, fltp, 319 kb/s",
+      "Stream #0:0: Audio: pcm_f32le, 48000 Hz, stereo, flt, 3072 kb/s"
+    ],
+    "duration_seconds": 1.8838,
+    "channels": 2,
+    "peak_dbfs": -5.626,
+    "rms_dbfs": -25.486,
+    "samples_at_or_over_full_scale": 0,
+    "window_50ms_rms_dbfs_percentiles": {
+      "0": -86.199,
+      "10": -65.322,
+      "50": -46.717,
+      "90": -19.326,
+      "100": -16.996
+    },
+    "activity_by_dbfs_peak_threshold": {
+      "-60": {
+        "leading_seconds": 0.0162,
+        "trailing_seconds": 0.1274,
+        "active_span_seconds": 1.7403
+      },
+      "-50": {
+        "leading_seconds": 0.0627,
+        "trailing_seconds": 0.2394,
+        "active_span_seconds": 1.5818
+      },
+      "-40": {
+        "leading_seconds": 0.0648,
+        "trailing_seconds": 0.6787,
+        "active_span_seconds": 1.1403
+      }
+    },
+    "first_second_rms_dbfs": -22.739,
+    "last_second_rms_dbfs": -49.487,
+    "last_to_first_sample_step": 9.145154763245955e-05
+  },
+  {
+    "role": "shallow",
+    "file": "D:\\95476\\Documents\\xwechat_files\\wxid_403dgapbktyg22_b5c6\\msg\\file\\2026-10\\浅水区 音乐.wav",
+    "size_bytes": 24576044,
+    "source_audio_streams": [
+      "Stream #0:0: Audio: pcm_s32le ([1][0][0][0] / 0x0001), 48000 Hz, stereo, s32, 3072 kb/s",
+      "Stream #0:0: Audio: pcm_f32le, 48000 Hz, stereo, flt, 3072 kb/s"
+    ],
+    "duration_seconds": 64.0,
+    "channels": 2,
+    "peak_dbfs": -10.442,
+    "rms_dbfs": -28.557,
+    "samples_at_or_over_full_scale": 0,
+    "window_50ms_rms_dbfs_percentiles": {
+      "0": -60.823,
+      "10": -45.714,
+      "50": -33.865,
+      "90": -22.951,
+      "100": -18.838
+    },
+    "activity_by_dbfs_peak_threshold": {
+      "-60": {
+        "leading_seconds": 0.001,
+        "trailing_seconds": 0.0,
+        "active_span_seconds": 63.999
+      },
+      "-50": {
+        "leading_seconds": 0.001,
+        "trailing_seconds": 0.0021,
+        "active_span_seconds": 63.9969
+      },
+      "-40": {
+        "leading_seconds": 0.001,
+        "trailing_seconds": 0.8707,
+        "active_span_seconds": 63.1283
+      }
+    },
+    "first_second_rms_dbfs": -24.836,
+    "last_second_rms_dbfs": -51.696,
+    "last_to_first_sample_step": 0.0017517805099487305
+  },
+  {
+    "role": "global",
+    "file": "D:\\95476\\Documents\\xwechat_files\\wxid_403dgapbktyg22_b5c6\\msg\\file\\2026-10\\underwater-seashore.wav",
+    "size_bytes": 31526632,
+    "source_audio_streams": [
+      "Stream #0:0: Audio: pcm_f32le ([3][0][0][0] / 0x0003), 96000 Hz, mono, flt, 3072 kb/s",
+      "Stream #0:0: Audio: pcm_f32le, 48000 Hz, mono, flt, 1536 kb/s"
+    ],
+    "duration_seconds": 82.0153,
+    "channels": 1,
+    "peak_dbfs": -2.746,
+    "rms_dbfs": -36.996,
+    "samples_at_or_over_full_scale": 0,
+    "window_50ms_rms_dbfs_percentiles": {
+      "0": -43.836,
+      "10": -40.336,
+      "50": -37.78,
+      "90": -34.856,
+      "100": -23.778
+    },
+    "activity_by_dbfs_peak_threshold": {
+      "-60": {
+        "leading_seconds": 0.0,
+        "trailing_seconds": 0.0,
+        "active_span_seconds": 82.0152
+      },
+      "-50": {
+        "leading_seconds": 0.0001,
+        "trailing_seconds": 0.0,
+        "active_span_seconds": 82.0152
+      },
+      "-40": {
+        "leading_seconds": 0.0028,
+        "trailing_seconds": 0.0,
+        "active_span_seconds": 82.0125
+      }
+    },
+    "first_second_rms_dbfs": -38.821,
+    "last_second_rms_dbfs": -38.146,
+    "last_to_first_sample_step": 0.012084397487342358
+  }
+]

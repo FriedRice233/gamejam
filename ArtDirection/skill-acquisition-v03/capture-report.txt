@@ -1,0 +1,12 @@
+Actual Unity OnGUI skill capture / 2026-10-01T06:35:14.9093359Z
+Saved hud-opening.png / 4 owned cards
+Saved hud-full.png / 8 owned cards
+Lost active: 触腕横扫
+Saved hud-active-lost.png / 7 owned cards
+New active: 墨雾
+Saved hud-active-regrown.png / 8 owned cards
+Lost passive: 快速游动
+Saved hud-passive-lost.png / 7 owned cards
+Saved archive-lost-slot.png / 7 owned cards
+PASS Live progress preserved
+COMPLETE Six actual HUD/archive screenshots captured

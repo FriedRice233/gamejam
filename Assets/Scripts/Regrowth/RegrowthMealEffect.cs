@@ -9,13 +9,15 @@ public sealed class RegrowthMealEffect : MonoBehaviour
     [SerializeField] SpriteRenderer prey;
     [SerializeField] Vector3 source, sourceScale;
     [SerializeField] float age;
+    [SerializeField] bool playEatingAudio, eatingAudioPlayed;
     [SerializeField] RegrowthCombatPixels pixels;
     public float Age { get { return age; } }
     public bool MouthOpen { get { return age >= .065f && age < .46f; } }
 
-    public void Initialize(RegrowthGame owner, Sprite sprite, Material material, Vector3 position, Vector3 scale, Quaternion rotation, bool flip)
+    public void Initialize(RegrowthGame owner, Sprite sprite, Material material, Vector3 position, Vector3 scale, Quaternion rotation, bool flip, bool audibleMeal = false)
     {
         game = owner; source = position; sourceScale = scale;
+        playEatingAudio = audibleMeal; eatingAudioPlayed = false;
         var ghost = new GameObject("Prey sprite only - no collider"); ghost.transform.SetParent(transform, false);
         prey = ghost.AddComponent<SpriteRenderer>(); prey.sprite = sprite; prey.sharedMaterial = material;
         prey.flipX = flip; prey.sortingLayerName = "GameObjects"; prey.sortingOrder = 23;
@@ -30,6 +32,11 @@ public sealed class RegrowthMealEffect : MonoBehaviour
         if (game == null || game.actor == null || game.Phase == RegrowthPhase.Dead) { Finish(); return; }
         if (game.MenuOpen || game.PendingUpgrades > 0 || (Time.timeScale == 0 && game.Phase != RegrowthPhase.Won)) return;
         age += Mathf.Max(0, seconds);
+        if (playEatingAudio && !eatingAudioPlayed && age >= .33f)
+        {
+            eatingAudioPlayed = true;
+            if (game.playerAudio != null) game.playerAudio.PlayEat();
+        }
         if (age >= Duration) { Finish(); return; }
         Render();
     }

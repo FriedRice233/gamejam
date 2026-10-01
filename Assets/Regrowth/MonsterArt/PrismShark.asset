@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7bf925c50c586540a9e79dd254fe542, type: 3}
+  m_Name: PrismShark
+  m_EditorClassIdentifier: 
+  poses:
+  - {fileID: 21300000, guid: ae9ae3cf3528a994cb1cf7632f329439, type: 3}
+  - {fileID: 21300000, guid: b1b84d6814c457e4083d164de6441f6e, type: 3}
+  - {fileID: 21300000, guid: 1a77d56d708e0604785060bbc0a95207, type: 3}
+  - {fileID: 21300000, guid: 552d6b3f92af8ef4588349bdd38bf3eb, type: 3}
+  worldSize: 4.4
+  facesLeft: 1
+  nativeWidth: 128
+  material: {fileID: 2100000, guid: a3811c5da33ee6845be93295f1971134, type: 2}
+  bodySize: {x: 0.62, y: 0.3}
+  bodyOffset: {x: -0.105, y: -0.135}
+  mouthOffset: {x: -0.38, y: -0.13}
+  groundOffset: 0.5
