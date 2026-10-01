@@ -421,8 +421,15 @@ public sealed class RegrowthCombatAudioSampleRunner : MonoBehaviour
         if (source == null || clip == null) yield break;
         bool suppressed = AudioListener.pause || AudioListener.volume <= .000001f || source.mute || source.volume <= .000001f;
         int blocks = 0; double energy = 0; float peak = 0, listenerPeak = 0;
-        float end = Time.realtimeSinceStartup + clip.length / Mathf.Max(.1f, Mathf.Abs(source.pitch)) + .15f;
-        while (Time.realtimeSinceStartup < end)
+        int bufferFrames, bufferCount;
+        AudioSettings.GetDSPBufferSize(out bufferFrames, out bufferCount);
+        double queuedSeconds = bufferFrames * (double)bufferCount / Math.Max(1, AudioSettings.outputSampleRate);
+        double bufferGrace = Math.Max(.15, queuedSeconds * 3);
+        double duration = clip.length / Mathf.Max(.1f, Mathf.Abs(source.pitch));
+        double dspStart = AudioSettings.dspTime;
+        double dspEnd = dspStart + duration + bufferGrace;
+        double realtimeDeadline = EditorApplication.timeSinceStartup + duration + Math.Max(2, bufferGrace * 4);
+        Action collect = () =>
         {
             suppressed |= AudioListener.pause || AudioListener.volume <= .000001f || source.mute || source.volume <= .000001f;
             if (!suppressed)
@@ -434,10 +441,27 @@ public sealed class RegrowthCombatAudioSampleRunner : MonoBehaviour
                     listenerPeak = Mathf.Max(listenerPeak, Mathf.Abs(mix[i]));
                 }
             }
+        };
+        // Clip playback follows the DSP clock. An editor test can block the
+        // main thread after PlayOneShot was queued, so wall time alone cannot
+        // establish that the audio thread consumed the clip and its buffers.
+        while (AudioSettings.dspTime < dspEnd && EditorApplication.timeSinceStartup < realtimeDeadline)
+        {
+            collect();
+            yield return null;
+        }
+        // isPlaying is published back to the game thread. Give the queued
+        // voice a bounded completion window after a delayed editor frame;
+        // continue measuring its output instead of forcibly stopping it.
+        double finishDeadline = EditorApplication.timeSinceStartup + Math.Max(1, bufferGrace * 4);
+        while (!AudioListener.pause && source.isPlaying && EditorApplication.timeSinceStartup < finishDeadline)
+        {
+            collect();
             yield return null;
         }
         double rms = Math.Sqrt(energy / Math.Max(1, blocks * buffer.Length));
-        report.AppendLine("  " + label + "; blocks=" + blocks + "; source peak=" + peak.ToString("F6") + "; RMS=" + rms.ToString("F6") + "; listener peak=" + listenerPeak.ToString("F6"));
+        report.AppendLine("  " + label + "; blocks=" + blocks + "; source peak=" + peak.ToString("F6") + "; RMS=" + rms.ToString("F6") + "; listener peak=" + listenerPeak.ToString("F6") +
+                          "; DSP seconds=" + (AudioSettings.dspTime - dspStart).ToString("F3") + "; buffer grace=" + bufferGrace.ToString("F3"));
         if (suppressed) { skips++; report.AppendLine("SKIP Playback measurement retains existing player mute/volume/pause: " + label); }
         else
         {
