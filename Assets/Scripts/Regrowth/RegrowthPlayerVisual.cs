@@ -327,7 +327,7 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
         portraitMesh.colors = colors;
         portraitMesh.triangles = triangles;
         portraitMesh.RecalculateBounds();
-        BuildGrowthCoordinates(sprite);
+        BuildGrowthCoordinates(sprite, pixels);
         var properties = new MaterialPropertyBlock();
         properties.SetTexture("_MainTex", sprite.texture);
         wholeBody.SetPropertyBlock(properties);
@@ -537,7 +537,7 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
         return owner;
     }
 
-    void BuildGrowthCoordinates(Sprite sprite)
+    void BuildGrowthCoordinates(Sprite sprite, Color32[] pixels)
     {
         growthAxes = new Vector2[currentRig.roots.Length];
         var anchors = new float[growthAxes.Length];
@@ -552,9 +552,20 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
         // joins with the head/other arms, so shortening cannot open a seam. A
         // single plane also avoids shearing pixels along a curved head contour.
         var joins = new Dictionary<Vector3, int>();
+        var solid = new bool[rest.Length];
+        int solidAlpha = growthAxes.Length == 8 ? 128 : 16;
+        for (int first = 0; first < rest.Length; first += 4)
+        {
+            int x = Mathf.RoundToInt(rest[first].x * sprite.pixelsPerUnit + sprite.pivot.x + sprite.rect.x);
+            int y = Mathf.RoundToInt(rest[first].y * sprite.pixelsPerUnit + sprite.pivot.y + sprite.rect.y);
+            bool painted = pixels == null || pixels[y * sprite.texture.width + x].a > solidAlpha;
+            for (int corner = first; corner < first + 4; corner++) solid[corner] = painted;
+        }
         for (int index = 0; index < rest.Length; index++)
         {
+            if (!solid[index]) continue;
             int owner = vertexLimbs[index];
+            if (owner < 0 && !GrowthHeadProtected(rest[index])) continue;
             int mask = 1 << (owner < 0 ? 8 : owner);
             int existing;
             joins.TryGetValue(rest[index], out existing);
@@ -564,8 +575,9 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
         {
             int owner = vertexLimbs[index];
             if (owner < 0) continue;
-            int joined = joins[rest[index]];
-            if ((joined & (joined - 1)) != 0)
+            int joined;
+            joins.TryGetValue(rest[index], out joined);
+            if (solid[index] && (joined & (joined - 1)) != 0)
                 anchors[owner] = Mathf.Max(anchors[owner], Vector2.Dot(rest[index], growthAxes[owner]));
             int first = index - index % 4;
             for (int corner = first; corner < first + 4; corner++)
