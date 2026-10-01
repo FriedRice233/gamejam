@@ -163,6 +163,10 @@ public static class CodexLocalLink
                 case "installReefDressing": ReferenceReefDressingSetup.Install(); break;
                 case "verifyReefDressing": ReferenceReefDressingValidation.Verify(); break;
                 case "installReefVolume": ReferenceReefVolumeSetup.Install(); break;
+                case "installReefClarity": ReferenceReefClaritySetup.Install(); break;
+                case "verifyReefClarity": ReferenceReefClaritySetup.Verify(); break;
+                case "captureReefClarityBefore": ReferenceReefClaritySetup.CaptureBefore(); break;
+                case "captureReefClarityAfter": ReferenceReefClaritySetup.CaptureAfter(); break;
                 case "verifyFishMotion": ReferenceReefFishMotionValidation.Verify(); break;
                 case "sampleFishMotion": ReferenceReefFishLiveValidation.Start(); break;
                 case "installFishPixels": FishPixelArtSetup.Install(); break;
@@ -177,6 +181,8 @@ public static class CodexLocalLink
                 case "capturePlayerMotion": RegrowthPlayerMotionValidation.Capture(); break;
                 case "verifyPlayerGrowth": RegrowthPlayerGrowthValidation.Verify(); break;
                 case "capturePlayerGrowth": RegrowthPlayerGrowthValidation.Capture(); break;
+                case "verifyMelee": RegrowthMeleeValidation.Verify(); break;
+                case "captureMelee": RegrowthMeleeValidation.Capture(); break;
                 case "inspectReefAudio": ReefAudioSetup.Inspect(); break;
                 case "installReefAudio": ReefAudioSetup.Install(); break;
                 case "verifyReefAudio": ReefAudioSetup.Verify(); break;

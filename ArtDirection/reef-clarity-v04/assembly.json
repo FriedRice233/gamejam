@@ -1,0 +1,9 @@
+{
+  "output": "D:\\gamejam-main\\Assets\\Textures\\ReferenceReef\\Underwater Ruins HD.png",
+  "width": 5016,
+  "height": 2823,
+  "generatedTiles": 9,
+  "uncoveredPixels": 0,
+  "method": "Registered nearest-neighbor tile assembly with overlap feathering",
+  "sourceArt": "Built-in image_gen restoration from original registered crops"
+}

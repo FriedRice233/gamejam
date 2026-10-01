@@ -1,0 +1,79 @@
+{
+  "mode": "built-in image_gen",
+  "intent": "edit",
+  "transparent_background": false,
+  "tiles": [
+    {
+      "tile": "r1-c0",
+      "source": "D:/gamejam-main/ArtDirection/reef-clarity-v04/tiles/r1-c0-source.png",
+      "generated": "C:/Users/95476/.codex/generated_images/01a0f4fe-470b-7ad2-ab2d-0e602bb28cb8/exec-d4a8c0d9-336e-4687-ab36-dc7795b4e98d.png",
+      "output": "D:/gamejam-main/ArtDirection/reef-clarity-v04/tiles/r1-c0-hd.png",
+      "source_dimensions": [
+        597,
+        394
+      ],
+      "output_dimensions": [
+        1545,
+        1018
+      ],
+      "scale": [
+        2.5879396984924625,
+        2.583756345177665
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "output_sha256": "b8013160ff1d44dcf3b2972bc5619316e2753c06a8d6a0c7092e2710eda2b64e",
+      "prompt": "Use case: precise-object-edit, game background texture SUPER-RESOLUTION. This is one rectangular crop of an existing underwater game map. Restore the EXACT crop at the highest possible output resolution with the SAME aspect ratio and EXACT same framing and geometry. Do not expand the crop or add any margin. Preserve every rock boundary, sand/moss ledge edge, stair, cave, opening, arch, pillar, seaweed and coral branch in the EXACT same relative coordinates. Game collisions already follow these shapes. This is detail restoration, NOT a new layout. Render much crisper, clean high-definition stylized pixel-art: distinct small navy stone blocks with clean subtle rim highlights, clear moss and sand grains, sharp individual seaweed blades and coral branches. Remove muddy JPEG blur; retain the original blue/navy stone, cyan water and yellow-green ledge palette. No soft painterly smearing, no photographic texture, no new objects, no changed silhouette, no moved plants, no extra illumination, no text, no frame. Open water stays unobstructed. Fine-density pixel art with restrained crisp edges and true newly resolved tiny details, not simply enlarged blurred pixels. Fill entire output canvas. Opaque artwork. SAME CROP AND COLORS as reference. Request at least 1600 pixels wide with same aspect.\nEdit target: r1-c0 only. Its source canvas is 597 by 394 pixels. Produce a newly rendered high-detail output at least 1600 pixels wide, ideally 1791 by 1182, maintaining that exact aspect and crop."
+    },
+    {
+      "tile": "r1-c1",
+      "source": "D:/gamejam-main/ArtDirection/reef-clarity-v04/tiles/r1-c1-source.png",
+      "generated": "C:/Users/95476/.codex/generated_images/01a0f4fe-470b-7ad2-ab2d-0e602bb28cb8/exec-ccd78396-5fe0-4cbe-8f6d-39844ae4988b.png",
+      "output": "D:/gamejam-main/ArtDirection/reef-clarity-v04/tiles/r1-c1-hd.png",
+      "source_dimensions": [
+        637,
+        394
+      ],
+      "output_dimensions": [
+        1595,
+        986
+      ],
+      "scale": [
+        2.5039246467817895,
+        2.50253807106599
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "output_sha256": "315749ea7fa8cacb1b33432b00ec7aeaca0cef05db1f8a4b948b7850d13190c0",
+      "prompt": "Use case: precise-object-edit, game background texture SUPER-RESOLUTION. This is one rectangular crop of an existing underwater game map. Restore the EXACT crop at the highest possible output resolution with the SAME aspect ratio and EXACT same framing and geometry. Do not expand the crop or add any margin. Preserve every rock boundary, sand/moss ledge edge, stair, cave, opening, arch, pillar, seaweed and coral branch in the EXACT same relative coordinates. Game collisions already follow these shapes. This is detail restoration, NOT a new layout. Render much crisper, clean high-definition stylized pixel-art: distinct small navy stone blocks with clean subtle rim highlights, clear moss and sand grains, sharp individual seaweed blades and coral branches. Remove muddy JPEG blur; retain the original blue/navy stone, cyan water and yellow-green ledge palette. No soft painterly smearing, no photographic texture, no new objects, no changed silhouette, no moved plants, no extra illumination, no text, no frame. Open water stays unobstructed. Fine-density pixel art with restrained crisp edges and true newly resolved tiny details, not simply enlarged blurred pixels. Fill entire output canvas. Opaque artwork. SAME CROP AND COLORS as reference. Request at least 1600 pixels wide with same aspect.\nEdit target: r1-c1 only. Its source canvas is 637 by 394 pixels. Produce a newly rendered high-detail output at least 1600 pixels wide, ideally 1911 by 1182, maintaining that exact aspect and crop."
+    },
+    {
+      "tile": "r1-c2",
+      "source": "D:/gamejam-main/ArtDirection/reef-clarity-v04/tiles/r1-c2-source.png",
+      "generated": "C:/Users/95476/.codex/generated_images/01a0f4fe-470b-7ad2-ab2d-0e602bb28cb8/exec-30fcc36a-ce7b-46ca-beaf-cec5518418f7.png",
+      "output": "D:/gamejam-main/ArtDirection/reef-clarity-v04/tiles/r1-c2-hd.png",
+      "source_dimensions": [
+        598,
+        394
+      ],
+      "output_dimensions": [
+        1546,
+        1017
+      ],
+      "scale": [
+        2.5852842809364547,
+        2.581218274111675
+      ],
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "output_sha256": "44eac01696bc1c57c5e01c73543bcfc5829ae011f5c803b9cf5f72af2a762479",
+      "prompt": "Use case: precise-object-edit, game background texture SUPER-RESOLUTION. This is one rectangular crop of an existing underwater game map. Restore the EXACT crop at the highest possible output resolution with the SAME aspect ratio and EXACT same framing and geometry. Do not expand the crop or add any margin. Preserve every rock boundary, sand/moss ledge edge, stair, cave, opening, arch, pillar, seaweed and coral branch in the EXACT same relative coordinates. Game collisions already follow these shapes. This is detail restoration, NOT a new layout. Render much crisper, clean high-definition stylized pixel-art: distinct small navy stone blocks with clean subtle rim highlights, clear moss and sand grains, sharp individual seaweed blades and coral branches. Remove muddy JPEG blur; retain the original blue/navy stone, cyan water and yellow-green ledge palette. No soft painterly smearing, no photographic texture, no new objects, no changed silhouette, no moved plants, no extra illumination, no text, no frame. Open water stays unobstructed. Fine-density pixel art with restrained crisp edges and true newly resolved tiny details, not simply enlarged blurred pixels. Fill entire output canvas. Opaque artwork. SAME CROP AND COLORS as reference. Request at least 1600 pixels wide with same aspect.\nEdit target: r1-c2 only. Its source canvas is 598 by 394 pixels. Produce a newly rendered high-detail output at least 1600 pixels wide, ideally 1794 by 1182, maintaining that exact aspect and crop."
+    }
+  ]
+}

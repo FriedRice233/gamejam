@@ -1,0 +1,13 @@
+Reef clarity verification - 2026-10-01T04:07:27.3267134Z
+PASS: Imported detail resolution exceeds the original 1672 x 941 panorama: 5016 x 2823
+PASS: HD import is a full-resolution point-filtered, uncompressed, clamped texture without mipmaps
+PASS: Every environment material binds and enables the HD artwork
+PASS: Original environment shader identities remain assigned and compile without errors
+PASS: A before-install audit is available
+PASS: Same loaded scene
+PASS: Original panorama file remains unchanged
+PASS: Original shader identities, texture/mask bindings and grading properties remain unchanged
+PASS: Collider identities, transforms and shapes remain unchanged: 98
+PASS: Renderer geometry, original sprites, transforms and material assignments remain unchanged: 333
+PASS: World bounds, gameplay camera scale and player references remain unchanged
+RESULT: PASS

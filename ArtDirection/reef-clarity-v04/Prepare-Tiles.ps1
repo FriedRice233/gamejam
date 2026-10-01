@@ -18,7 +18,7 @@ for($row=0;$row -lt 3;$row++){
   $tile=$source.Clone([Drawing.Rectangle]::new($x,$y,$w,$h),[Drawing.Imaging.PixelFormat]::Format32bppArgb)
   $tile.Save((Join-Path $tilesPath ($id+'-source.png')),[Drawing.Imaging.ImageFormat]::Png)
   $tile.Dispose()
-  $records+=@{id=$id;x=$x;y=$y;width=$w;height=$h;coreLeft=$left;coreTop=$top;coreRight=$right;coreBottom=$bottom}
+  $records+=[pscustomobject]@{id=$id;x=$x;y=$y;width=$w;height=$h;coreLeft=$left;coreTop=$top;coreRight=$right;coreBottom=$bottom}
  }
 }
 @{sourceWidth=$source.Width;sourceHeight=$source.Height;outputScale=3;overlap=40;tiles=$records} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $PSScriptRoot 'tiles.json') -Encoding utf8

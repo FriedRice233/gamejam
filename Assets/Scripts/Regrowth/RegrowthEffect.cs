@@ -25,12 +25,15 @@ public class RegrowthEffect : MonoBehaviour
 
 public class RegrowthNutrient : MonoBehaviour
 {
-    RegrowthGame game;int heal,xp;float expires;
-    public void Initialize(RegrowthGame owner,int health,int experience){game=owner;heal=health;xp=experience;expires=Time.time+30;gameObject.AddComponent<RegrowthEffect>().Initialize(new Color(.6f,1,.45f),.2f,30);}
+    RegrowthGame game;int heal,xp;float expires,revealAt;bool visible;
+    public void Initialize(RegrowthGame owner,int health,int experience,bool showVisual=true){game=owner;heal=health;xp=experience;expires=Time.time+30;revealAt=Time.time+.6f;visible=showVisual;if(showVisual)gameObject.AddComponent<RegrowthEffect>().Initialize(new Color(.6f,1,.45f),.2f,30);}
     void Update()
     {
         if(game==null||game.actor==null){Destroy(gameObject);return;}
         if(Time.timeScale==0)return;
+        // The feeding sprite supplies the visual during a whip kill. If the
+        // player swims away before collection, the ordinary pickup reappears.
+        if(!visible&&Time.time>=revealAt){visible=true;gameObject.AddComponent<RegrowthEffect>().Initialize(new Color(.6f,1,.45f),.2f,Mathf.Max(.01f,expires-Time.time));}
         float d=Vector2.Distance(transform.position,game.actor.position);
         if(d<.9f){game.Nutrition(heal,xp);Destroy(gameObject);return;}
         if(d<4)transform.position=Vector3.MoveTowards(transform.position,game.actor.position,5*Time.deltaTime);

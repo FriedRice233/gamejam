@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>触手鞭打 · 游戏动效预览</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#051622;color:#e5f9ff;font:16px/1.7 system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:40px 24px}h1{font-size:30px;margin:0}p{color:#9ec6d1}
+img{display:block;width:100%;image-rendering:pixelated;border:1px solid #234551;border-radius:12px;margin:20px 0}
+.steps{display:flex;gap:16px;flex-wrap:wrap}.steps div{flex:1;min-width:200px;padding:18px;background:#102c38;border-radius:10px}
+strong{color:#6ef5e6}small{color:#9ec6d1}a{color:#6ef5e6}
+</style><main>
+<h1>空格 · 触手鞭打</h1><p>Unity 实际运行画面：第一击造成伤害，第二击击杀后才吞吃。循环预览。</p>
+<img src="whip-preview.gif" alt="像素章鱼伸出一条触手鞭打，击杀后张嘴吸入猎物">
+<div class="steps"><div><strong>01 · 后卷蓄力</strong><br>触手短暂收紧，保持嘴巴闭合。</div><div><strong>02 · 鞭打与回弹</strong><br>命中时出现局部像素水花，随后收回触手。</div><div><strong>03 · 击杀后吞吃</strong><br>确认击杀，张嘴吸入缩小的猎物，最后闭嘴。</div></div>
+<p>单次攻击约 0.36 秒；命中发生在 0.12 秒。保留 2.2 单位近战范围与 0.45 秒基础冷却。</p>
+<img src="attack-sequence.png" alt="鞭打及吞吃六帧动作分解">
+<small>保留当前主角原画、成长与游动表现。<a href="validation.txt">攻击验证记录</a></small>
+</main></html>

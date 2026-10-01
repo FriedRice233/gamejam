@@ -34,8 +34,9 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
     [System.NonSerialized] Sprite currentBody;
     [System.NonSerialized] RegrowthPlayerLimbRig currentRig;
     [System.NonSerialized] int[] vertexLimbs;
-    [System.NonSerialized] float[] growthDistances, growthWeights;
+    [System.NonSerialized] float[] growthDistances, growthWeights, growthBends;
     [System.NonSerialized] Vector2[] growthAxes;
+    [System.NonSerialized] float[] growthStemLengths;
     [SerializeField, HideInInspector] int[] paintedSlots = { -1, -1, -1, -1, -1, -1, -1, -1 };
     [SerializeField, HideInInspector] int mappedMask, mappedCount = -1;
     [SerializeField, HideInInspector] float[] limbGrowth = new float[8];
@@ -49,6 +50,7 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
     int visibleCount, visibleMask;
     float biteUntil, hurtUntil, dashUntil, lastTime, swim;
     bool feeding;
+    RegrowthMealEffect feedingSource;
     Vector3 lastPosition;
 
     public RegrowthPlayerArt Art { get { return art; } }
@@ -223,7 +225,9 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
             freeWeights != null && freeWeights.Length == count && limbDirections != null &&
             limbDirections.Length == count && waveDelays != null && waveDelays.Length == count &&
             vertexLimbs != null && vertexLimbs.Length == count && growthDistances != null &&
-            growthDistances.Length == count && growthAxes != null &&
+            growthDistances.Length == count && currentRig != null && growthAxes != null &&
+            growthAxes.Length == currentRig.roots.Length && growthStemLengths != null && growthStemLengths.Length == growthAxes.Length &&
+            growthBends != null && growthBends.Length == count &&
             growthWeights != null && growthWeights.Length == count && portraitMesh != null &&
             portraitFaceMesh != null && portraitMaterial != null && currentBody != null;
     }
@@ -278,6 +282,7 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
         waveDelays = new float[vertices];
         vertexLimbs = new int[vertices];
         growthDistances = new float[vertices];
+        growthBends = new float[vertices];
         growthWeights = new float[vertices];
         var uv = new Vector2[vertices];
         var triangles = new int[cells.Count * 6];
@@ -540,6 +545,7 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
     void BuildGrowthCoordinates(Sprite sprite, Color32[] pixels)
     {
         growthAxes = new Vector2[currentRig.roots.Length];
+        growthStemLengths = new float[growthAxes.Length];
         var anchors = new float[growthAxes.Length];
         for (int limb = 0; limb < growthAxes.Length; limb++)
         {
@@ -549,7 +555,7 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
             anchors[limb] = Vector2.Dot(currentRig.roots[limb], axis);
         }
         // Every branch has one fixed cross-section. Place it beyond its painted
-        // joins with the head/other arms, so shortening cannot open a seam. A
+        // joins with the head and adjacent roots, so shortening cannot open a seam. A
         // single plane also avoids shearing pixels along a curved head contour.
         var joins = new Dictionary<Vector3, int>();
         var solid = new bool[rest.Length];
@@ -577,7 +583,11 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
             if (owner < 0) continue;
             int joined;
             joins.TryGetValue(rest[index], out joined);
-            if (solid[index] && (joined & (joined - 1)) != 0)
+            bool rootJoin = (joined & (1 << 8)) != 0 ||
+                Vector2.Distance(rest[index], currentRig.roots[owner]) <= .12f;
+            // A curled tip touching a neighbour (or a faint glow between arms)
+            // is not a root attachment: it may separate as this arm shortens.
+            if (solid[index] && rootJoin && (joined & (joined - 1)) != 0)
                 anchors[owner] = Mathf.Max(anchors[owner], Vector2.Dot(rest[index], growthAxes[owner]));
             int first = index - index % 4;
             for (int corner = first; corner < first + 4; corner++)
@@ -594,6 +604,50 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
             growthDistances[index] = Mathf.Max(0, distance);
             growthWeights[index] = Mathf.SmoothStep(0, 1, Mathf.Clamp01(distance * sprite.pixelsPerUnit / 2f));
         }
+        // Shorten the centre curve along with the arm, while retaining every
+        // cross-section's painted thickness. Keeping a full-size curl on a short
+        // stem otherwise folds its silhouette into a sharp hook.
+        float step = 2f / sprite.pixelsPerUnit;
+        for (int limb = 0; limb < growthAxes.Length; limb++)
+        {
+            Vector2 axis = growthAxes[limb], normal = new Vector2(-axis.y, axis.x);
+            float length = 0;
+            var samples = new List<Vector2>();
+            for (int first = 0; first < rest.Length; first += 4)
+            {
+                if (!solid[first] || vertexLimbs[first] != limb) continue;
+                Vector2 center = (rest[first] + rest[first + 3]) * .5f;
+                float along = Vector2.Dot(center, axis) - anchors[limb];
+                samples.Add(new Vector2(along, Vector2.Dot(center, normal)));
+                length = Mathf.Max(length, along);
+            }
+            // Keep the rounded tip at its native size, including its outline.
+            // Only the connecting stem shortens; the cap moves as one piece.
+            float capLength = Mathf.Min(8f / sprite.pixelsPerUnit, length * .3f);
+            growthStemLengths[limb] = Mathf.Max(step, length - capLength);
+            int sections = Mathf.Max(2, Mathf.CeilToInt(length / step) + 1);
+            var centers = new float[sections];
+            for (int section = 0; section < sections; section++)
+            {
+                float total = 0, weight = 0, closest = float.PositiveInfinity, fallback = 0;
+                foreach (Vector2 sample in samples)
+                {
+                    float d = Mathf.Abs(sample.x - section * step);
+                    if (d < closest) { closest = d; fallback = sample.y; }
+                    float w = Mathf.Max(0, 1 - d / (step * 3));
+                    total += sample.y * w; weight += w;
+                }
+                centers[section] = weight > 0 ? total / weight : fallback;
+            }
+            for (int index = 0; index < rest.Length; index++)
+            {
+                if (vertexLimbs[index] != limb || growthDistances[index] <= 0) continue;
+                float section = Mathf.Clamp(Mathf.Min(growthDistances[index], growthStemLengths[limb]) / step, 0, sections - 1);
+                int lower = Mathf.FloorToInt(section);
+                float center = Mathf.Lerp(centers[lower], centers[Mathf.Min(lower + 1, sections - 1)], section - lower);
+                growthBends[index] = (center - centers[0]) * growthWeights[index];
+            }
+        }
     }
 
     static float GrowthAt(float age)
@@ -605,7 +659,11 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
     }
 
     public void PlayBite() { biteUntil = Time.time + .18f; }
-    public void SetFeeding(bool value) { feeding = value; }
+    public void SetFeeding(RegrowthMealEffect source, bool value)
+    {
+        if (value) { feedingSource = source; feeding = true; }
+        else if (feedingSource == source) { feedingSource = null; feeding = false; }
+    }
     public void PlayHurt() { hurtUntil = Time.time + .7f; }
     public void PlayDash() { dashUntil = Time.time + .24f; }
 
@@ -674,7 +732,12 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
                 // Integrating the collar's smoothstep keeps axial derivatives
                 // between size and one, even for a quarter-length newborn arm.
                 float integral = collar * (t * t * t - .5f * t * t * t * t) + Mathf.Max(0, distance - collar);
+                float capDistance = Mathf.Max(0, distance - growthStemLengths[ordinal]);
+                float capT = Mathf.Clamp01(capDistance / collar);
+                integral -= collar * (capT * capT * capT - .5f * capT * capT * capT * capT) + Mathf.Max(0, capDistance - collar);
                 Vector2 shortening = growthAxes[ordinal] * ((1 - size) * integral);
+                Vector2 normal = new Vector2(-growthAxes[ordinal].y, growthAxes[ordinal].x);
+                shortening += normal * ((1 - size) * growthBends[i]);
                 point.x -= shortening.x;
                 point.y -= shortening.y;
             }
@@ -889,7 +952,7 @@ public sealed class RegrowthPlayerVisual : MonoBehaviour
         freeWeights = waveDelays = null;
         limbDirections = null;
         vertexLimbs = null;
-        growthDistances = growthWeights = null;
+        growthDistances = growthWeights = growthBends = growthStemLengths = null;
         growthAxes = null;
     }
 

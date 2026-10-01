@@ -1,4 +1,4 @@
-Player runtime validation - 2026-10-01T03:19:54.0832228Z
+Player runtime validation - 2026-10-01T04:13:16.8522410Z
 PASS: Fresh player shows exactly four tentacles
 PASS: Manual detach remains disabled under damage-only severing rules
 PASS: Nutrition begins only the new slot at quarter size
@@ -23,7 +23,7 @@ PASS: Camouflage skill still activates
 PASS: Camouflage fades the expression overlay
 PASS: Camouflage consistently fades every seamless-body vertex
 PASS: Bite cancels camouflage with new artwork
-PASS: Bite switches to the generated open-mouth frame
+PASS: A missed tentacle whip does not open the feeding mouth
 PASS: Jet dash switches to the generated swimming frame
 PASS: Damage switches to the generated hurt frame
 PASS: Defeat switches to the generated defeated frame

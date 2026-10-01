@@ -1,0 +1,24 @@
+空格触手鞭打 v01
+
+已接入 Assets/Scenes/Level.unity 使用的 RegrowthGame。
+表现：现有主角的一条触手后卷、伸出鞭打、回弹；局部像素水痕和命中水花。空挥和非致命命中不出现吞吃表情。确认击杀后，以无碰撞的猎物图像完成缩小吸入、张嘴、闭嘴动作。
+
+节奏：0–65 ms 后卷；65–120 ms 出鞭；120 ms 结算一次伤害；155–360 ms 收回。击杀后吞吃约 530 ms。
+规则：沿原有前方判定寻找最近目标，保留 2.2 单位近战距离、2 点基础伤害、0.45 秒基础冷却。在命中帧重新验证距离和墙体遮挡。
+奖励：保留原 EnemyDefeated/Nutrition 结算；吞吃动画不另发经验或治疗。吞吃期间暂隐营养光圈，玩家离开导致未收集时，0.6 秒后恢复原营养拾取显示。
+菜单暂停会冻结攻击与吞吃，死亡取消未命中攻击，胜利时收尾动画仍可完成。
+
+预览：preview.html、whip-preview.gif、attack-sequence.png。
+GIF 由 Unity 摄像机输出的 100 帧直接编码，第一击非致命，第二击致命；末尾额外停留 0.5 秒。
+
+验证：32 项攻击专项检查通过；245 项现有玩法规则检查通过；主角运行时美术检查通过。Unity 编译完成，recentErrors 为空。
+早期玩法检查曾在活场景的生物数量断言处失败，最终完整重跑通过；专项测试使用隔离对象，不修改用户进度。
+
+主要新增：
+Assets/Scripts/Regrowth/RegrowthMeleeAttack.cs
+Assets/Scripts/Regrowth/RegrowthMealEffect.cs
+Assets/Editor/RegrowthMeleeValidation.cs
+
+重跑：Tools/Unity-Link.ps1 verifyMelee、captureMelee（Level 运行模式）；export-preview.py 只将摄像机原帧打包为 GIF。
+
+修改前代码存于 before/。同期有其他工作修改主角触手生长，因此撤回时应按鞭打/吞吃接入片段撤销，不能用 before/ 整份覆盖当前 RegrowthPlayerVisual.cs。原主角与鱼类图片未改动。

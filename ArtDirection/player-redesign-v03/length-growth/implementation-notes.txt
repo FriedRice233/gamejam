@@ -1,0 +1,9 @@
+Length-only tentacle growth
+
+New arms keep their painted transverse thickness from birth. The stem and its centre curve extend through the existing 25/50/75/100 growth factors at ages 0/1/2/3 seconds. A rounded terminal cap keeps its original size and translates with the extending stem. The factors apply to the extensible stem; the fixed root and cap are excluded from length compression. No birth-time or gameplay rule changed.
+
+All 110 isolated growth assertions pass, covering 36 possible individual slots across 1-8 arm forms and 720 painted cross-section measurements. Cross-section thickness stays within one source pixel of the full pose, including the existing water sway. Head stability, other-arm isolation, connected silhouettes, unflipped painted triangles, paused growth, independent birth times, and the real skill portrait are checked.
+
+Actual Play Mode validation also passes: nutrition unlocks 4-8 arms, all 256 intact-slot masks, damage-only severing, healing and regrowth, expressions, camouflage, and fixed body collider.
+
+length-growth.gif is captured from Unity at 800x400: fifth arm followed by eighth arm, 3.5 seconds each. length-stages.png shows ages 0/1/2/3 seconds, fifth arm in the first row and eighth arm in the second. all-eight-newborn-slots.png covers all eight logical newborn slots.

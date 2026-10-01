@@ -1,0 +1,14 @@
+Reef clarity before captures - 2026-10-01T04:06:56.2708303Z
+CAPTURE: ArtDirection/reef-clarity-v04/before-spawn.png; center=(0.00, 0.00); orthographic size=5.5; 1600 x 900
+CAPTURE: ArtDirection/reef-clarity-v04/before-central.png; center=(22.00, -11.00); orthographic size=5.5; 1600 x 900
+CAPTURE: ArtDirection/reef-clarity-v04/before-east-arch.png; center=(54.00, -6.00); orthographic size=5.5; 1600 x 900
+CAPTURE: ArtDirection/reef-clarity-v04/before-west-deep.png; center=(0.00, -25.00); orthographic size=5.5; 1600 x 900
+PASS: Same loaded scene
+PASS: Original panorama file remains unchanged
+PASS: Original shader identities, texture/mask bindings and grading properties remain unchanged
+PASS: Collider identities, transforms and shapes remain unchanged: 98
+PASS: Renderer geometry, original sprites, transforms and material assignments remain unchanged: 333
+PASS: World bounds, gameplay camera scale and player references remain unchanged
+PASS: Original scene unsaved status preserved
+Camera, overview, parallax roots, renderer visibility and property blocks restored; no actor movement or physics steps.
+RESULT: PASS

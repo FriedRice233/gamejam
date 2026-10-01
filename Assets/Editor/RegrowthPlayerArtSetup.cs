@@ -423,7 +423,8 @@ public static class RegrowthPlayerArtSetup
                 "Fixed body-only hitbox remains independent of the selected silhouette and expression", report, failures);
             int visibleLines = game.actor.GetComponentsInChildren<LineRenderer>().Count(line => line.enabled);
             Check(visibleLines == 0, "No old colored line tentacles remain visible", report, failures);
-            MeshRenderer[] bodyRenderers = game.actor.GetComponentsInChildren<MeshRenderer>(true);
+            MeshRenderer[] bodyRenderers = game.actor.GetComponentsInChildren<MeshRenderer>(true)
+                .Where(renderer => renderer.GetComponent<RegrowthCombatPixels>() == null).ToArray();
             SpriteRenderer[] faceRenderers = game.actor.GetComponentsInChildren<SpriteRenderer>(true)
                 .Where(renderer => renderer != body).ToArray();
             Check(bodyRenderers.Length == 1 && bodyRenderers[0] == visual.BodyRenderer &&
@@ -438,6 +439,7 @@ public static class RegrowthPlayerArtSetup
                 if (!oldRemnantObjects.Contains(remnant.gameObject)) Object.DestroyImmediate(remnant.gameObject);
             foreach (RegrowthEffect effect in Object.FindObjectsOfType<RegrowthEffect>())
                 if (!oldEffects.Contains(effect.gameObject)) Object.DestroyImmediate(effect.gameObject);
+            if (game.MeleeAttack != null) game.MeleeAttack.Cancel();
             snapshot.Restore();
             visualSnapshot.Restore();
             game.enemies.Clear(); game.enemies.AddRange(savedEnemies);

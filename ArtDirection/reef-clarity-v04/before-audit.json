@@ -1,0 +1,14 @@
+{
+    "scenePath": "Assets/Scenes/Level.unity",
+    "originalArtworkHash": "58AF499F09358498164E246D084C71329838BADB3D5D7902C73959F791659F5C",
+    "materialBindingsHash": "FF9D4D9816D0FCAD1FBEB0B1FDB40612FA54C3465D92E770155C9A5CA1BF7458",
+    "colliderHash": "EDAEBDB5BCEF62CE91E35C84B9C7C3479B47C73F419C04737692C8F751643009",
+    "geometryHash": "6544EEA79D1F0AC201633E8D76572675D99D7DEA5EE8900ED339C793418166C7",
+    "worldSettingsHash": "8179EA3AB82573CD101EA0357C33258D04ABC114E9A827DE936B672F606BA9A8",
+    "colliderCount": 98,
+    "rendererCount": 333,
+    "environmentMaterials": [
+        "Assets/Regrowth/OpenedReef.mat",
+        "Assets/Textures/ReferenceReef/Reference Reef Unlit.mat"
+    ]
+}

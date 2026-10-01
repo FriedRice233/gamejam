@@ -1,0 +1,50 @@
+{
+  "createdUtc": "2026-10-01T04:04:17.8907494Z",
+  "mode": "built-in image_gen",
+  "intent": "edit",
+  "prompt": "Use case: precise-object-edit, game background texture SUPER-RESOLUTION. This is one rectangular crop of an existing underwater game map. Restore the EXACT crop at the highest possible output resolution with the SAME aspect ratio and EXACT same framing and geometry. Do not expand the crop or add any margin. Preserve every rock boundary, sand/moss ledge edge, stair, cave, opening, arch, pillar, seaweed and coral branch in the EXACT same relative coordinates. Game collisions already follow these shapes. This is detail restoration, NOT a new layout. Render much crisper, clean high-definition stylized pixel-art: distinct small navy stone blocks with clean subtle rim highlights, clear moss and sand grains, sharp individual seaweed blades and coral branches. Remove muddy JPEG blur; retain the original blue/navy stone, cyan water and yellow-green ledge palette. No soft painterly smearing, no photographic texture, no new objects, no changed silhouette, no moved plants, no extra illumination, no text, no frame. Open water stays unobstructed. Fine-density pixel art with restrained crisp edges and true newly resolved tiny details, not simply enlarged blurred pixels. Fill entire output canvas. Opaque artwork. SAME CROP AND COLORS as reference. Request at least 1600 pixels wide with same aspect.",
+  "tiles": [
+    {
+      "id": "r0-c0",
+      "source": "D:\\gamejam-main\\ArtDirection\\reef-clarity-v04\\tiles\\r0-c0-source.png",
+      "generated": "C:/Users/95476/.codex/generated_images/01a0f526-d22e-79c0-be0d-a11fa697f40c/exec-80c67f91-4a84-44b5-9f3a-12a80de680b9.png",
+      "saved": "D:\\gamejam-main\\ArtDirection\\reef-clarity-v04\\tiles\\r0-c0-hd.png",
+      "sourceWidth": 597,
+      "sourceHeight": 353,
+      "outputWidth": 1632,
+      "outputHeight": 964,
+      "scaleX": 2.7336683417085426,
+      "scaleY": 2.7308781869688383,
+      "sha256": "94CC663223325F8D9AC33C948F628C41CA796C997D18B24B677076BBD592A3ED",
+      "inspection": "No added borders; original crop composition retained with crisper stone, moss, coral, and seaweed detail. Small generated landmark variation requires assembly registration."
+    },
+    {
+      "id": "r0-c1",
+      "source": "D:\\gamejam-main\\ArtDirection\\reef-clarity-v04\\tiles\\r0-c1-source.png",
+      "generated": "C:/Users/95476/.codex/generated_images/01a0f526-d22e-79c0-be0d-a11fa697f40c/exec-d70eae69-271e-4af6-b08f-8b2da59c0cf6.png",
+      "saved": "D:\\gamejam-main\\ArtDirection\\reef-clarity-v04\\tiles\\r0-c1-hd.png",
+      "sourceWidth": 637,
+      "sourceHeight": 353,
+      "outputWidth": 1686,
+      "outputHeight": 933,
+      "scaleX": 2.6467817896389323,
+      "scaleY": 2.643059490084986,
+      "sha256": "5CA1235F043BF70FA868D5D0BE30F6247CC92958FD2F078EDAE5F8933C0EDA5D",
+      "inspection": "No added borders; original crop composition retained with crisper stone, moss, coral, and seaweed detail. Small generated landmark variation requires assembly registration."
+    },
+    {
+      "id": "r0-c2",
+      "source": "D:\\gamejam-main\\ArtDirection\\reef-clarity-v04\\tiles\\r0-c2-source.png",
+      "generated": "C:/Users/95476/.codex/generated_images/01a0f526-d22e-79c0-be0d-a11fa697f40c/exec-4aa74abe-a4a5-4414-82c9-9378030e1073.png",
+      "saved": "D:\\gamejam-main\\ArtDirection\\reef-clarity-v04\\tiles\\r0-c2-hd.png",
+      "sourceWidth": 598,
+      "sourceHeight": 353,
+      "outputWidth": 1633,
+      "outputHeight": 963,
+      "scaleX": 2.730769230769231,
+      "scaleY": 2.728045325779037,
+      "sha256": "5E77E5B214E764D5CE53087A150CC4781F8355129E5B72EBA1E1143A11BEDF8C",
+      "inspection": "No added borders; original crop composition retained with crisper stone, moss, coral, and seaweed detail. Small generated landmark variation requires assembly registration."
+    }
+  ]
+}

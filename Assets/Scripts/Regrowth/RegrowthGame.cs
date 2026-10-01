@@ -280,7 +280,7 @@ public class RegrowthGame : MonoBehaviour
         if(e.kind>=4)ElitesDefeated++;
         int heal=e.kind>=4?3:1,xp=e.kind>=4?20:5;
         if(eaten)Nutrition(heal,xp);
-        else {var go=new GameObject("Nutrition");go.transform.position=e.transform.position;go.AddComponent<RegrowthNutrient>().Initialize(this,heal,xp);}
+        else {var go=new GameObject("Nutrition");go.transform.position=e.transform.position;go.AddComponent<RegrowthNutrient>().Initialize(this,heal,xp,MeleeAttack==null||!MeleeAttack.ResolvingHit);}
     }
     void SpawnNormal(bool deep,int kind)
     {

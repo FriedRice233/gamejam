@@ -1,0 +1,23 @@
+[
+  {
+    "output": "ArtDirection\\reef-clarity-v04\\tiles\\r2-c0-hd.png",
+    "id": "r2-c0",
+    "height": 966,
+    "width": 1629,
+    "source": "C:/Users/95476/.codex/generated_images/01a0f4f4-58dc-7db3-b1a5-f0f65711c35f/exec-df47560c-5260-4d79-a90c-30579d95e187.png"
+  },
+  {
+    "output": "ArtDirection\\reef-clarity-v04\\tiles\\r2-c1-hd.png",
+    "id": "r2-c1",
+    "height": 935,
+    "width": 1683,
+    "source": "C:/Users/95476/.codex/generated_images/01a0f4f4-58dc-7db3-b1a5-f0f65711c35f/exec-96ce3c94-5e05-41c9-a74e-690d5eb7350d.png"
+  },
+  {
+    "output": "ArtDirection\\reef-clarity-v04\\tiles\\r2-c2-hd.png",
+    "id": "r2-c2",
+    "height": 965,
+    "width": 1630,
+    "source": "C:/Users/95476/.codex/generated_images/01a0f4f4-58dc-7db3-b1a5-f0f65711c35f/exec-81f62d35-5a97-4acc-94cb-38afd3259d3e.png"
+  }
+]
