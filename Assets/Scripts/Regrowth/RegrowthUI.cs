@@ -39,7 +39,6 @@ public partial class RegrowthUI : MonoBehaviour
         Fill(new Rect(946,22,310,100),navy);
         Label(964,30,280,25,game.actor.position.y<game.deepBoundaryY?"深水区  /  THE ABYSS":"浅水区  /  SUNLIT REEF");
         Label(964,61,280,48,"分数  "+game.Score+"   ·   ESC 暂停\n精英击败  "+game.ElitesDefeated+" / "+game.EliteTotal,small);
-        Label(30,207,440,65,"WASD 游动  ·  空格 触手鞭打\n"+game.explorationHint,small);
         SkillHUD();
         if(Button(new Rect(993,136,255,48),"TAB   触手 / 技能"))game.ToggleMenu();
         if(Time.unscaledTime<game.noticeUntil){Fill(new Rect(340,548,600,56),navy);Label(358,557,564,46,game.notice,small);}

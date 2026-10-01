@@ -43,7 +43,6 @@ public partial class RegrowthUI
         Rect xp=RegrowthHealthBarSkin.Draw(new Rect(18,100,318.5f*.75f,100.1f*.75f),healthBars.experienceFrame,healthBars.experienceFill,healthBars.experienceWell,ExperienceBarRatio);
         BarLabel(hp,"生命  "+game.Health+" / "+game.MaxHealth,barValue);
         BarLabel(new Rect(xp.x,xp.center.y-12,xp.width,24),GrowthComplete?"生长经验  MAX":"经验  "+game.Experience+" / 20",experienceValue);
-        BarLabel(new Rect(28,181,306,22),"触手  "+game.LivingCount+" / "+game.UnlockedCount+"   ·   "+(GrowthComplete?"完全生长":"升级生命 +9"),enemyCaption);
     }
     public RegrowthEnemy ActiveBoss()
     {

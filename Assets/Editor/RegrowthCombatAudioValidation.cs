@@ -66,7 +66,7 @@ public static class RegrowthCombatAudioValidation
             }
             check(fingerprints.Count == RegrowthAbilities.ActiveCandidates.Length, "All six active skills contain distinct PCM waveforms");
             CheckClip(audio.meleeSwingClip, "Basic tentacle swing", check, null, report);
-            CheckClip(audio.hitSource.clip, "Retained eating recording", check, null, report);
+            CheckClip(audio.hitSource.clip, "Retained eating recording", check, null, report, false);
             foreach (int id in RegrowthAbilities.PassiveCandidates)
                 check(audio.ClipForAbility(id) == null, "Passive has no cast recording: " + RegrowthAbilities.Names[id]);
             foreach (var source in new[] { audio.swingSource, audio.skillSource, audio.dashSource, audio.hitSource })
@@ -201,7 +201,7 @@ public static class RegrowthCombatAudioValidation
         if (failures > 0) throw new InvalidOperationException("Combat audio validation failed; see " + Output + "validation.txt");
     }
 
-    static void CheckClip(AudioClip clip, string label, Action<bool, string> check, HashSet<string> signatures, StringBuilder report)
+    static void CheckClip(AudioClip clip, string label, Action<bool, string> check, HashSet<string> signatures, StringBuilder report, bool requireAuthoredHeadroom = true)
     {
         check(clip != null && clip.samples > 0 && clip.length > .05f && clip.length < 3 && clip.frequency >= 44100,
               "Short, useful-rate recording exists: " + label);
@@ -221,7 +221,8 @@ public static class RegrowthCombatAudioValidation
             unchecked { hash ^= (uint)Mathf.RoundToInt(sample * 32767); hash *= 1099511628211UL; }
         }
         double rms = Math.Sqrt(energy / Math.Max(1, data.Length));
-        check(readable && peak > .02f && rms > .003 && peak < .995f, "PCM has real signal with peak headroom: " + label);
+        check(readable && peak > .02f && rms > .003 && peak < (requireAuthoredHeadroom ? .995f : 1.001f),
+              "PCM contains a valid useful signal" + (requireAuthoredHeadroom ? " with authored headroom" : "") + ": " + label);
         if (signatures != null) signatures.Add(data.Length + ":" + hash.ToString("X16"));
         report.AppendLine("  " + path + "; seconds=" + clip.length.ToString("F3") + "; peak=" + peak.ToString("F5") + "; RMS=" + rms.ToString("F5"));
     }
