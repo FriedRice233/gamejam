@@ -45289,6 +45289,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 38d434baaefc9084ba62f4d0c895a02e, type: 2}
   actor: {fileID: 1801801345}
   gameCamera: {fileID: 219450538}
+  playerBodyCollider: {fileID: 1801801349}
   world:
     serializedVersion: 2
     x: -20
@@ -46902,7 +46903,18 @@ MonoBehaviour:
   abilities: 0000000001000000020000000300000004000000050000000600000007000000
   runAbilityPool: 0000000000000000000000000000000000000000000000000000000000000000
   abilityKeys: 00000000000000000000000000000000000000000000000000000000000000000000000000000000
+  skillAcquiredOrder: 0000000000000000000000000000000000000000000000000000000000000000
+  skillAcquisitionCounter: 0
   readyAt:
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  - 0
+  cooldownDuration:
   - 0
   - 0
   - 0
@@ -46927,7 +46939,10 @@ MonoBehaviour:
   facing: {x: 1, y: 0}
   cutReadyAt: 0
   notice: 
+  noticeKey: 
+  noticeArguments: []
   newSkillName: 
+  newSkillAbilityId: -1
   newSkillAt: -10
   noticeUntil: 0
   fastWaterUntil: 0
@@ -52823,6 +52838,7 @@ GameObject:
   - component: {fileID: 1801801347}
   - component: {fileID: 1801801346}
   - component: {fileID: 1801801348}
+  - component: {fileID: 1801801349}
   m_Layer: 0
   m_Name: Octopus
   m_TagString: Player
@@ -52929,6 +52945,39 @@ MonoBehaviour:
   dashSource: {fileID: 1817225922}
   hitSource: {fileID: 15828688}
   soundscape: {fileID: 777528482}
+  swingSource: {fileID: 0}
+  skillSource: {fileID: 0}
+  castSource: {fileID: 0}
+  meleeSwingClip: {fileID: 0}
+  abilityClips:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  activeSkillGain: 1.25
+  mixGroup: {fileID: 0}
+--- !u!58 &1801801349
+CircleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1801801344}
+  m_Enabled: 1
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_UsedByComposite: 0
+  m_Offset: {x: 0, y: 0}
+  serializedVersion: 2
+  m_Radius: 0.42
 --- !u!1 &1809899218
 GameObject:
   m_ObjectHideFlags: 0

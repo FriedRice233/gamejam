@@ -1,0 +1,24 @@
+Adjustable player circle and wall movement validation - 2026-10-01T09:29:09.5897357Z
+PASS: The running Octopus has exactly one enabled CircleCollider2D used for enemy contact
+PASS: No enabled legacy fish, polygon, box or capsule shape remains on the player root
+LIVE: radius=0.42, offset=(0, 0), scale=(1, 1, 1)
+PASS: The player circle has a positive editable radius and leaves terrain blocking to swept movement
+PASS: Repeated initialization retains authored Radius and Offset without adding duplicate circles
+PASS: A leftover legacy root capsule is removed or immediately disabled
+PASS: Repeated diagonal swimming slides up a wall instead of sticking or entering it
+DIAGONAL: (1.519043, 4.8046875)
+PASS: A fast 12-unit dash is stopped by a thin wall without tunnelling
+PASS: The protagonist can immediately retreat after contacting a wall
+PASS: Changing CircleCollider2D Radius changes actual wall clearance
+PASS: Eight-arm body scale 1.52 also scales the wall collision radius
+PASS: An edited CircleCollider2D Offset is used for wall collision
+PASS: The growth fixture starts with a genuinely overlapping enlarged player circle
+PASS: Increasing radius while touching terrain recovers from overlap even without movement input
+PASS: The recovered larger circle can swim freely away from the wall
+PASS: A diagonal dash into two meeting walls stops safely at the corner
+PASS: World edges contain the complete circle with edited Radius, Offset and body scale
+PASS: Opposite world edges also use circle size instead of the old fixed margin
+PASS: Terrain triggers and solid shapes outside terrainLayers do not block swimming
+PASS: Zero displacement stays finite and preserves a clear player position
+PASS: Validation leaves the live actor, authored collider, current body reference and game time unchanged
+RESULT: PASS; failures=0

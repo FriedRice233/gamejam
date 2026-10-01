@@ -193,6 +193,8 @@ public static class CodexLocalLink
                 case "verifyFishPixels": FishPixelArtValidation.Verify(); break;
                 case "previewFishPixels": FishPixelArtPreview.Capture(); break;
                 case "installPlayerArt": RegrowthPlayerArtSetup.Install(); break;
+                case "installPlayerCollision": RegrowthPlayerCollisionSetup.Install(); break;
+                case "verifyPlayerCollision": RegrowthPlayerCollisionSetup.Verify(); break;
                 case "validatePlayerArt": RegrowthPlayerArtSetup.Validate(); break;
                 case "previewPlayerArt": RegrowthPlayerArtSetup.CapturePreview(); break;
                 case "verifyPlayerArtRuntime": RegrowthPlayerArtSetup.VerifyRuntime(); break;

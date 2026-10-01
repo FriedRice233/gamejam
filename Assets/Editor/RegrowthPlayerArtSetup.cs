@@ -417,9 +417,9 @@ public static class RegrowthPlayerArtSetup
             visual.RefreshVisual(idleTime + 3.7f);
             Check(visual.CurrentFaceSprite == game.playerArt.faceBlink,
                 "Periodic blinking uses the generated closed-eye frame", report, failures);
-            var collider = game.BodyCollider as CapsuleCollider2D;
-            Check(collider != null && Vector2.Distance(collider.size, game.playerArt.colliderSize) < .001f &&
-                Vector2.Distance(collider.offset, game.playerArt.colliderOffset) < .001f,
+            var collider = game.BodyCollider as CircleCollider2D;
+            Check(collider != null && collider.enabled && collider.radius > 0 &&
+                game.actor.GetComponents<Collider2D>().Count(shape => shape.enabled) == 1,
                 "Fixed body-only hitbox remains independent of the selected silhouette and expression", report, failures);
             int visibleLines = game.actor.GetComponentsInChildren<LineRenderer>().Count(line => line.enabled);
             Check(visibleLines == 0, "No old colored line tentacles remain visible", report, failures);

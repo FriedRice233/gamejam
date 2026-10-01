@@ -1,0 +1,9 @@
+Adjustable protagonist circle installed - 2026-10-01T09:28:41.4824718Z
+Scene: Assets/Scenes/Level.unity
+Actor: Octopus
+Component: CircleCollider2D
+Radius: 0.42
+Offset: (0, 0)
+Existing authored Radius and Offset are retained on repeated installation and at startup.
+Movement and enemy contact share this circle. Solid terrain is handled by swept movement.
+Select Octopus in edit mode and adjust Circle Collider 2D > Radius or Edit Collider to save a size change.

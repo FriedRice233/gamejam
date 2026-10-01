@@ -22,7 +22,18 @@ public class RegrowthGame : MonoBehaviour
     public RegrowthSwimFrames[] swimFrames;
     public Transform actor;
     public Camera gameCamera;
-    public Collider2D BodyCollider { get; private set; }
+    [SerializeField, HideInInspector] CircleCollider2D playerBodyCollider;
+    public Collider2D BodyCollider
+    {
+        get
+        {
+            if(playerBodyCollider==null&&actor!=null)playerBodyCollider=actor.GetComponent<CircleCollider2D>();
+            return playerBodyCollider;
+        }
+    }
+    const float CollisionSkin=.025f;
+    readonly RaycastHit2D[] playerCastHits=new RaycastHit2D[32];
+    readonly Collider2D[] playerOverlaps=new Collider2D[32];
     public Rect world = new Rect(-35, -45, 70, 65);
     public LayerMask terrainLayers=1<<8;
     public Material fishPixelMaterial;
@@ -182,17 +193,13 @@ public class RegrowthGame : MonoBehaviour
         InitializeAbilityPool();
         if(playerArt!=null&&playerArt.IsComplete)bodySprite=playerArt.bodyForms[4];
         body=actor.GetComponent<SpriteRenderer>();body.sprite=bodySprite;
+        EnsurePlayerCollider();
         if(playerArt!=null&&playerArt.IsComplete)
         {
-            var collider=actor.gameObject.AddComponent<CapsuleCollider2D>();
-            collider.size=playerArt.colliderSize;collider.offset=playerArt.colliderOffset;
-            collider.direction=playerArt.colliderSize.x>playerArt.colliderSize.y?CapsuleDirection2D.Horizontal:CapsuleDirection2D.Vertical;
-            collider.isTrigger=true;BodyCollider=collider;
             PlayerVisual=actor.GetComponent<RegrowthPlayerVisual>();
             if(PlayerVisual==null)PlayerVisual=actor.gameObject.AddComponent<RegrowthPlayerVisual>();
             PlayerVisual.Initialize(this,body);
         }
-        else BodyCollider=RegrowthContact.AddBody(body);
         SkillVisual=actor.GetComponent<RegrowthSkillVisual>();
         if(SkillVisual==null)SkillVisual=actor.gameObject.AddComponent<RegrowthSkillVisual>();
         SkillVisual.Initialize(this);
@@ -228,13 +235,102 @@ public class RegrowthGame : MonoBehaviour
             nextRespawn=Time.time+tuning.respawnSeconds;
         }
     }
+    public CircleCollider2D EnsurePlayerCollider()
+    {
+        if(actor==null)return null;
+        playerBodyCollider=actor.GetComponent<CircleCollider2D>();
+        if(playerBodyCollider==null)
+        {
+            playerBodyCollider=actor.gameObject.AddComponent<CircleCollider2D>();
+            playerBodyCollider.radius=.42f;
+            playerBodyCollider.offset=playerArt!=null?playerArt.colliderOffset:Vector2.zero;
+        }
+        // Reuse the authored circle: Radius and Offset belong to the Inspector.
+        playerBodyCollider.enabled=true;
+        playerBodyCollider.isTrigger=true;
+        foreach(Collider2D legacy in actor.GetComponents<Collider2D>())
+        {
+            if(legacy==playerBodyCollider)continue;
+            legacy.enabled=false;
+            if(Application.isPlaying)Destroy(legacy);else DestroyImmediate(legacy);
+        }
+        return playerBodyCollider;
+    }
+
     public void MoveActor(Vector2 delta)
     {
-        Vector2 pos=actor.position;
-        var hit=Physics2D.CircleCast(pos,.42f,delta.normalized,delta.magnitude,terrainLayers);
-        if(hit.collider!=null)delta=delta.normalized*Mathf.Max(0,hit.distance-.05f);
-        pos+=delta;pos.x=Mathf.Clamp(pos.x,world.xMin+.8f,world.xMax-.8f);pos.y=Mathf.Clamp(pos.y,world.yMin+.8f,world.yMax-.8f);
-        actor.position=new Vector3(pos.x,pos.y,0);
+        if(actor==null||float.IsNaN(delta.x)||float.IsNaN(delta.y)||float.IsInfinity(delta.x)||float.IsInfinity(delta.y))return;
+        var circle=BodyCollider as CircleCollider2D;
+        if(circle==null)circle=EnsurePlayerCollider();
+        if(circle==null)return;
+        Vector3 scale=actor.lossyScale;
+        float radius=Mathf.Max(.001f,circle.radius*Mathf.Max(Mathf.Abs(scale.x),Mathf.Abs(scale.y)));
+        Vector2 offset=actor.TransformVector(circle.offset);
+        var filter=new ContactFilter2D();filter.SetLayerMask(terrainLayers);filter.useTriggers=false;
+        Vector2 position=ClampActorPosition(actor.position,offset,radius);
+        SetActorPosition(position);
+        // A larger edited radius or a growing body can start inside a wall.
+        ResolvePlayerOverlap(ref position,filter,offset,radius);
+        Vector2 remaining=delta;
+        for(int iteration=0;iteration<6&&remaining.sqrMagnitude>.0000001f;iteration++)
+        {
+            float distance=remaining.magnitude;
+            Vector2 direction=remaining/distance;
+            int count=Physics2D.CircleCast(position+offset,radius,direction,filter,playerCastHits,distance+CollisionSkin);
+            RaycastHit2D nearest=new RaycastHit2D();float nearestDistance=float.PositiveInfinity;
+            for(int index=0;index<count;index++)
+            {
+                RaycastHit2D hit=playerCastHits[index];
+                if(hit.collider!=null&&hit.collider!=circle&&hit.distance<nearestDistance&&Vector2.Dot(direction,hit.normal)<-.0001f)
+                {nearest=hit;nearestDistance=hit.distance;}
+            }
+            if(nearest.collider==null){position+=remaining;break;}
+            float travel=Mathf.Clamp(nearestDistance-CollisionSkin,0,distance);
+            position+=direction*travel;
+            remaining-=direction*travel;
+            // Keep the tangent movement so diagonal swimming slides along walls.
+            float inward=Vector2.Dot(remaining,nearest.normal);
+            if(inward<0)remaining-=nearest.normal*inward;
+        }
+        position=ClampActorPosition(position,offset,radius);
+        SetActorPosition(position);
+        ResolvePlayerOverlap(ref position,filter,offset,radius);
+    }
+
+    Vector2 ClampActorPosition(Vector2 position,Vector2 offset,float radius)
+    {
+        float margin=radius+CollisionSkin;
+        float minX=world.xMin+margin-offset.x,maxX=world.xMax-margin-offset.x;
+        float minY=world.yMin+margin-offset.y,maxY=world.yMax-margin-offset.y;
+        position.x=minX<=maxX?Mathf.Clamp(position.x,minX,maxX):world.center.x-offset.x;
+        position.y=minY<=maxY?Mathf.Clamp(position.y,minY,maxY):world.center.y-offset.y;
+        return position;
+    }
+
+    void SetActorPosition(Vector2 position)
+    {
+        actor.position=new Vector3(position.x,position.y,actor.position.z);
+        Physics2D.SyncTransforms();
+    }
+
+    void ResolvePlayerOverlap(ref Vector2 position,ContactFilter2D filter,Vector2 offset,float radius)
+    {
+        for(int iteration=0;iteration<6;iteration++)
+        {
+            int count=Physics2D.OverlapCircle(position+offset,radius,filter,playerOverlaps);
+            bool corrected=false;
+            for(int index=0;index<count;index++)
+            {
+                Collider2D wall=playerOverlaps[index];
+                if(wall==null||wall==playerBodyCollider)continue;
+                ColliderDistance2D separation=playerBodyCollider.Distance(wall);
+                if(!separation.isValid||separation.distance>=-.0001f)continue;
+                position+=separation.normal*(separation.distance-CollisionSkin);
+                position=ClampActorPosition(position,offset,radius);
+                SetActorPosition(position);corrected=true;
+            }
+            if(!corrected)break;
+        }
     }
     void LateUpdate()
     {
