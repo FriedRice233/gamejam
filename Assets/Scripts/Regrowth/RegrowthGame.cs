@@ -9,6 +9,7 @@ public class RegrowthGame : MonoBehaviour
     public RegrowthTuning tuning;
     public Sprite bodySprite;
     public Sprite[] fishSprites;
+    public RegrowthSwimFrames[] swimFrames;
     public Transform actor;
     public Camera gameCamera;
     public Collider2D BodyCollider { get; private set; }
@@ -28,6 +29,11 @@ public class RegrowthGame : MonoBehaviour
     public string explorationHint="向海底下潜，探索深水区";
     public readonly bool[] unlocked = new bool[8];
     public readonly bool[] intact = new bool[8];
+    public readonly int[] abilities = {0,1,2,3,4,5,6,7};
+    public static bool ActiveAbility(int id){return id==0||id==1||id==4||id==6;}
+    public bool SlotAlive(int slot){return unlocked[slot]&&intact[slot];}
+    public int AbilityAt(int slot){return abilities[slot];}
+    public string SlotName(int slot){return Names[abilities[slot]];}
     public readonly float[] readyAt = new float[8];
     public readonly float[] regrewAt = new float[8];
     public readonly List<RegrowthEnemy> enemies = new List<RegrowthEnemy>();
@@ -82,8 +88,7 @@ public class RegrowthGame : MonoBehaviour
             line.positionCount=9;line.numCapVertices=4;line.startWidth=.17f;line.endWidth=.025f;
             line.startColor=new Color(.38f,.84f,.97f);line.endColor=new Color(.7f,.47f,1);line.sortingLayerID=body.sortingLayerID;line.sortingOrder=9;arms[i]=line;
         }
-        for(int i=0;i<tuning.shallowPopulation;i++)SpawnNormal(false,i%4);
-        for(int i=0;i<tuning.deepPopulation;i++)SpawnNormal(true,i%4);
+        for(int i=0;enemies.Count<tuning.shallowPopulation&&i<tuning.shallowPopulation*3;i++)SpawnNormal(false,i%4);
         SpawnEnemy(4,chargeElitePosition);SpawnEnemy(5,slowElitePosition);SpawnEnemy(6,bossPosition);
         nextRespawn=Time.time+tuning.respawnSeconds;
         Say("捕食获得营养与经验。TAB 查看八条触手；向下探索深水区。",8);
@@ -111,7 +116,6 @@ public class RegrowthGame : MonoBehaviour
         {
             int shallow=0,deep=0;foreach(var e in enemies)if(e!=null&&e.kind<4){if(e.transform.position.y<deepBoundaryY)deep++;else shallow++;}
             if(shallow<tuning.shallowPopulation)SpawnNormal(false,Random.Range(0,4));
-            if(deep<tuning.deepPopulation)SpawnNormal(true,Random.Range(0,4));
             nextRespawn=Time.time+tuning.respawnSeconds;
         }
     }
@@ -143,7 +147,14 @@ public class RegrowthGame : MonoBehaviour
         Vector3 target=new Vector3(Mathf.Clamp(actor.position.x,world.xMin+w,world.xMax-w),Mathf.Clamp(actor.position.y,world.yMin+h,world.yMax-h),-10);
         gameCamera.transform.position=Vector3.Lerp(gameCamera.transform.position,target,1-Mathf.Exp(-8*Time.unscaledDeltaTime));
     }
-    public bool Has(int slot){return unlocked[slot]&&intact[slot];}
+    public bool Has(int ability){for(int i=0;i<8;i++)if(SlotAlive(i)&&abilities[i]==ability)return true;return false;}
+    void AssignAbility(int slot,bool preferDefault)
+    {
+        var choices=new List<int>();
+        for(int id=0;id<8;id++)if(ActiveAbility(id)==ActiveAbility(slot)&&!Has(id))choices.Add(id);
+        abilities[slot]=preferDefault&&choices.Contains(slot)?slot:choices[Random.Range(0,choices.Count)];
+        readyAt[slot]=0;
+    }
     public void Say(string text,float seconds=3){notice=text;noticeUntil=Time.unscaledTime+seconds;}
     public void ToggleMenu(){if(Phase!=RegrowthPhase.Playing||PendingUpgrades>0)return;MenuOpen=!MenuOpen;PauseState();}
     void PauseState(){Time.timeScale=MenuOpen||PendingUpgrades>0||Phase!=RegrowthPhase.Playing?0:1;}
@@ -159,15 +170,15 @@ public class RegrowthGame : MonoBehaviour
     void Break(int slot)
     {
         bool longSweep=Has(2),sticky=Has(5);intact[slot]=false;
-        if(slot==6)CamoUntil=0;
-        var obj=new GameObject("Remnant - "+Names[slot]);obj.transform.position=actor.position;
-        var rem=obj.AddComponent<RegrowthRemnant>();rem.Initialize(this,slot,longSweep,sticky);remnants.Add(rem);
+        int ability=abilities[slot];if(ability==6)CamoUntil=0;
+        var obj=new GameObject("Remnant - "+Names[ability]);obj.transform.position=actor.position;
+        var rem=obj.AddComponent<RegrowthRemnant>();rem.Initialize(this,ability,longSweep,sticky);remnants.Add(rem);
         while(remnants.Count>2){var old=remnants[0];remnants.RemoveAt(0);if(old!=null)Destroy(old.gameObject);}
     }
     public bool Detach(int slot)
     {
-        if(Phase!=RegrowthPhase.Playing||!Has(slot)||LivingCount<=4||Time.time<cutReadyAt)return false;
-        Health-=3;Break(slot);cutReadyAt=Time.time+3;MenuOpen=false;PauseState();Say(Names[slot]+" 已断离，残留持续 6 秒。");return true;
+        if(Phase!=RegrowthPhase.Playing||!SlotAlive(slot)||LivingCount<=4||Time.time<cutReadyAt)return false;
+        Health-=3;Break(slot);cutReadyAt=Time.time+3;MenuOpen=false;PauseState();Say(SlotName(slot)+" 已断离，残留持续 6 秒。");return true;
     }
     public void Heal(int amount)
     {
@@ -177,9 +188,9 @@ public class RegrowthGame : MonoBehaviour
         while(LivingCount<target)
         {
             var choices=new List<int>();for(int i=0;i<8;i++)if(unlocked[i]&&!intact[i])choices.Add(i);
-            if(choices.Count==0)break;int slot=choices[Random.Range(0,choices.Count)];intact[slot]=true;regrewAt[slot]=Time.time;
-            for(int i=remnants.Count-1;i>=0;i--)if(remnants[i]==null||remnants[i].slot==slot){if(remnants[i]!=null)Destroy(remnants[i].gameObject);remnants.RemoveAt(i);}
-            Say(Names[slot]+" 已再生，能力恢复。");
+            if(choices.Count==0)break;int slot=choices[Random.Range(0,choices.Count)];AssignAbility(slot,false);intact[slot]=true;regrewAt[slot]=Time.time;
+            if(remnants.Count>0){var oldest=remnants[0];remnants.RemoveAt(0);if(oldest!=null)Destroy(oldest.gameObject);}
+            Say("新生触手获得："+SlotName(slot)+"。");
         }
     }
     public void Nutrition(int heal,int xp)
@@ -190,8 +201,8 @@ public class RegrowthGame : MonoBehaviour
         Experience+=xp;
         while(Experience>=20&&UnlockedCount<8)
         {
-            Experience-=20;int slot=UnlockedCount++;unlocked[slot]=true;intact[slot]=true;regrewAt[slot]=Time.time;Health+=3;PendingUpgrades++;
-            Say("新触手："+Names[slot]+"。选择一项强化。",6);
+            Experience-=20;int slot=UnlockedCount++;AssignAbility(slot,true);unlocked[slot]=true;intact[slot]=true;regrewAt[slot]=Time.time;Health+=3;
+            Say("新触手："+SlotName(slot)+"。生命与上限 +3。",6);
         }
         if(UnlockedCount==8)Experience=0;
         PauseState();
@@ -215,13 +226,14 @@ public class RegrowthGame : MonoBehaviour
     public bool UseSkill(int slot)
     {
         if(Phase!=RegrowthPhase.Playing||MenuOpen||PendingUpgrades>0)return false;
-        if(!Has(slot)){Say(unlocked[slot]?"这条触手已断裂，先捕食回血再生。":"尚未解锁这条触手。");return false;}
+        if(!SlotAlive(slot)){Say(unlocked[slot]?"这条触手已断裂，先捕食回血再生。":"尚未解锁这条触手。");return false;}
         if(Time.time<readyAt[slot])return false;
         float cooldown;
-        if(slot==0){cooldown=tuning.sweepCooldown;CamoUntil=0;Sweep(actor.position,Has(2)?4.3f:2.8f,Has(5),false);}
-        else if(slot==1){cooldown=tuning.dashCooldown;dashDirection=facing;dashUntil=Time.time+.24f;}
-        else if(slot==4){cooldown=tuning.inkCooldown;inkCenter=actor.position;InkUntil=Time.time+3.5f;Flash(actor.position,new Color(.17f,.08f,.3f,.75f),4,3.5f);}
-        else if(slot==6){cooldown=tuning.camouflageCooldown;CamoUntil=Time.time+5;}
+        int ability=abilities[slot];
+        if(ability==0){cooldown=tuning.sweepCooldown;CamoUntil=0;Sweep(actor.position,Has(2)?4.3f:2.8f,Has(5),false);}
+        else if(ability==1){cooldown=tuning.dashCooldown;dashDirection=facing;dashUntil=Time.time+.24f;}
+        else if(ability==4){cooldown=tuning.inkCooldown;inkCenter=actor.position;InkUntil=Time.time+3.5f;Flash(actor.position,new Color(.17f,.08f,.3f,.75f),4,3.5f);}
+        else if(ability==6){cooldown=tuning.camouflageCooldown;CamoUntil=Time.time+5;}
         else return false;
         readyAt[slot]=Time.time+cooldown*Mathf.Max(.5f,1-cooldownBonus);return true;
     }
@@ -249,19 +261,40 @@ public class RegrowthGame : MonoBehaviour
     }
     void SpawnNormal(bool deep,int kind)
     {
+        if(deep)return;
+        int ordinary=0;foreach(var e in enemies)if(e!=null&&e.kind<4)ordinary++;
+        if(ordinary>=tuning.shallowPopulation)return;
+        if(kind==3&&tuning.shallowPopulation-ordinary<3)kind=0;
         Rect area=deep?deepSpawnArea:shallowSpawnArea;
         if(!deep&&shallowSpawnZones!=null&&shallowSpawnZones.Length>0)area=shallowSpawnZones[Random.Range(0,shallowSpawnZones.Length)];
         for(int attempt=0;attempt<100;attempt++)
         {
             Vector2[] points=deep?deepSpawnPoints:shallowSpawnPoints;
             Vector2 pos=points!=null&&points.Length>0?points[Random.Range(0,points.Length)]:new Vector2(Random.Range(area.xMin,area.xMax),Random.Range(area.yMin,area.yMax));
+            if(kind==1)
+            {
+                float height=1.3f*fishSprites[1].bounds.size.y/Mathf.Max(fishSprites[1].bounds.size.x,fishSprites[1].bounds.size.y);
+                var floor=Physics2D.Raycast(pos,Vector2.down,12,terrainLayers);
+                if(floor.collider==null||floor.normal.y<.65f)continue;
+                pos=floor.point+Vector2.up*(height*.5f+.035f);
+                if((pos.y<deepBoundaryY)!=deep||Physics2D.OverlapCircle(pos,.2f,terrainLayers)!=null||Vector2.Distance(pos,actor.position)<4)continue;
+                SpawnEnemy(kind,pos);return;
+            }
             if(Vector2.Distance(pos,actor.position)<4||Physics2D.OverlapCircle(pos,.7f,terrainLayers)!=null)continue;
+            if(kind==3)
+            {
+                if(!world.Contains(pos+Vector2.left*3))continue;
+                if(Physics2D.CircleCast(pos,.7f,Vector2.left,3,terrainLayers).collider!=null)continue;
+                var leader=SpawnEnemy(3,pos);
+                var second=SpawnEnemy(3,pos+Vector2.left*1.5f);second.schoolLeader=leader;second.schoolIndex=1;
+                var third=SpawnEnemy(3,pos+Vector2.left*3);third.schoolLeader=leader;third.schoolIndex=2;return;
+            }
             SpawnEnemy(kind,pos);return;
         }
     }
     public RegrowthEnemy SpawnEnemy(int kind,Vector2 position)
     {
-        var go=new GameObject(kind<4?new[]{"尖嘴鱼","螃蟹","小鱼","小小鱼"}[kind]:kind==4?"冲锋鱼 · 精英":kind==5?"重甲鱼 · 精英":"巨口鱼 · BOSS");
+        var go=new GameObject(kind<4?new[]{"尖嘴鱼","螃蟹","海星","海马"}[kind]:kind==4?"冲锋鱼 · 精英":kind==5?"深水巨蟹 · 精英":"鲸鱼 · BOSS");
         go.transform.position=position;go.transform.SetParent(transform);
         var e=go.AddComponent<RegrowthEnemy>();e.Initialize(this,kind,fishSprites[Mathf.Min(kind,fishSprites.Length-1)]);enemies.Add(e);return e;
     }

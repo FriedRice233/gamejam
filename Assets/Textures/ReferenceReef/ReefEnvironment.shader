@@ -9,6 +9,7 @@ Shader "Reference Reef/Environment"
         _Vignette ("Edge shade", Range(0,0.5)) = 0.22
         _TerrainMask ("Solid reef and open water", 2D) = "black" {}
         _PassageMask ("Authored passage exclusion", 2D) = "black" {}
+        _RemovalMask ("Removed wall regions", 2D) = "black" {}
         _SeparateWater ("Render reef independently of water", Float) = 0
     }
     SubShader
@@ -28,6 +29,7 @@ Shader "Reference Reef/Environment"
             sampler2D _MainTex;
             sampler2D _TerrainMask;
             sampler2D _PassageMask;
+            sampler2D _RemovalMask;
             float _SeparateWater;
             struct Attributes { float4 vertex:POSITION; float2 uv:TEXCOORD0; fixed4 color:COLOR; };
             struct Varyings { float4 vertex:SV_POSITION; float2 uv:TEXCOORD0; fixed4 color:COLOR; float4 screen:TEXCOORD1; };
@@ -60,6 +62,16 @@ Shader "Reference Reef/Environment"
                     float details = (1-nearby)*(1-blueWater);
                     color.a *= max(1-smoothstep(0,0.35,water),details);
                     color.a *= 1-tex2D(_PassageMask,i.uv).r;
+                }
+                float removed = tex2D(_RemovalMask,i.uv).r;
+                if (_SeparateWater > 0.5) color.a *= 1-removed;
+                else
+                {
+                    // Overview uses the panorama's own clear blue-water column;
+                    // gameplay reveals the independent water and parallax scenery.
+                    fixed4 waterColor = tex2D(_MainTex,float2(0.50,0.78)) * i.color;
+                    waterColor.rgb *= lerp(0.90,1.04,saturate((i.uv.y-0.54)/0.18));
+                    color = lerp(color,waterColor,removed);
                 }
                 color.rgb = GradeReef(color.rgb, i.screen.xy / i.screen.w);
                 return color;

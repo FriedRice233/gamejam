@@ -135,7 +135,23 @@ public class RegrowthValidationRunner:MonoBehaviour
         var boss=g.enemies.First(e=>e.kind==6);boss.Defeat(false);Check(g.Phase==RegrowthPhase.Won&&Time.timeScale==0,"Boss defeat wins and pauses");
         g.Restart();yield return null;Setup();Check(g.Phase==RegrowthPhase.Playing&&g.Health==12&&Time.timeScale==1&&g.gameObject.scene.name==initialScene,"Restart resets the entire run in the same scene");
         foreach(var e in g.enemies)e.enabled=true;
+        var animated=g.enemies.GroupBy(e=>e.kind).Select(group=>group.First()).ToArray();
+        yield return new WaitForSecondsRealtime(.21f);
+        if(g.swimFrames!=null&&g.swimFrames.Length==7)
+        {
+            foreach(var e in animated)
+            {
+                var renderer=e.GetComponent<SpriteRenderer>();
+                Check(g.swimFrames[e.kind].right.Length>1&&renderer.sprite!=g.fishSprites[e.kind],"Animated visible sprite frames for enemy kind "+e.kind);
+            }
+        }
         yield return new WaitForSecondsRealtime(2);
+        foreach(var crab in g.enemies.Where(e=>e.kind==1))
+        {
+            Physics2D.SyncTransforms();
+            var floor=Physics2D.Raycast(crab.transform.position,Vector2.down,1.5f,g.terrainLayers);
+            Check(floor.collider!=null&&floor.normal.y>=.65f,"Crab remains above supporting terrain");
+        }
         Check(errors==0,"Live AI simulation has no logged runtime errors");
         Check(Application.CanStreamedLevelBeLoaded(initialScene),"Current gameplay scene available in build settings");
     }

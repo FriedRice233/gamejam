@@ -28,5 +28,5 @@ MonoBehaviour:
   eliteHealth: 24
   bossHealth: 85
   shallowPopulation: 32
-  deepPopulation: 20
+  deepPopulation: 0
   respawnSeconds: 5

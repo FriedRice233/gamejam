@@ -53,7 +53,7 @@ public class RegrowthRemnant : MonoBehaviour
         if(Time.timeScale==0)return;
         float distance=Vector2.Distance(transform.position,game.actor.position);
         if(slot==3&&distance<2)game.fastWaterUntil=Time.time+.5f;
-        if(slot==5)foreach(var e in game.enemies)if(e!=null&&Vector2.Distance(transform.position,e.transform.position)<2)e.slowedUntil=Time.time+.5f;
+        if(slot==5&&Time.time<activates-.35f+2)foreach(var e in game.enemies)if(e!=null&&Vector2.Distance(transform.position,e.transform.position)<2)e.slowedUntil=Time.time+.5f;
         if(!used&&Time.time>=activates&&slot==6&&distance<2){used=true;game.GrantCamo(3);}
         if(!used&&Time.time>=activates&&slot==7&&distance<.9f){used=true;game.Heal(1);Destroy(gameObject);}
     }

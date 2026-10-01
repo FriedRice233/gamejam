@@ -38,14 +38,14 @@ public class RegrowthUI : MonoBehaviour
         Label(42,113,280,26,game.UnlockedCount==8?"已完全生长  ·  营养仍可治疗":"生长经验  "+game.Experience+" / 20   ·   下次生长 +1 触手",small);
         Fill(new Rect(946,22,310,100),navy);
         Label(964,30,280,25,game.actor.position.y<game.deepBoundaryY?"深水区  /  THE ABYSS":"浅水区  /  SUNLIT REEF");
-        Label(964,61,280,48,"击败巨口鱼完成本局\n精英击败  "+game.ElitesDefeated+" / 2",small);
+        Label(964,61,280,48,"击败鲸鱼完成本局\n精英击败  "+game.ElitesDefeated+" / 2",small);
         Label(30,166,440,65,"WASD 游动  ·  空格 咬食\n"+game.explorationHint,small);
         int[] slots={0,1,4,6};
         for(int i=0;i<4;i++)
         {
             int slot=slots[i];float x=345+i*150;
-            Fill(new Rect(x,624,140,69),navy);Fill(new Rect(x,624,140,3),game.Has(slot)?cyan:new Color(.35f,.3f,.4f));
-            Label(x+12,632,126,24,RegrowthGame.Keys[slot]+"  "+RegrowthGame.Names[slot],small);
+            Fill(new Rect(x,624,140,69),navy);Fill(new Rect(x,624,140,3),game.SlotAlive(slot)?cyan:new Color(.35f,.3f,.4f));
+            Label(x+12,632,126,24,RegrowthGame.Keys[slot]+"  "+game.SlotName(slot),small);
             Label(x+12,659,126,25,Status(slot),small);
         }
         if(Button(new Rect(993,639,255,48),"TAB   触手 / 技能"))game.ToggleMenu();
@@ -93,7 +93,7 @@ public class RegrowthUI : MonoBehaviour
             Fill(r,game.selectedSlot==i?new Color(.12f,.32f,.37f):new Color(.06f,.13f,.2f));
             Fill(new Rect(r.x,r.y,4,r.height),!game.unlocked[i]?Color.gray:game.intact[i]?cyan:new Color(.7f,.4f,.45f));
             if(GUI.Button(r,GUIContent.none,GUIStyle.none))game.selectedSlot=i;
-            Color old=GUI.color;if(!game.Has(i))GUI.color=new Color(.62f,.64f,.68f);
+            Color old=GUI.color;if(!game.SlotAlive(i))GUI.color=new Color(.62f,.64f,.68f);
             Fill(new Rect(r.x+10,r.y+16,30,34),new Color(.15f,.28f,.34f));
             if(!game.unlocked[i])
             {
@@ -103,18 +103,18 @@ public class RegrowthUI : MonoBehaviour
                 DrawLine(new Vector2(r.x+29,r.y+23),new Vector2(r.x+29,r.y+29),Color.gray,2);
             }
             else Label(r.x+15,r.y+22,25,25,RegrowthGame.Keys[i]=="被动"?(i+1).ToString():RegrowthGame.Keys[i]);
-            Label(r.x+48,r.y+12,116,27,RegrowthGame.Names[i],small);
+            Label(r.x+48,r.y+12,116,27,game.SlotName(i),small);
             Label(r.x+48,r.y+43,116,25,Status(i),small);GUI.color=old;
         }
         int slot=game.selectedSlot;
-        Label(862,148,347,44,RegrowthGame.Names[slot],title);
+        Label(862,148,347,44,game.SlotName(slot),title);
         Label(864,199,330,30,"槽位 "+(slot+1)+"  ·  "+RegrowthGame.Keys[slot]+"  ·  "+Status(slot));
-        Label(864,252,337,73,RegrowthGame.Effects[slot]);
+        Label(864,252,337,73,RegrowthGame.Effects[game.AbilityAt(slot)]);
         Label(864,337,330,25,"断离残留  /  持续 6 秒",small);
-        Label(864,370,332,65,RegrowthGame.RemnantEffects[slot]);
-        Label(864,445,332,80,"已选强化："+(game.upgrades.Count==0?"暂无":string.Join("、",game.upgrades.ToArray())),small);
+        Label(864,370,332,65,RegrowthGame.RemnantEffects[game.AbilityAt(slot)]);
+        Label(864,445,332,80,"本次成长："+(game.upgrades.Count==0?"暂无":string.Join("、",game.upgrades.ToArray())),small);
         float cut=game.cutReadyAt-Time.time;
-        GUI.enabled=game.Has(slot)&&game.LivingCount>4&&cut<=0;
+        GUI.enabled=game.SlotAlive(slot)&&game.LivingCount>4&&cut<=0;
         if(Button(new Rect(862,541,347,48),cut>0?"断离冷却 "+cut.ToString("0.0")+" 秒":"主动断离此触手  /  -3 生命"))game.Detach(slot);
         GUI.enabled=true;
         Label(864,604,337,48,game.LivingCount<=4?"至少保留 4 条完整触手；当前不能主动断离。":"断离后立即返回游戏。场上最多保留 2 个残留。",small);
@@ -142,7 +142,7 @@ public class RegrowthUI : MonoBehaviour
     {
         Fill(new Rect(0,0,1280,720),new Color(.01f,.03f,.06f,.94f));bool won=game.Phase==RegrowthPhase.Won;
         Label(385,215,650,60,won?"深海重生。":"生命的循环，暂时停息。",title);
-        Label(385,298,530,80,won?"巨口鱼已被击败，你完成了本次探索。":"完整触手少于 4 条。下一次，及时捕食并保留生命。");
+        Label(385,298,530,80,won?"鲸鱼已被击败，你完成了本次探索。":"完整触手少于 4 条。下一次，及时捕食并保留生命。");
         Label(385,396,530,40,"生长 "+game.UnlockedCount+" / 8   ·   精英击败 "+game.ElitesDefeated+" / 2");
         if(Button(new Rect(385,472,510,55),"R   重新开始"))game.Restart();
     }

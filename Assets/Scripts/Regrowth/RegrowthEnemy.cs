@@ -6,11 +6,19 @@ public class RegrowthEnemy : MonoBehaviour
     public int kind, sizeTier, health, maxHealth;
     public string state="游弋";
     public float slowedUntil;
+    public RegrowthEnemy schoolLeader;
+    public int schoolIndex;
+    int bossAttack;
+    Vector2 attackCenter;
     SpriteRenderer visual;
     public Collider2D BodyCollider { get; private set; }
     Vector2 heading, committedDirection;
+    Vector2 swimVelocity;
+    RegrowthSwimFrames frames;
+    float animationTime,bodyHeight;
+    bool faceLeft;
     float nextDecision, stateUntil, nextAttack;
-    bool dead, alternate;
+    bool dead;
     Material crabMaterial;
     public void Initialize(RegrowthGame owner,int type,Sprite sprite)
     {
@@ -20,6 +28,14 @@ public class RegrowthEnemy : MonoBehaviour
         BodyCollider=RegrowthContact.AddBody(visual);
         float size=kind<4?1.3f:kind==6?5:3;
         transform.localScale=Vector3.one*(size/Mathf.Max(sprite.bounds.size.x,sprite.bounds.size.y));
+        bodyHeight=sprite.bounds.size.y*transform.localScale.y;
+        if(kind==5)
+        {
+            var floor=Physics2D.Raycast(transform.position,Vector2.down,15,game.terrainLayers);
+            if(floor.collider!=null&&floor.normal.y>.65f)transform.position=floor.point+Vector2.up*(bodyHeight*.5f+.035f);
+        }
+        if(owner.swimFrames!=null&&type<owner.swimFrames.Length)frames=owner.swimFrames[type];
+        animationTime=Random.value*5;
         if(game.fishPixelMaterial!=null){var pixels=gameObject.AddComponent<FishPixelStyle>();pixels.pixelMaterial=game.fishPixelMaterial;pixels.referenceBodyWidth=sprite.bounds.size.x;pixels.Refresh(true);}
         visual.color=kind==1?new Color(1,.62f,.4f):kind==4?new Color(1,.65f,.8f):kind==5?new Color(.7f,.75f,1):Color.white;
         heading=Random.insideUnitCircle.normalized;nextAttack=Time.time+2;
@@ -43,47 +59,97 @@ public class RegrowthEnemy : MonoBehaviour
         if(game.Phase!=RegrowthPhase.Playing||Time.timeScale==0||dead)return;
         Vector2 delta=(Vector2)game.actor.position-(Vector2)transform.position;
         float distance=delta.magnitude;
-        if(state=="蓄力")
+        if(state=="巨蟹预警")
+        {
+            if(Time.time>=stateUntil)
+            {
+                game.Flash(attackCenter,new Color(1,.35f,.15f),3,.3f);
+                if(Vector2.Distance(game.actor.position,attackCenter)<3)game.Damage(game.tuning.slowEliteDamage);
+                state="恢复";stateUntil=Time.time+1.3f;
+            }
+        }
+        else if(state=="巨浪预警")
+        {if(Time.time>=stateUntil){ShootRing();state="恢复";stateUntil=Time.time+1;}}
+        else if(state=="巨口预警")
+        {if(Time.time>=stateUntil){state="深渊巨口";stateUntil=Time.time+3;}}
+        else if(state=="深渊巨口")
+        {
+            if(distance<9&&distance>.1f)game.MoveActor(-delta.normalized*3.5f*Time.deltaTime);
+            if(RegrowthContact.Touching(BodyCollider,game.BodyCollider))game.Damage(game.tuning.bossDamage);
+            if(Time.time>=stateUntil){state="恢复";stateUntil=Time.time+1;}
+        }
+        else if(state=="蓄力")
         {
             if(Time.time>=stateUntil){state="冲锋";stateUntil=Time.time+(kind==6?1.1f:.8f);}
         }
         else if(state=="冲锋")
         {
-            if(!Move(committedDirection*(kind==6?15:12)*Time.deltaTime)){state="撞墙眩晕";stateUntil=Time.time+1.8f;game.Flash(transform.position,Color.yellow,1,.35f);}
+            if(!Move(committedDirection*(kind==6?7:12)*Time.deltaTime)){state="撞墙眩晕";stateUntil=Time.time+1.8f;game.Flash(transform.position,Color.yellow,1,.35f);}
             else if(Time.time>=stateUntil){state="恢复";stateUntil=Time.time+1;}
             if(RegrowthContact.Touching(BodyCollider,game.BodyCollider))game.Damage(kind==6?game.tuning.bossDamage:game.tuning.chargeEliteDamage);
         }
         else if(state=="撞墙眩晕"||state=="恢复") {if(Time.time>=stateUntil)state="游弋";}
         else
         {
-            bool detected=distance<(kind<4?5:12)&&!game.HiddenFrom(transform.position);
+            bool detected=(kind==1||kind>=4)&&distance<(kind<4?5:12)&&!game.HiddenFrom(transform.position);
             if(detected)
             {
                 heading=delta.normalized;
-                if((kind==4||kind==6)&&Time.time>=nextAttack)
+                if(kind>=4&&Time.time>=nextAttack)
                 {
                     nextAttack=Time.time+(kind==6?3.5f:4);
-                    if(kind==6&&alternate){Shoot();alternate=false;state="恢复";stateUntil=Time.time+.7f;}
-                    else{alternate=true;committedDirection=heading;state="蓄力";stateUntil=Time.time+.9f;game.Flash(transform.position,new Color(1,.3f,.35f),kind==6?2.5f:1.6f,.9f);}
+                    if(kind==5){attackCenter=transform.position;state="巨蟹预警";stateUntil=Time.time+1.2f;game.Flash(attackCenter,new Color(1,.6f,.15f),3,1.2f);}
+                    else if(kind==6&&bossAttack%3==0){bossAttack++;state="巨浪预警";stateUntil=Time.time+1.2f;game.Flash(transform.position,Color.cyan,3,1.2f);}
+                    else if(kind==6&&bossAttack%3==1){bossAttack++;state="巨口预警";stateUntil=Time.time+1.3f;game.Flash(transform.position,new Color(.7f,.2f,.9f),9,4.3f);}
+                    else{bossAttack++;committedDirection=heading;state="蓄力";stateUntil=Time.time+(kind==6?1.8f:.9f);game.Flash(transform.position,new Color(1,.3f,.35f),kind==6?2.5f:1.6f,kind==6?1.8f:.9f);}
                 }
             }
-            else if(Time.time>=nextDecision){heading=Random.insideUnitCircle.normalized;nextDecision=Time.time+Random.Range(1.5f,3.5f);}
+            else if(Time.time>=nextDecision){heading=kind==0||kind==3?new Vector2(Random.value<.5f?-1:1,0):Random.insideUnitCircle.normalized;nextDecision=Time.time+Random.Range(3f,6f);}
+            if(kind==3&&schoolLeader!=null)
+            {
+                Vector2 forward=schoolLeader.swimVelocity.sqrMagnitude>.05f?schoolLeader.swimVelocity.normalized:Vector2.right;
+                heading=((Vector2)schoolLeader.transform.position-forward*(schoolIndex*1.5f)-(Vector2)transform.position).normalized;
+            }
             if(state=="游弋")
             {
-                float speed=kind==5?1.5f:kind==1?1.1f:kind==3?2.8f:kind>=4?2.2f:2;
-                if(!Move(heading*speed*(Time.time<slowedUntil?.35f:1)*Time.deltaTime)){heading=-heading;nextDecision=Time.time+1;}
-                if(RegrowthContact.Touching(BodyCollider,game.BodyCollider))game.Damage(kind==5?game.tuning.slowEliteDamage:kind==6?game.tuning.bossDamage:kind==4?game.tuning.chargeEliteDamage:game.tuning.normalDamage);
+                float speed=kind==5?.65f:kind==1?1.1f:kind==2?.45f:kind==3?1.5f:kind==0?2.6f:2.2f;
+                Vector2 desired=heading*speed*(Time.time<slowedUntil?.35f:1);
+                swimVelocity=Vector2.MoveTowards(swimVelocity,desired,speed*3*Time.deltaTime);
+                if(!Move(swimVelocity*Time.deltaTime)){heading=-heading;swimVelocity=Vector2.zero;nextDecision=Time.time+.6f;}
+                if((kind==1||kind==4||kind==6)&&RegrowthContact.Touching(BodyCollider,game.BodyCollider))game.Damage(kind==6?game.tuning.bossDamage:kind==4?game.tuning.chargeEliteDamage:game.tuning.normalDamage);
             }
         }
-        visual.flipX=heading.x<0;
+        Vector2 facingMotion=state=="冲锋"?committedDirection:swimVelocity;
+        if(Mathf.Abs(facingMotion.x)>.18f)faceLeft=facingMotion.x<0;
+        if(frames!=null&&frames.right.Length>0)
+        {
+            animationTime+=Time.deltaTime*(kind==1&&swimVelocity.sqrMagnitude<.01f?0:1);
+            var sequence=faceLeft&&frames.left.Length>0?frames.left:frames.right;
+            visual.sprite=sequence[Mathf.FloorToInt(Mathf.Repeat(animationTime/frames.duration,1)*sequence.Length)];
+            visual.flipX=faceLeft&&frames.left.Length==0;
+        }
+        else visual.flipX=faceLeft;
     }
     bool Move(Vector2 step)
     {
+        if(kind==1||kind==5)return Crawl(step.x);
         float radius=kind==6?1.3f:kind>=4?.7f:.35f;
         var hit=Physics2D.CircleCast(transform.position,radius,step.normalized,step.magnitude,game.terrainLayers);
         if(hit.collider!=null)return false;
         Vector2 target=(Vector2)transform.position+step;
-        if(!game.world.Contains(target))return false;
+        if(!game.world.Contains(target)||(kind<4&&target.y<game.deepBoundaryY))return false;
+        transform.position=target;return true;
+    }
+    bool Crawl(float step)
+    {
+        Vector2 pos=transform.position;
+        Vector2 ahead=pos+Vector2.right*step;
+        var ground=Physics2D.Raycast(ahead+Vector2.up*.3f,Vector2.down,bodyHeight*.5f+.65f,game.terrainLayers);
+        // A crab turns at a ledge instead of swimming across a gap or chasing vertically.
+        if(ground.collider==null||ground.normal.y<.65f)return false;
+        Vector2 target=new Vector2(ahead.x,ground.point.y+bodyHeight*.5f+.035f);
+        if(!game.world.Contains(target)||(kind==1&&target.y<game.deepBoundaryY)||Mathf.Abs(target.y-pos.y)>.35f)return false;
+        if(Physics2D.CircleCast(pos,.18f,(target-pos).normalized,Vector2.Distance(pos,target),game.terrainLayers).collider!=null)return false;
         transform.position=target;return true;
     }
     public void Push(Vector2 step){Move(step);}
@@ -94,12 +160,13 @@ public class RegrowthEnemy : MonoBehaviour
         if(health<=0)Defeat(false);
     }
     public void Defeat(bool eaten){if(dead)return;dead=true;game.EnemyDefeated(this,eaten);Destroy(gameObject);}
-    void Shoot()
+    void ShootRing()
     {
-        for(int i=-2;i<=2;i++)
+        for(int i=0;i<24;i++)
         {
+            if(i%8<2)continue; // Three fixed 30-degree safe lanes in each ring.
             var go=new GameObject("Boss bubble");go.transform.position=transform.position;
-            Vector2 direction=Quaternion.Euler(0,0,i*18)*heading;
+            Vector2 direction=Quaternion.Euler(0,0,i*15)*Vector2.right;
             go.AddComponent<RegrowthBubble>().Initialize(game,direction);
         }
     }
