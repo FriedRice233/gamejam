@@ -167,7 +167,6 @@ public partial class RegrowthUI : MonoBehaviour
         Label(43,25,780,48,T("archive.title"),title);
         Label(44,82,790,28,T("archive.subtitle"),small);
         if(Button(new Rect(1070,35,165,42),T("archive.back")))game.ToggleMenu();
-        RegrowthLanguageSelector.Draw(new Rect(44,120,234,30),14);
 
         // MainBody is transparent; its tentacle tips meet the card edges directly.
         Sprite portrait=mainBody!=null?mainBody:game.bodySprite;
@@ -245,7 +244,6 @@ public partial class RegrowthUI : MonoBehaviour
         Label(42,28,780,48,T("catalog.title"),title);
         Label(44,82,1135,42,T("catalog.subtitle"),small);
         if(Button(new Rect(1020,35,215,42),T("catalog.back")))showCatalog=false;
-        RegrowthLanguageSelector.Draw(new Rect(770,35,226,42));
         catalogScroll=GUI.BeginScrollView(new Rect(38,137,1204,534),catalogScroll,new Rect(0,0,1178,6*146));
         int active=0,passive=0;
         for(int id=0;id<RegrowthAbilities.Count;id++)
@@ -262,12 +260,10 @@ public partial class RegrowthUI : MonoBehaviour
     }
     void PauseScreen()
     {
-        Fill(new Rect(0,0,1280,720),new Color(.015f,.035f,.065f,.9f));Fill(new Rect(420,148,440,424),navy);
-        Label(475,184,330,58,T("pause.title"),title);
-        if(Button(new Rect(475,268,330,58),T("pause.resume")))game.TogglePause();
-        if(Button(new Rect(475,349,330,58),T("common.restart")))game.Restart();
-        Label(475,437,330,27,T("common.language"),small);
-        RegrowthLanguageSelector.Draw(new Rect(475,477,330,46));
+        Fill(new Rect(0,0,1280,720),new Color(.015f,.035f,.065f,.9f));Fill(new Rect(420,190,440,335),navy);
+        Label(475,226,330,58,T("pause.title"),title);
+        if(Button(new Rect(475,320,330,58),T("pause.resume")))game.TogglePause();
+        if(Button(new Rect(475,405,330,58),T("common.restart")))game.Restart();
     }
     void UpgradeScreen()
     {
@@ -288,6 +284,5 @@ public partial class RegrowthUI : MonoBehaviour
         Label(385,298,530,80,T(won?"end.wonDescription":"end.deadDescription"));
         Label(385,396,530,40,T("end.stats",game.UnlockedCount,game.ElitesDefeated,game.EliteTotal));
         if(Button(new Rect(385,472,510,55),T("end.restart")))game.Restart();
-        RegrowthLanguageSelector.Draw(new Rect(470,555,340,42));
     }
 }

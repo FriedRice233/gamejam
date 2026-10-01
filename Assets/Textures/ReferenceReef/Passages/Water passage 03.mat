@@ -27,6 +27,7 @@ Material:
     m_Floats:
     - _Exposure: 0.82
     - _MatchWater: 1
+    - _RouteClarity: 1
     - _Saturation: 0.78
     - _Vertical: 1
     - _Vignette: 0.22
@@ -35,5 +36,5 @@ Material:
     - _PatchSize: {r: 32, g: 80, b: 0, a: 0}
     - _SampleRect: {r: 0.37799042, g: 0.21997875, b: 0.019138755, a: 0.08501594}
     - _TargetRect: {r: 0.29784688, g: 0.21997875, b: 0.019138755, a: 0.08501594}
-    - _WaterPoints: {r: 0.31339714, g: 0.30393198, b: 0.29605263, a: 0.22210415}
+    - _WaterPoints: {r: 0.33492824, g: 0.2879915, b: 0.25119618, a: 0.22422954}
   m_BuildTextureStacks: []

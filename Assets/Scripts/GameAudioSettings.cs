@@ -14,8 +14,16 @@ public class GameAudioSettings : MonoBehaviour
     static void Boot()
     {
         Volume=Mathf.Clamp01(PlayerPrefs.GetFloat("MasterVolume",1));
-        EffectsEnabled=PlayerPrefs.GetInt("SoundEffectsEnabled",1)!=0;AudioListener.volume=Volume;
+        // The effects toggle was removed from Options. Clear any old muted
+        // preference so players cannot be stuck with silent effects.
+        EffectsEnabled=true;AudioListener.volume=Volume;
+        if(PlayerPrefs.HasKey("SoundEffectsEnabled"))
+        {
+            PlayerPrefs.DeleteKey("SoundEffectsEnabled");
+            PlayerPrefs.Save();
+        }
         if(instance==null){var go=new GameObject("Audio Settings");instance=go.AddComponent<GameAudioSettings>();DontDestroyOnLoad(go);}
+        else instance.ApplyEffects();
     }
     void OnEnable(){SceneManager.sceneLoaded+=Loaded;}
     void OnDisable(){SceneManager.sceneLoaded-=Loaded;}

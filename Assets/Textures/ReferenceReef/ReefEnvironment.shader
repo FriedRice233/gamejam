@@ -83,12 +83,15 @@ Shader "Reference Reef/Environment"
                     color.a *= 1-paintedSea;
                 }
                 float removed = tex2D(_RemovalMask,i.uv).r;
-                // A local opening below the central hanging wall. Its dark rock
-                // pixels are replaced with water from the same image and depth.
-                float2 openingEdge = min(i.uv-_OpeningRect.xy,_OpeningRect.zw-i.uv);
+                // Feather the central passage into the authored cliff and sea.
+                // A full rectangular replacement reads as a painted wall.
+                float2 openingUV = (i.uv-_OpeningRect.xy) / max(_OpeningRect.zw-_OpeningRect.xy,0.00001);
+                float curvedLeft = openingUV.x - 0.045 * (1-openingUV.y) * (1-openingUV.y);
                 float opening = step(0.00001,_OpeningRect.z-_OpeningRect.x)
-                    * step(0,min(openingEdge.x,openingEdge.y))
-                    * (1-smoothstep(0.30,0.52,reference.b));
+                    * smoothstep(0,0.09,curvedLeft)
+                    * smoothstep(0,0.18,openingUV.y)
+                    * smoothstep(0,0.08,1-openingUV.y)
+                    * smoothstep(0,0.28,1-openingUV.x);
                 if (_SeparateWater > 0.5) color.a *= 1-max(removed,opening);
                 else
                 {
@@ -97,10 +100,13 @@ Shader "Reference Reef/Environment"
                     fixed4 waterColor = tex2D(_MainTex,float2(0.50,0.78)) * i.color;
                     waterColor.rgb *= lerp(0.90,1.04,saturate((i.uv.y-0.54)/0.18));
                     color = lerp(color,waterColor,removed);
+                    float2 localWaterUV = float2(
+                        _OpeningWaterX + (i.uv.x-_OpeningRect.x)*0.1,i.uv.y);
                     fixed4 localWater = _UseDetailArtwork > 0.5
-                        ? tex2D(_DetailArtwork,float2(_OpeningWaterX,i.uv.y))
-                        : tex2D(_MainTex,float2(_OpeningWaterX,i.uv.y));
-                    color = lerp(color,localWater*i.color,opening);
+                        ? tex2D(_DetailArtwork,localWaterUV)
+                        : tex2D(_MainTex,localWaterUV);
+                    localWater *= i.color;
+                    color = lerp(color,localWater,opening);
                 }
                 color.rgb = GradeReef(color.rgb, i.screen.xy / i.screen.w);
                 return color;
