@@ -45115,6 +45115,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   game: {fileID: 1522564838}
+  mainBody: {fileID: 21300000, guid: 0751589a45ad9e544af32c3a90e6a047, type: 3}
+  selectCardFrame: {fileID: 21300000, guid: 64a6be8dbec49dc43a68eb10d5aa4428, type: 3}
+  skillCards:
+  - {fileID: 21300000, guid: 7f02aa360df400f42b3dd789307f372c, type: 3}
+  - {fileID: 21300000, guid: 42b18c60d1f70074786f340483f0975f, type: 3}
+  - {fileID: 21300000, guid: c581b6d3199a11f4a9762a0e6cc90255, type: 3}
+  - {fileID: 21300000, guid: 63e06f965ac65d5488b7153e1eb7b8cc, type: 3}
+  - {fileID: 21300000, guid: 5d3f7afede2e1f248abea7e548d47a19, type: 3}
+  - {fileID: 21300000, guid: 43b0e2fdef6524949a13b465cc80fa31, type: 3}
+  - {fileID: 21300000, guid: f501d299763808e418b0ea0956846999, type: 3}
+  - {fileID: 21300000, guid: 3c2ed95edeaf21b4595e9f44c50d25f6, type: 3}
+  - {fileID: 21300000, guid: b4eacfa9c549da643a65394bce52b231, type: 3}
+  - {fileID: 21300000, guid: f2b29d62bec9acf43b13c7b1b122617e, type: 3}
+  touchSounds:
+  - {fileID: 8300000, guid: 9d9c0f823e96a7b45a62772b684ed0cf, type: 3}
+  - {fileID: 8300000, guid: 6e29fff1d2f85aa4cbb25a905dae3fbd, type: 3}
+  - {fileID: 8300000, guid: 937a356aa88af4c44803e6ce1f9a5e88, type: 3}
 --- !u!114 &1522564838
 MonoBehaviour:
   m_ObjectHideFlags: 0

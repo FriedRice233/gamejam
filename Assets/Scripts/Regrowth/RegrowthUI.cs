@@ -3,8 +3,40 @@ using UnityEngine;
 public class RegrowthUI : MonoBehaviour
 {
     public RegrowthGame game;
+    [Header("Tab skill artwork")]
+    public Sprite mainBody;
+    public Sprite selectCardFrame;
+    [Tooltip("Index 0 is card 1.png; index 9 is card 10.png.")]
+    public Sprite[] skillCards = new Sprite[10];
+    [Header("Tab interaction sounds")]
+    public AudioClip[] touchSounds = new AudioClip[3];
+    AudioSource touchSource;
+    int nextTouchSound;
     GUIStyle text,title,small,button;
     readonly Color cyan=new Color(.36f,.94f,.89f), navy=new Color(.025f,.07f,.12f,.96f);
+    // Runtime ability IDs are separate from the numbers printed on the supplied cards.
+    static readonly int[] CardNumbers={4,3,1,2,8,6,9,5};
+    // Card descriptions are indexed by the printed number. Cards 7 and 10 are ready
+    // for the shield and venom abilities when those abilities enter the runtime pool.
+    static readonly string[] CardEffects={
+        "", "增加触腕横扫的攻击距离与范围。", "提高章鱼基础移动速度。",
+        "沿移动方向短距离冲刺位移，可穿越普通怪。", "前方扇形范围攻击并击退敌人，造成 1D 伤害。",
+        "营养拾取半径 +50%；进入范围后营养缓慢飞向玩家；不吸敌人，不增加营养收益。",
+        "横扫命中敌人后使其短暂减速，持续 2 秒。",
+        "生成持续 3 秒的屏障，抵挡下一次命中的 50% 伤害后消失；实际伤害向上取整且至少 1；不叠加、不回血。",
+        "原地释放墨云，干扰敌人追踪，持续 2 秒。",
+        "暂时降低敌人发现与追踪优先级，持续 3 秒；攻击或受击后解除。",
+        "向甲壳类动物注射麻痹性唾液；比章鱼大一级的甲壳类被麻痹后，可绕行到后方直接吃掉。"};
+    static readonly string[] CardRemnants={
+        "", "长触腕原地扫过一次，范围不变。", "经过水流区域时获得短暂加速。",
+        "释放水流短暂推开周围敌人，无位移。", "原地短暂横扫，造成 0.3D 小幅伤害。",
+        "落点吸附圈存在 2 秒，将周围营养拉向圈心，不自动结算奖励。",
+        "落点留下减速黏液，持续 2 秒。",
+        "落点防护水泡存在 3 秒；首次进入获得一次 25% 减伤屏障，最多保留 2 秒。",
+        "落点留下短时墨云，小幅降低敌人视野，持续 1 秒。",
+        "首次进入隐蔽区域获得 1 秒短暂伪装。",
+        "落点形成麻痹唾液，短暂麻痹周围敌人。"};
+    static readonly string[] Cooldowns={"","常驻","常驻","5 秒","2 秒","常驻","常驻","12 秒","7 秒","10 秒","8 秒"};
     void Styles()
     {
         if(text!=null)return;
@@ -18,6 +50,27 @@ public class RegrowthUI : MonoBehaviour
     void Fill(Rect r,Color color){Color old=GUI.color;GUI.color=color;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
     void Label(float x,float y,float w,float h,string value,GUIStyle style=null){GUI.Label(new Rect(x,y,w,h),value,style??text);}
     bool Button(Rect rect,string value){return GUI.Button(rect,value,button);}
+    public void PlayTouch()
+    {
+        if(!GameAudioSettings.EffectsEnabled||touchSounds==null||touchSounds.Length==0)return;
+        if(touchSource==null)
+        {
+            touchSource=GetComponent<AudioSource>();
+            if(touchSource==null)touchSource=gameObject.AddComponent<AudioSource>();
+            touchSource.playOnAwake=false;
+            touchSource.loop=false;
+            touchSource.spatialBlend=0;
+        }
+        touchSource.mute=false;
+        for(int attempt=0;attempt<touchSounds.Length;attempt++)
+        {
+            int index=nextTouchSound;
+            nextTouchSound=(nextTouchSound+1)%touchSounds.Length;
+            if(touchSounds[index]==null)continue;
+            touchSource.PlayOneShot(touchSounds[index],.7f);
+            return;
+        }
+    }
     void OnGUI()
     {
         if(game==null||game.actor==null)return;Styles();
@@ -72,65 +125,66 @@ public class RegrowthUI : MonoBehaviour
     void SkillScreen()
     {
         Fill(new Rect(0,0,1280,720),new Color(.015f,.035f,.065f,.98f));
-        Label(42,28,760,48,"触手档案  /  REGENERATION",title);
-        Label(44,82,790,28,"时间已暂停   ·   点击触手槽查看能力   ·   按键固定，再生时随机获得能力",small);
+        Label(43,25,780,48,"触手档案  /  TENTACLE CARDS",title);
         if(Button(new Rect(1070,35,165,42),"TAB  返回海洋"))game.ToggleMenu();
-        Fill(new Rect(835,125,400,540),new Color(.045f,.10f,.16f));
-        // Fixed slot positions keep the four active keys stable throughout growth.
-        Vector2[] points={new Vector2(100,180),new Vector2(570,180),new Vector2(65,285),new Vector2(605,285),new Vector2(65,410),new Vector2(605,410),new Vector2(150,535),new Vector2(515,535)};
+
+        // MainBody is transparent; its tentacle tips meet the card edges directly.
+        Sprite portrait=mainBody!=null?mainBody:game.bodySprite;
+        if(portrait!=null)DrawSprite(new Rect(195,162,500,500),portrait);
+
+        Rect[] cards={
+            new Rect(299,115,94,124),new Rect(532,115,94,124),
+            new Rect(176,295,94,124),new Rect(633,276,94,124),
+            new Rect(207,459,94,124),new Rect(589,483,94,124),
+            new Rect(320,550,94,124),new Rect(447,550,94,124)};
+        if(!game.SlotAlive(game.selectedSlot))
+            for(int i=0;i<8;i++)if(game.SlotAlive(i)){game.selectedSlot=i;break;}
         for(int i=0;i<8;i++)
         {
-            Vector2 p=points[i];Color color=!game.unlocked[i]?new Color(.15f,.19f,.24f):game.intact[i]?cyan:new Color(.46f,.37f,.46f);
-            Vector2 start=new Vector2(417,365),end=p+new Vector2(82,35),last=start;
-            for(int j=1;j<=12;j++){float t=j/12f;Vector2 next=Vector2.Lerp(start,end,t)+new Vector2(0,Mathf.Sin(t*Mathf.PI)*35);DrawLine(last,next,new Color(color.r,color.g,color.b,.3f),1.2f);last=next;}
-        }
-        if(game.PlayerVisual!=null)game.PlayerVisual.DrawPortrait(new Rect(267,202,300,270));
-        else
-        {
-            Sprite sprite=game.bodySprite;Rect uv=new Rect(sprite.rect.x/sprite.texture.width,sprite.rect.y/sprite.texture.height,sprite.rect.width/sprite.texture.width,sprite.rect.height/sprite.texture.height);
-            GUI.DrawTextureWithTexCoords(new Rect(307,232,218,250),sprite.texture,uv,true);
-        }
-        Label(309,481,250,30,"完整触手  "+game.LivingCount+" / "+game.UnlockedCount);
-        for(int i=0;i<8;i++)
-        {
-            Vector2 p=points[i];Rect r=new Rect(p.x,p.y,168,77);
-            Fill(r,game.selectedSlot==i?new Color(.12f,.32f,.37f):new Color(.06f,.13f,.2f));
-            Fill(new Rect(r.x,r.y,4,r.height),!game.unlocked[i]?Color.gray:game.intact[i]?cyan:new Color(.7f,.4f,.45f));
-            if(GUI.Button(r,GUIContent.none,GUIStyle.none))game.selectedSlot=i;
-            Color old=GUI.color;if(!game.SlotAlive(i))GUI.color=new Color(.62f,.64f,.68f);
-            Fill(new Rect(r.x+10,r.y+16,30,34),new Color(.15f,.28f,.34f));
-            if(!game.unlocked[i])
+            if(!game.SlotAlive(i))continue;
+            Rect r=cards[i];
+            int number=CardNumbers[game.AbilityAt(i)];
+            Sprite card=skillCards!=null&&number<=skillCards.Length?skillCards[number-1]:null;
+            if(game.selectedSlot==i&&selectCardFrame!=null)
+                DrawSprite(new Rect(r.x-23,r.y-26,140,177),selectCardFrame);
+            if(card!=null)DrawCardArt(r,card);
+            else Label(r.x+20,r.y+36,56,48,number.ToString(),title);
+            if(game.selectedSlot==i&&selectCardFrame==null)
             {
-                Fill(new Rect(r.x+17,r.y+29,16,13),Color.gray);
-                DrawLine(new Vector2(r.x+20,r.y+29),new Vector2(r.x+20,r.y+23),Color.gray,2);
-                DrawLine(new Vector2(r.x+20,r.y+23),new Vector2(r.x+29,r.y+23),Color.gray,2);
-                DrawLine(new Vector2(r.x+29,r.y+23),new Vector2(r.x+29,r.y+29),Color.gray,2);
+                Fill(new Rect(r.x,r.y,r.width,2),cyan);
+                Fill(new Rect(r.x,r.yMax-2,r.width,2),cyan);
+                Fill(new Rect(r.x,r.y,2,r.height),cyan);
+                Fill(new Rect(r.xMax-2,r.y,2,r.height),cyan);
             }
-            else Label(r.x+15,r.y+22,25,25,RegrowthGame.Keys[i]=="被动"?(i+1).ToString():RegrowthGame.Keys[i]);
-            Label(r.x+48,r.y+12,116,27,game.SlotName(i),small);
-            Label(r.x+48,r.y+43,116,25,Status(i),small);GUI.color=old;
+            if(GUI.Button(r,GUIContent.none,GUIStyle.none)){game.selectedSlot=i;PlayTouch();}
         }
-        int slot=game.selectedSlot;
-        Label(862,148,347,44,game.SlotName(slot),title);
-        Label(864,199,330,30,"槽位 "+(slot+1)+"  ·  "+RegrowthGame.Keys[slot]+"  ·  "+Status(slot));
-        Label(864,252,337,73,RegrowthGame.Effects[game.AbilityAt(slot)]);
-        Label(864,337,330,25,"受伤断裂后的残留  /  最长 6 秒",small);
-        Label(864,370,332,65,RegrowthGame.RemnantEffects[game.AbilityAt(slot)]);
-        Label(864,445,332,66,"每20经验新增一条触手，生命与上限+3。\n回血再生随机能力，固定按键不变。",small);
-        Fill(new Rect(862,526,347,116),new Color(.065f,.16f,.21f));
-        int breakAt=Mathf.Max(0,(game.LivingCount-1)*3);
-        Label(876,537,320,44,"生命降至 "+breakAt+" 时，随机断裂一条触手。",small);
-        string regrowth=game.LivingCount<game.UnlockedCount
-            ?"回血至"+(game.LivingCount*3+1)+"时重长一条触手。\n随机获得未持有的同类能力。"
-            :"每3点生命对应一条触手。\n受伤跨过阈值才会断裂。";
-        Label(876,582,320,52,regrowth,small);
-        Label(44,667,1160,28,"浅水普通怪不会攻击  ·  触手减少时体型缩小  ·  完整触手少于 4 条立即失败",small);
+
+        if(selectCardFrame!=null)DrawSprite(new Rect(795,47,494,693),selectCardFrame);
+        else Fill(new Rect(852,126,384,536),new Color(.045f,.10f,.16f));
+        int slot=game.selectedSlot,cardNumber=CardNumbers[game.AbilityAt(slot)];
+        Label(874,147,335,47,game.SlotName(slot),title);
+        Label(875,199,335,28,"卡片 "+cardNumber+"  ·  "+RegrowthGame.Keys[slot]+"  ·  "+Status(slot),small);
+        Fill(new Rect(873,239,338,2),cyan);
+        Label(875,253,330,26,"完整触手效果  /  "+Cooldowns[cardNumber],small);
+        Label(875,290,329,108,CardEffects[cardNumber]);
+        Fill(new Rect(873,409,338,1),new Color(.24f,.48f,.53f));
+        Label(875,423,330,26,"断裂残留效果",small);
+        Label(875,459,329,115,CardRemnants[cardNumber]);
     }
-    void DrawLine(Vector2 a,Vector2 b,Color color,float width)
+    void DrawSprite(Rect rect,Sprite sprite)
     {
-        Matrix4x4 m=GUI.matrix;float angle=Mathf.Atan2(b.y-a.y,b.x-a.x)*Mathf.Rad2Deg;
-        GUI.matrix=m*Matrix4x4.TRS(a,Quaternion.Euler(0,0,angle),Vector3.one);
-        Fill(new Rect(0,-width*.5f,(b-a).magnitude,width),color);GUI.matrix=m;
+        Rect image=sprite.rect;
+        Rect uv=new Rect(image.x/sprite.texture.width,image.y/sprite.texture.height,
+            image.width/sprite.texture.width,image.height/sprite.texture.height);
+        GUI.DrawTextureWithTexCoords(rect,sprite.texture,uv,true);
+    }
+    void DrawCardArt(Rect rect,Sprite sprite)
+    {
+        // Crop to the visible card edge so it can meet the tentacle tip without a transparent gap.
+        Rect image=sprite.rect;
+        Rect uv=new Rect((image.x+36)/sprite.texture.width,(image.y+28)/sprite.texture.height,
+            59f/sprite.texture.width,80f/sprite.texture.height);
+        GUI.DrawTextureWithTexCoords(rect,sprite.texture,uv,true);
     }
     void UpgradeScreen()
     {

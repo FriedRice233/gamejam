@@ -36,8 +36,13 @@ public class RegrowthNutrient : MonoBehaviour
         if(!visible&&Time.time>=revealAt){visible=true;gameObject.AddComponent<RegrowthEffect>().Initialize(new Color(.6f,1,.45f),.2f,Mathf.Max(.01f,expires-Time.time));}
         float d=Vector2.Distance(transform.position,game.actor.position);
         if(d<.9f){game.Nutrition(heal,xp);Destroy(gameObject);return;}
-        if(d<4)transform.position=Vector3.MoveTowards(transform.position,game.actor.position,5*Time.deltaTime);
+        if(d<(game.Has(7)?6:4))transform.position=Vector3.MoveTowards(transform.position,game.actor.position,5*Time.deltaTime);
         if(Time.time>expires)Destroy(gameObject);
+    }
+    public void PullTo(Vector3 center)
+    {
+        if(Time.timeScale==0||Vector2.Distance(transform.position,center)>2)return;
+        transform.position=Vector3.MoveTowards(transform.position,center,3*Time.deltaTime);
     }
 }
 
@@ -46,10 +51,10 @@ public class RegrowthRemnant : MonoBehaviour
     public int slot;public float expires;RegrowthGame game;float activates;bool used;
     public void Initialize(RegrowthGame owner,int index,bool longSweep,bool sticky)
     {
-        game=owner;slot=index;expires=Time.time+6;activates=Time.time+.35f;
+        game=owner;slot=index;expires=Time.time+(index==7||index==5?2:index==4?1:6);activates=Time.time+.35f;
         GameObject field=gameObject;
         if(index==5){field=new GameObject("Short-lived slime field");field.transform.SetParent(transform,false);}
-        field.AddComponent<RegrowthEffect>().Initialize(index==4?new Color(.5f,.3f,.8f):new Color(.35f,1,.8f),2,index==5?2:6);
+        field.AddComponent<RegrowthEffect>().Initialize(index==4?new Color(.5f,.3f,.8f):index==7?new Color(.35f,1,.45f):new Color(.35f,1,.8f),2,expires-Time.time);
         if(slot==0||slot==2)game.Sweep(transform.position,slot==2||longSweep?4.3f:2.8f,sticky,true,true);
         if(slot==1)foreach(var e in game.enemies.ToArray())if(e!=null){Vector2 d=e.transform.position-transform.position;if(d.magnitude<3)e.Push(d.normalized*2);}
     }
@@ -61,8 +66,8 @@ public class RegrowthRemnant : MonoBehaviour
         float distance=Vector2.Distance(transform.position,game.actor.position);
         if(slot==3&&distance<2)game.fastWaterUntil=Time.time+.5f;
         if(slot==5&&Time.time<activates-.35f+2)foreach(var e in game.enemies)if(e!=null&&Vector2.Distance(transform.position,e.transform.position)<2)e.slowedUntil=Time.time+.5f;
-        if(!used&&Time.time>=activates&&slot==6&&distance<2){used=true;game.GrantCamo(3);}
-        if(!used&&Time.time>=activates&&slot==7&&distance<.9f){used=true;game.Heal(1);Destroy(gameObject);}
+        if(!used&&Time.time>=activates&&slot==6&&distance<2){used=true;game.GrantCamo(1);}
+        if(slot==7)foreach(var nutrient in FindObjectsOfType<RegrowthNutrient>())nutrient.PullTo(transform.position);
     }
     void OnDestroy(){if(game!=null)game.remnants.Remove(this);}
 }

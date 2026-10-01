@@ -2,12 +2,14 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Serialization;
 
 
 public class LevelStartEnd : MonoBehaviour
 
 {
-    public GameObject gameObject;
+    [FormerlySerializedAs("gameObject")]
+    public GameObject targetObject;
     public Image blackFade;
     public AudioSource audioS;
     public AudioClip bite;
@@ -33,7 +35,7 @@ public class LevelStartEnd : MonoBehaviour
 
     void Update()
     {
-        if (gameObject == null)
+        if (targetObject == null)
         {
             fadeOut();
             if (once)

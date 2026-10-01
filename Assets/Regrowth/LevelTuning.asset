@@ -21,10 +21,10 @@ MonoBehaviour:
   remnantSweepDamage: 1
   swimSpeed: 5
   biteCooldown: 0.45
-  sweepCooldown: 2.5
-  dashCooldown: 3
+  sweepCooldown: 2
+  dashCooldown: 5
   inkCooldown: 7
-  camouflageCooldown: 9
+  camouflageCooldown: 10
   normalHealth: 4
   eliteHealth: 24
   bossHealth: 85
