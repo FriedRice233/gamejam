@@ -12,6 +12,8 @@ Shader "Reference Reef/Environment"
         _TerrainMask ("Solid reef and open water", 2D) = "black" {}
         _PassageMask ("Authored passage exclusion", 2D) = "black" {}
         _RemovalMask ("Removed wall regions", 2D) = "black" {}
+        _OpeningRect ("Local wall opening UV", Vector) = (0,0,0,0)
+        _OpeningWaterX ("Opening water sample X", Float) = 0.718
         _SeparateWater ("Render reef independently of water", Float) = 0
     }
     SubShader
@@ -33,6 +35,8 @@ Shader "Reference Reef/Environment"
             sampler2D _TerrainMask;
             sampler2D _PassageMask;
             sampler2D _RemovalMask;
+            float4 _OpeningRect;
+            float _OpeningWaterX;
             float _SeparateWater;
             float _UseDetailArtwork;
             struct Attributes { float4 vertex:POSITION; float2 uv:TEXCOORD0; fixed4 color:COLOR; };
@@ -71,9 +75,24 @@ Shader "Reference Reef/Environment"
                     float details = (1-nearby)*(1-blueWater);
                     color.a *= max(1-smoothstep(0,0.35,water),details);
                     color.a *= 1-tex2D(_PassageMask,i.uv).r;
+                    // The collider mask is deliberately approximate. At some cliff edges it
+                    // marks a strip of the painted blue sea as solid reef, leaving bright
+                    // wedges over the independent dark water. Reject only bright blue sea
+                    // pixels; the much darker blue rock remains opaque.
+                    float paintedSea = blueWater * smoothstep(0.38,0.55,reference.b);
+                    color.a *= 1-paintedSea;
                 }
                 float removed = tex2D(_RemovalMask,i.uv).r;
-                if (_SeparateWater > 0.5) color.a *= 1-removed;
+                // Feather the central passage into the authored cliff and sea.
+                // A full rectangular replacement reads as a painted wall.
+                float2 openingUV = (i.uv-_OpeningRect.xy) / max(_OpeningRect.zw-_OpeningRect.xy,0.00001);
+                float curvedLeft = openingUV.x - 0.045 * (1-openingUV.y) * (1-openingUV.y);
+                float opening = step(0.00001,_OpeningRect.z-_OpeningRect.x)
+                    * smoothstep(0,0.09,curvedLeft)
+                    * smoothstep(0,0.18,openingUV.y)
+                    * smoothstep(0,0.08,1-openingUV.y)
+                    * smoothstep(0,0.28,1-openingUV.x);
+                if (_SeparateWater > 0.5) color.a *= 1-max(removed,opening);
                 else
                 {
                     // Overview uses the panorama's own clear blue-water column;
@@ -81,6 +100,13 @@ Shader "Reference Reef/Environment"
                     fixed4 waterColor = tex2D(_MainTex,float2(0.50,0.78)) * i.color;
                     waterColor.rgb *= lerp(0.90,1.04,saturate((i.uv.y-0.54)/0.18));
                     color = lerp(color,waterColor,removed);
+                    float2 localWaterUV = float2(
+                        _OpeningWaterX + (i.uv.x-_OpeningRect.x)*0.1,i.uv.y);
+                    fixed4 localWater = _UseDetailArtwork > 0.5
+                        ? tex2D(_DetailArtwork,localWaterUV)
+                        : tex2D(_MainTex,localWaterUV);
+                    localWater *= i.color;
+                    color = lerp(color,localWater,opening);
                 }
                 color.rgb = GradeReef(color.rgb, i.screen.xy / i.screen.w);
                 return color;

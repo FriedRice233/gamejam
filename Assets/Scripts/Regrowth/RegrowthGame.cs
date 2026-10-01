@@ -383,9 +383,25 @@ public class RegrowthGame : MonoBehaviour
     {
         noticeKey=key;noticeArguments=arguments;noticeUntil=Time.unscaledTime+seconds;notice=CurrentNotice;
     }
-    public void ToggleMenu(){if(Phase!=RegrowthPhase.Playing||PendingUpgrades>0)return;MenuOpen=!MenuOpen;PauseScreen=false;PauseState();}
-    public void TogglePause(){if(Phase!=RegrowthPhase.Playing||PendingUpgrades>0)return;bool close=MenuOpen&&PauseScreen;MenuOpen=!close;PauseScreen=!close;PauseState();}
-    void PauseState(){Time.timeScale=MenuOpen||PendingUpgrades>0||Phase!=RegrowthPhase.Playing?0:1;}
+    public void ToggleMenu()
+    {
+        if(Phase!=RegrowthPhase.Playing||PendingUpgrades>0)return;
+        MenuOpen=!MenuOpen;PauseScreen=false;PauseState();
+        var ui=GetComponent<RegrowthUI>();
+        if(ui!=null)ui.PlayTouch();
+    }
+    public void TogglePause()
+    {
+        if(Phase!=RegrowthPhase.Playing||PendingUpgrades>0)return;
+        bool close=MenuOpen&&PauseScreen;
+        MenuOpen=!close;PauseScreen=!close;PauseState();
+    }
+    void PauseState()
+    {
+        bool showingMenu=MenuOpen||PendingUpgrades>0||Phase!=RegrowthPhase.Playing;
+        Time.timeScale=showingMenu?0:1;
+        Cursor.visible=showingMenu;
+    }
     public bool Damage(int amount,bool bypassCooldown=false)
     {
         if(Phase!=RegrowthPhase.Playing||MenuOpen||PendingUpgrades>0||amount<=0||(!bypassCooldown&&Time.time<nextHit))return false;

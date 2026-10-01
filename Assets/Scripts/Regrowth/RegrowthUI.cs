@@ -4,11 +4,22 @@ using UnityEngine;
 public partial class RegrowthUI : MonoBehaviour
 {
     public RegrowthGame game;
+    [Header("Tab skill artwork")]
+    public Sprite mainBody;
+    public Sprite selectCardFrame;
+    [Tooltip("Index 0 is card 1.png; index 9 is card 10.png.")]
+    public Sprite[] skillCards = new Sprite[10];
+    [Header("Tab interaction sounds")]
+    public AudioClip[] touchSounds = new AudioClip[3];
+    AudioSource touchSource;
+    int nextTouchSound;
     GUIStyle text,title,small,button,skillName,skillHeading,cardCaption,cardBadge,cardGlyph,cardCooldown;
     Font pixelSkillHeadingFont;
     bool showCatalog;
     Vector2 catalogScroll;
     readonly Color cyan=new Color(.36f,.94f,.89f), navy=new Color(.025f,.07f,.12f,.96f);
+    // Runtime ability IDs are separate from the numbers printed on the supplied cards.
+    static readonly int[] CardNumbers={4,3,1,2,8,6,9,5,7,10};
     static string T(string key,params object[] arguments){return RegrowthLocalization.Text(key,arguments);}
     void Styles()
     {
@@ -35,6 +46,27 @@ public partial class RegrowthUI : MonoBehaviour
     void Fill(Rect r,Color color){Color old=GUI.color;GUI.color=color;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=old;}
     void Label(float x,float y,float w,float h,string value,GUIStyle style=null){GUI.Label(new Rect(x,y,w,h),value,style??text);}
     bool Button(Rect rect,string value){return GUI.Button(rect,value,button);}
+    public void PlayTouch()
+    {
+        if(!GameAudioSettings.EffectsEnabled||touchSounds==null||touchSounds.Length==0)return;
+        if(touchSource==null)
+        {
+            touchSource=GetComponent<AudioSource>();
+            if(touchSource==null)touchSource=gameObject.AddComponent<AudioSource>();
+            touchSource.playOnAwake=false;
+            touchSource.loop=false;
+            touchSource.spatialBlend=0;
+        }
+        touchSource.mute=false;
+        for(int attempt=0;attempt<touchSounds.Length;attempt++)
+        {
+            int index=nextTouchSound;
+            nextTouchSound=(nextTouchSound+1)%touchSounds.Length;
+            if(touchSounds[index]==null)continue;
+            touchSource.PlayOneShot(touchSounds[index],.7f);
+            return;
+        }
+    }
     void OnGUI()
     {
         if(game==null||game.actor==null)return;Styles();
@@ -142,65 +174,79 @@ public partial class RegrowthUI : MonoBehaviour
     void SkillScreen()
     {
         Fill(new Rect(0,0,1280,720),new Color(.015f,.035f,.065f,.98f));
-        Label(42,28,760,48,T("archive.title"),title);
+        Label(43,25,780,48,T("archive.title"),title);
         Label(44,82,790,28,T("archive.subtitle"),small);
         if(Button(new Rect(1070,35,165,42),T("archive.back")))game.ToggleMenu();
-        if(Button(new Rect(861,35,185,42),T("archive.catalog")))showCatalog=true;
-        RegrowthLanguageSelector.Draw(new Rect(44,120,234,30),14);
-        Fill(new Rect(835,125,400,540),new Color(.045f,.10f,.16f));
-        // Archive positions represent limbs; the owned-skill HUD is compacted separately.
-        Vector2[] points={new Vector2(100,180),new Vector2(570,180),new Vector2(65,285),new Vector2(605,285),new Vector2(65,410),new Vector2(605,410),new Vector2(150,535),new Vector2(515,535)};
+
+        // MainBody is transparent; its tentacle tips meet the card edges directly.
+        Sprite portrait=mainBody!=null?mainBody:game.bodySprite;
+        if(portrait!=null)DrawSprite(new Rect(195,162,500,500),portrait);
+
+        Rect[] cards={
+            new Rect(299,115,94,124),new Rect(532,115,94,124),
+            new Rect(176,295,94,124),new Rect(633,276,94,124),
+            new Rect(207,459,94,124),new Rect(589,483,94,124),
+            new Rect(320,550,94,124),new Rect(447,550,94,124)};
+        if(game.selectedSlot<0||game.selectedSlot>=8)game.selectedSlot=0;
         for(int i=0;i<8;i++)
         {
-            Vector2 p=points[i];Color color=!game.unlocked[i]?new Color(.15f,.19f,.24f):game.intact[i]?cyan:new Color(.46f,.37f,.46f);
-            Vector2 start=new Vector2(417,365),end=p+new Vector2(82,35),last=start;
-            for(int j=1;j<=12;j++){float t=j/12f;Vector2 next=Vector2.Lerp(start,end,t)+new Vector2(0,Mathf.Sin(t*Mathf.PI)*35);DrawLine(last,next,new Color(color.r,color.g,color.b,.3f),1.2f);last=next;}
-        }
-        if(game.PlayerVisual!=null)game.PlayerVisual.DrawPortrait(new Rect(267,202,300,270));
-        else
-        {
-            Sprite sprite=game.bodySprite;Rect uv=new Rect(sprite.rect.x/sprite.texture.width,sprite.rect.y/sprite.texture.height,sprite.rect.width/sprite.texture.width,sprite.rect.height/sprite.texture.height);
-            GUI.DrawTextureWithTexCoords(new Rect(307,232,218,250),sprite.texture,uv,true);
-        }
-        Label(309,481,250,30,T("archive.arms",game.LivingCount,game.UnlockedCount));
-        for(int i=0;i<8;i++)
-        {
-            Vector2 p=points[i];Rect r=new Rect(p.x,p.y,168,77);
-            Fill(r,game.selectedSlot==i?new Color(.12f,.32f,.37f):new Color(.06f,.13f,.2f));
-            Fill(new Rect(r.x,r.y,4,r.height),!game.unlocked[i]?Color.gray:game.intact[i]?cyan:new Color(.7f,.4f,.45f));
-            if(GUI.Button(r,GUIContent.none,GUIStyle.none))game.selectedSlot=i;
-            Color old=GUI.color;if(!game.SlotAlive(i))GUI.color=new Color(.62f,.64f,.68f);
-            Fill(new Rect(r.x+10,r.y+16,30,34),new Color(.15f,.28f,.34f));
-            if(!game.unlocked[i])
+            Rect r=cards[i];
+            bool held=game.SlotAlive(i);
+            if(game.selectedSlot==i&&selectCardFrame!=null)
+                DrawSprite(new Rect(r.x-23,r.y-26,140,177),selectCardFrame);
+            if(held)
             {
-                Fill(new Rect(r.x+17,r.y+29,16,13),Color.gray);
-                DrawLine(new Vector2(r.x+20,r.y+29),new Vector2(r.x+20,r.y+23),Color.gray,2);
-                DrawLine(new Vector2(r.x+20,r.y+23),new Vector2(r.x+29,r.y+23),Color.gray,2);
-                DrawLine(new Vector2(r.x+29,r.y+23),new Vector2(r.x+29,r.y+29),Color.gray,2);
+                int ability=game.AbilityAt(i);
+                int number=CardNumbers[ability];
+                Sprite card=skillCards!=null&&number<=skillCards.Length?skillCards[number-1]:null;
+                if(RegrowthSkillCardArt.TextureFor(ability)!=null)RegrowthSkillCardArt.Draw(r,ability);
+                else if(card!=null)DrawCardArt(r,card);
+                else Label(r.x+20,r.y+36,56,48,number.ToString(),title);
             }
-            else Label(r.x+15,r.y+22,25,25,!game.SlotAlive(i)?"—":!RegrowthGame.ActiveAbility(game.AbilityAt(i))?(i+1).ToString():game.SlotKey(i));
-            var armName=new GUIStyle(small){fontSize=13};
-            Label(r.x+48,r.y+5,116,40,ArchiveSlotName(i),armName);
-            Label(r.x+48,r.y+48,116,24,Status(i),new GUIStyle(small){fontSize=11});GUI.color=old;
+            else
+            {
+                Fill(r,new Color(.06f,.13f,.2f));
+                Label(r.x+5,r.y+42,r.width-10,40,ArchiveSlotName(i),cardCaption);
+            }
+            if(game.selectedSlot==i&&selectCardFrame==null)
+            {
+                Fill(new Rect(r.x,r.y,r.width,2),cyan);
+                Fill(new Rect(r.x,r.yMax-2,r.width,2),cyan);
+                Fill(new Rect(r.x,r.y,2,r.height),cyan);
+                Fill(new Rect(r.xMax-2,r.y,2,r.height),cyan);
+            }
+            if(GUI.Button(r,GUIContent.none,GUIStyle.none)){game.selectedSlot=i;PlayTouch();}
         }
+
+        if(selectCardFrame!=null)DrawSprite(new Rect(795,47,494,693),selectCardFrame);
+        else Fill(new Rect(852,126,384,536),new Color(.045f,.10f,.16f));
         int slot=game.selectedSlot;
-        bool held=game.SlotAlive(slot);
-        Label(862,148,347,44,ArchiveSlotName(slot),new GUIStyle(title){fontSize=25});
-        Label(864,199,330,30,T("archive.slot",slot+1,held?game.SlotKey(slot):"—",Status(slot)),small);
-        Label(864,244,337,91,held?RegrowthGame.Effects[game.AbilityAt(slot)]:T(game.unlocked[slot]?"archive.lostEffect":"archive.lockedEffect"),small);
-        Label(864,337,330,25,T("archive.remnantTitle"),small);
-        Label(864,370,332,65,held?RegrowthGame.RemnantEffects[game.AbilityAt(slot)]:T(game.unlocked[slot]?"archive.lostRemnant":"archive.lockedRemnant"),small);
-        Label(864,445,332,66,T("archive.growth"),small);
-        Fill(new Rect(862,526,347,116),new Color(.065f,.16f,.21f));
-        Label(876,537,320,44,T("archive.tiers"),small);
-        Label(876,587,320,47,game.LivingCount<8?T("archive.nextArm",20+(game.LivingCount-3)*9):T("archive.fullArms"),small);
-        Label(44,667,1160,28,T("archive.footer",game.Health,game.MaxHealth,game.LivingCount,game.UnlockedCount,game.Score),small);
+        bool selectedHeld=game.SlotAlive(slot);
+        Label(874,147,335,47,ArchiveSlotName(slot),new GUIStyle(title){fontSize=25});
+        Label(875,199,335,28,T("archive.slot",slot+1,selectedHeld?game.SlotKey(slot):"—",Status(slot)),small);
+        Fill(new Rect(873,239,338,2),cyan);
+        Label(875,253,329,140,selectedHeld?RegrowthGame.Effects[game.AbilityAt(slot)]:T(game.unlocked[slot]?"archive.lostEffect":"archive.lockedEffect"),small);
+        Fill(new Rect(873,409,338,1),new Color(.24f,.48f,.53f));
+        Label(875,423,330,26,T("archive.remnantTitle"),small);
+        Label(875,459,329,115,selectedHeld?RegrowthGame.RemnantEffects[game.AbilityAt(slot)]:T(game.unlocked[slot]?"archive.lostRemnant":"archive.lockedRemnant"),small);
+        Label(875,586,330,56,T("archive.growth"),small);
+        Label(44,667,740,28,T("archive.footer",game.Health,game.MaxHealth,game.LivingCount,game.UnlockedCount,game.Score),small);
+        if(Button(new Rect(856,35,190,42),T("archive.catalog")))showCatalog=true;
     }
-    void DrawLine(Vector2 a,Vector2 b,Color color,float width)
+    void DrawSprite(Rect rect,Sprite sprite)
     {
-        Matrix4x4 m=GUI.matrix;float angle=Mathf.Atan2(b.y-a.y,b.x-a.x)*Mathf.Rad2Deg;
-        GUI.matrix=m*Matrix4x4.TRS(a,Quaternion.Euler(0,0,angle),Vector3.one);
-        Fill(new Rect(0,-width*.5f,(b-a).magnitude,width),color);GUI.matrix=m;
+        Rect image=sprite.rect;
+        Rect uv=new Rect(image.x/sprite.texture.width,image.y/sprite.texture.height,
+            image.width/sprite.texture.width,image.height/sprite.texture.height);
+        GUI.DrawTextureWithTexCoords(rect,sprite.texture,uv,true);
+    }
+    void DrawCardArt(Rect rect,Sprite sprite)
+    {
+        // Crop to the visible card edge so it can meet the tentacle tip without a transparent gap.
+        Rect image=sprite.rect;
+        Rect uv=new Rect((image.x+36)/sprite.texture.width,(image.y+28)/sprite.texture.height,
+            59f/sprite.texture.width,80f/sprite.texture.height);
+        GUI.DrawTextureWithTexCoords(rect,sprite.texture,uv,true);
     }
     void CatalogScreen()
     {
@@ -208,7 +254,6 @@ public partial class RegrowthUI : MonoBehaviour
         Label(42,28,780,48,T("catalog.title"),title);
         Label(44,82,1135,42,T("catalog.subtitle"),small);
         if(Button(new Rect(1020,35,215,42),T("catalog.back")))showCatalog=false;
-        RegrowthLanguageSelector.Draw(new Rect(770,35,226,42));
         catalogScroll=GUI.BeginScrollView(new Rect(38,137,1204,534),catalogScroll,new Rect(0,0,1178,6*146));
         int active=0,passive=0;
         for(int id=0;id<RegrowthAbilities.Count;id++)
@@ -225,12 +270,10 @@ public partial class RegrowthUI : MonoBehaviour
     }
     void PauseScreen()
     {
-        Fill(new Rect(0,0,1280,720),new Color(.015f,.035f,.065f,.9f));Fill(new Rect(420,148,440,424),navy);
-        Label(475,184,330,58,T("pause.title"),title);
-        if(Button(new Rect(475,268,330,58),T("pause.resume")))game.TogglePause();
-        if(Button(new Rect(475,349,330,58),T("common.restart")))game.Restart();
-        Label(475,437,330,27,T("common.language"),small);
-        RegrowthLanguageSelector.Draw(new Rect(475,477,330,46));
+        Fill(new Rect(0,0,1280,720),new Color(.015f,.035f,.065f,.9f));Fill(new Rect(420,190,440,335),navy);
+        Label(475,226,330,58,T("pause.title"),title);
+        if(Button(new Rect(475,320,330,58),T("pause.resume")))game.TogglePause();
+        if(Button(new Rect(475,405,330,58),T("common.restart")))game.Restart();
     }
     void UpgradeScreen()
     {
@@ -251,6 +294,5 @@ public partial class RegrowthUI : MonoBehaviour
         Label(385,298,530,80,T(won?"end.wonDescription":"end.deadDescription"));
         Label(385,396,530,40,T("end.stats",game.UnlockedCount,game.ElitesDefeated,game.EliteTotal));
         if(Button(new Rect(385,472,510,55),T("end.restart")))game.Restart();
-        RegrowthLanguageSelector.Draw(new Rect(470,555,340,42));
     }
 }
