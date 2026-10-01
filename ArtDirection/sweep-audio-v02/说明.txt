@@ -1,0 +1,20 @@
+触腕横扫音效 v02
+
+将低沉水压蓄力和回流替换为短促的破水甩鞭、清脆挥击与细水滴尾音。
+主挥击约在施放后 0.13 秒开始，与目前横扫动作的起手阶段对应。
+音效长度从 0.68 秒缩短至 0.52 秒，整体响度提高约 1.63 dB。
+频谱重心由约 1997 Hz 提升到 3674 Hz，500 Hz 以下能量占比由 11.9% 降至 0.37%。
+峰值为 0.74，首尾归零、没有削波；保留原 AudioSource 音量、主音量和静音设置。
+
+替换资产：Assets/Resources/RegrowthAudio/ability-sweep.wav。
+原有资源 GUID 与绑定保持不变。其余技能、普攻、吞食音效的哈希均未改变。
+48 kHz / 单声道 / 16 位 PCM，Unity 原有预加载、PCM 解压导入继续生效。
+
+sweep-crisp-preview.wav：新音效单独试听。
+before-after-preview.wav：旧版、新版依次试听，采用同样的技能音源音量。
+asset-report.json：素材电平、频谱与本次改动范围的检查记录。
+validation.txt / playback-validation.txt：Unity 资源、触发及实际音源输出验证。
+
+原资产和 meta 保存在 before/Assets/Resources/RegrowthAudio/，可恢复旧音效。
+新版单独重建命令：py Tools/Generate-RegrowthSweepAudio.py。
+Generate-RegrowthCombatAudio.py 是 v01 批量生成器；若重建 v01 全部素材，应最后运行新版横扫生成器。

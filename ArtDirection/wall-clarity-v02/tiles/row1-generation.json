@@ -1,0 +1,45 @@
+{
+  "mode": "built-in image_gen",
+  "tiles": [
+    {
+      "id": "r1-c0",
+      "source": "D:/gamejam-main/ArtDirection/wall-clarity-v02/tiles/r1-c0-source.png",
+      "generated": "C:\\Users\\95476\\.codex\\generated_images\\01a0f4f4-58dc-7db3-b1a5-f0f65711c35f\\exec-c2ebf1b4-930a-4485-9625-ebd8ee4773f8.png",
+      "saved": "D:/gamejam-main/ArtDirection/wall-clarity-v02/tiles/r1-c0-hd.png",
+      "sourceWidth": 596,
+      "sourceHeight": 394,
+      "outputWidth": 1543,
+      "outputHeight": 1019,
+      "scaleX": 2.588926174496644,
+      "scaleY": 2.5862944162436547,
+      "inspection": "Source and output inspected. Original framing, platforms and white chambers retained, crisp blue bricks, mortar, moss and coral; original artwork remains authoritative for alpha/collision."
+    },
+    {
+      "id": "r1-c1",
+      "source": "D:/gamejam-main/ArtDirection/wall-clarity-v02/tiles/r1-c1-source.png",
+      "generated": "C:\\Users\\95476\\.codex\\generated_images\\01a0f4f4-58dc-7db3-b1a5-f0f65711c35f\\exec-6cc5a40a-d169-47ff-b4fe-ed2bd31a6501.png",
+      "saved": "D:/gamejam-main/ArtDirection/wall-clarity-v02/tiles/r1-c1-hd.png",
+      "sourceWidth": 637,
+      "sourceHeight": 394,
+      "outputWidth": 1595,
+      "outputHeight": 986,
+      "scaleX": 2.5039246467817895,
+      "scaleY": 2.50253807106599,
+      "inspection": "Source and output inspected. Original framing, platforms and white chambers retained, crisp blue bricks, mortar, moss and coral; original artwork remains authoritative for alpha/collision."
+    },
+    {
+      "id": "r1-c2",
+      "source": "D:/gamejam-main/ArtDirection/wall-clarity-v02/tiles/r1-c2-source.png",
+      "generated": "C:\\Users\\95476\\.codex\\generated_images\\01a0f4f4-58dc-7db3-b1a5-f0f65711c35f\\exec-ce705f73-6b41-4da3-9e1a-8bc755e2f07d.png",
+      "saved": "D:/gamejam-main/ArtDirection/wall-clarity-v02/tiles/r1-c2-hd.png",
+      "sourceWidth": 597,
+      "sourceHeight": 394,
+      "outputWidth": 1545,
+      "outputHeight": 1018,
+      "scaleX": 2.5879396984924625,
+      "scaleY": 2.583756345177665,
+      "inspection": "Source and output inspected. Original framing, platforms and white chambers retained, crisp blue bricks, mortar, moss and coral; original artwork remains authoritative for alpha/collision."
+    }
+  ],
+  "prompt": "Use case: precise-object-edit, game wall texture SUPER-RESOLUTION. Image 1 is an exact cropped edit target from the approved 2D underwater wall map. Restore this EXACT crop at the highest possible output resolution, at least 1600 pixels wide, with the SAME aspect ratio and EXACT full-frame framing. Fill the entire output canvas. Preserve every rock boundary, yellow-green ledge, stair, white chamber opening, arch, column, seaweed strand and coral branch in the EXACT same relative coordinates. Game geometry already follows the crop. Increase definition and actual fine surface detail for 5x close gameplay views: distinct small deep-blue stone bricks, sharp dark mortar seams, subtle fine stone grain/chips, crisp individual yellow-green ledge rocks, clean fine green hanging seaweed strands and red/orange/pink/purple coral branches. Keep the original small-brick scale and saturated blue/yellow-green/coral palette. Preserve the stylized 2D pixel-game illustration look with restrained sharp contours. Keep all existing white background and internal negative space pure white. No margin, no new layout, no zoom, no perspective, no shifted silhouettes or plants, no additional objects, no characters, no text, no white halos, no blur or painterly smoothing. This is faithful higher-density detail restoration, not an enlarged blurry image or redesigned map."
+}

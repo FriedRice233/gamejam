@@ -1,0 +1,24 @@
+High-resolution wall detail verification - 2026-10-01T08:29:20.1865921Z
+PASS: Wall detail imports at its native PNG resolution: 5010 x 2826; imported 5010 x 2826
+PASS: Wall detail is at least 3000 pixels wide and preserves the source map aspect ratio within 1 percent
+PASS: Wall detail preserves full resolution with point filtering, no compression, resizing or mipmaps
+PASS: The native wall reference remains enabled as the stable source of wall coverage and white-background removal
+PASS: Both original environment shaders compile without errors
+PASS: Both environment materials bind and enable the high-resolution wall detail
+PASS: The active gameplay panorama uses the updated OpenedReef material
+PASS: The scene persistently includes both the reference coverage texture and high-resolution detail
+PASS: All authored terrain, passage and removed-wall masks remain assigned
+PASS: This installation's before audit is available
+PASS: Current scene, original panorama, previous HD artwork and reference wall JPG bytes preserved
+PASS: All shader assignments, masks, reference wall bindings and grading properties outside the two new detail properties preserved
+PASS: All collider identities, transforms and shapes preserved: 98
+PASS: All original sprites, mesh vertices/UVs, renderer transforms and materials preserved: 333
+PASS: World bounds, camera scale, player references, encounters and spawn points preserved
+PASS: Terrain, passage and removed-wall mask bindings preserved
+PRESERVED MASK: Assets/Regrowth/OpenedReef.mat|_TerrainMask|Assets/Textures/ReferenceReef/Depth/Navigable water mask.asset|59974e128d58f624c8d485a4fc5824eb:2800000
+PRESERVED MASK: Assets/Regrowth/OpenedReef.mat|_PassageMask|Assets/Textures/ReferenceReef/Depth/Authored passage exclusion.asset|d56c8b36a7e1e36458a2418452ea95d2:2800000
+PRESERVED MASK: Assets/Regrowth/OpenedReef.mat|_RemovalMask|Assets/Regrowth/RemovedWallsMask.asset|c8089d9255fa9074986e95d1c2a76f76:2800000
+PRESERVED MASK: Assets/Textures/ReferenceReef/Reference Reef Unlit.mat|_TerrainMask|Assets/Textures/ReferenceReef/Depth/Navigable water mask.asset|59974e128d58f624c8d485a4fc5824eb:2800000
+PRESERVED MASK: Assets/Textures/ReferenceReef/Reference Reef Unlit.mat|_PassageMask|Assets/Textures/ReferenceReef/Depth/Authored passage exclusion.asset|d56c8b36a7e1e36458a2418452ea95d2:2800000
+PRESERVED MASK: Assets/Textures/ReferenceReef/Reference Reef Unlit.mat|_RemovalMask||null
+RESULT: PASS

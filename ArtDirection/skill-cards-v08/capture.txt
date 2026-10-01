@@ -1,0 +1,8 @@
+opening.png / active=Camouflage,Jet Propulsion / passive=Longer Tentacles,Nutrient Siphon
+full-cooldown.png / active=Camouflage,Jet Propulsion,Paralyzing Saliva,Water Barrier / passive=Longer Tentacles,Nutrient Siphon,Sticky Tentacles,Swift Swimming
+active-first-lost.png / active=Jet Propulsion,Paralyzing Saliva,Water Barrier / passive=Longer Tentacles,Nutrient Siphon,Sticky Tentacles,Swift Swimming
+active-regrown.png / active=Jet Propulsion,Paralyzing Saliva,Water Barrier,Ink Cloud / passive=Longer Tentacles,Nutrient Siphon,Sticky Tentacles,Swift Swimming
+passive-first-lost.png / active=Jet Propulsion,Paralyzing Saliva,Water Barrier,Ink Cloud / passive=Nutrient Siphon,Sticky Tentacles,Swift Swimming
+passive-regrown.png / active=Jet Propulsion,Paralyzing Saliva,Water Barrier,Ink Cloud / passive=Nutrient Siphon,Sticky Tentacles,Swift Swimming,Longer Tentacles
+full-ready.png / active=Tentacle Sweep,Jet Propulsion,Ink Cloud,Water Barrier / passive=Nutrient Siphon,Sticky Tentacles,Swift Swimming,Longer Tentacles
+PASS: seven real Unity HUD captures; live state restored.

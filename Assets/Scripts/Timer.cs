@@ -12,6 +12,7 @@ public class Timer : MonoBehaviour
     void Start()
     {
         t = Time.timeSinceLevelLoad;
+        timer.font = RegrowthLocalization.Font;
         timer.canvasRenderer.SetAlpha(0f);
     }
 
@@ -27,11 +28,11 @@ public class Timer : MonoBehaviour
             timer.CrossFadeAlpha(1, 5, false);
             minutes = ((int)t / 60).ToString();
             seconds = (Mathf.Round(t % 60)).ToString();
-            timer.text = "LifeTime " + minutes + " : " + seconds;
+            timer.text = RegrowthLocalization.Text("legacy.timer", minutes, seconds);
         }
         else
         {
-            timer.text = "You Survived " + minutes + " minutes and " + seconds + " seconds";
+            timer.text = RegrowthLocalization.Text("legacy.survived", minutes, seconds);
         }
     }
 }

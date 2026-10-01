@@ -1,0 +1,7 @@
+opening.png / active=伪装,喷射推进 / passive=更长的触腕,营养吸附
+full-cooldown.png / active=伪装,喷射推进,麻痹唾液,水流屏障 / passive=更长的触腕,营养吸附,具黏性的触腕,快速游动
+active-first-lost.png / active=喷射推进,麻痹唾液,水流屏障 / passive=更长的触腕,营养吸附,具黏性的触腕,快速游动
+active-regrown.png / active=喷射推进,麻痹唾液,水流屏障,墨雾 / passive=更长的触腕,营养吸附,具黏性的触腕,快速游动
+passive-first-lost.png / active=喷射推进,麻痹唾液,水流屏障,墨雾 / passive=营养吸附,具黏性的触腕,快速游动
+passive-regrown.png / active=喷射推进,麻痹唾液,水流屏障,墨雾 / passive=营养吸附,具黏性的触腕,快速游动,更长的触腕
+PASS: six real Unity HUD captures; live state restored.

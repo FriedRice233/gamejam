@@ -1,4 +1,4 @@
-v0.9 ability and growth verification / 2026-10-01T06:34:36.1848004Z
+v0.9 ability and growth verification / 2026-10-01T07:10:03.0252015Z
 PASS Random opening: 20 HP, two active/two passive; library contains six active/four passive; seed 0
 PASS Growth adds a random unused run entry and nine HP; count 5, seed 0
 PASS Growth adds a random unused run entry and nine HP; count 6, seed 0

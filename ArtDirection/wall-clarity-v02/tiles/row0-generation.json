@@ -1,0 +1,64 @@
+{
+  "method": "built-in image_gen",
+  "createdUtc": "2026-10-01T08:28:26.4624643Z",
+  "row": 0,
+  "assets": [
+    {
+      "row": 0,
+      "column": 0,
+      "prompt": "Use case: precise-object-edit. Asset type: game wall texture SUPER-RESOLUTION. Input image: EXACT cropped edit target from approved underwater wall map. Restore the EXACT crop with the SAME aspect ratio and EXACT full-frame framing at highest native resolution, at least 1600 pixels wide. Preserve all rock boundaries, yellow-green ledges, white chamber openings, arches, columns, seaweed, coral at EXACT relative coordinates. Sharp small deep-blue stone bricks, clean dark mortar seams, fine grain and chips, crisp individual yellow-green ledge rocks, clean green hanging seaweed and red/orange/pink/purple corals. Preserve original small-brick scale, palette, and stylized 2D pixel-game illustration. Pure white background including all internal negative space. No margins, zoom, new layout, perspective, shifted silhouettes, new objects, characters, text, white halos, blur, or painterly smoothing. True fine-density detail restoration, not enlarged blur.",
+      "input": "D:\\gamejam-main\\ArtDirection\\wall-clarity-v02\\tiles\\r0-c0-source.png",
+      "generated": "C:/Users/95476/.codex/generated_images/01a0f68d-95ea-77b3-b9d6-cdb68a2672ac/exec-7299af20-9d7b-4d02-9bdb-595335c51fd1.png",
+      "output": "D:\\gamejam-main\\ArtDirection\\wall-clarity-v02\\tiles\\r0-c0-hd.png",
+      "inputWidth": 596,
+      "inputHeight": 354,
+      "nativeWidth": 1627,
+      "nativeHeight": 967,
+      "widthRatio": 2.7298657718120807,
+      "heightRatio": 2.731638418079096,
+      "nativeAtLeast2x": true,
+      "inspection": "Viewed original and generated at native resolution. Full-frame crop preserved with matching white openings, arches, main walls, ledges, columns, coral clusters and hanging seaweed; no evident new layout, zoom or margins. Fine stone edges and mortar seams now clear. Minor illustrative detail variations remain possible."
+    },
+    {
+      "row": 0,
+      "column": 1,
+      "prompt": "Use case: precise-object-edit. Asset type: game wall texture SUPER-RESOLUTION. Input image: EXACT cropped edit target from approved underwater wall map. Restore the EXACT crop with the SAME aspect ratio and EXACT full-frame framing at highest native resolution, at least 1600 pixels wide. Preserve all rock boundaries, yellow-green ledges, white chamber openings, arches, columns, seaweed, coral at EXACT relative coordinates. Sharp small deep-blue stone bricks, clean dark mortar seams, fine grain and chips, crisp individual yellow-green ledge rocks, clean green hanging seaweed and red/orange/pink/purple corals. Preserve original small-brick scale, palette, and stylized 2D pixel-game illustration. Pure white background including all internal negative space. No margins, zoom, new layout, perspective, shifted silhouettes, new objects, characters, text, white halos, blur, or painterly smoothing. True fine-density detail restoration, not enlarged blur.",
+      "input": "D:\\gamejam-main\\ArtDirection\\wall-clarity-v02\\tiles\\r0-c1-source.png",
+      "generated": "C:/Users/95476/.codex/generated_images/01a0f68d-95ea-77b3-b9d6-cdb68a2672ac/exec-4fcb9298-ad43-4207-8570-4b989675af9d.png",
+      "output": "D:\\gamejam-main\\ArtDirection\\wall-clarity-v02\\tiles\\r0-c1-hd.png",
+      "inputWidth": 637,
+      "inputHeight": 354,
+      "nativeWidth": 1682,
+      "nativeHeight": 935,
+      "widthRatio": 2.6405023547880693,
+      "heightRatio": 2.6412429378531073,
+      "nativeAtLeast2x": true,
+      "inspection": "Viewed original and generated at native resolution. Full-frame crop preserved with matching white openings, arches, main walls, ledges, columns, coral clusters and hanging seaweed; no evident new layout, zoom or margins. Fine stone edges and mortar seams now clear. Minor illustrative detail variations remain possible."
+    },
+    {
+      "row": 0,
+      "column": 2,
+      "prompt": "Use case: precise-object-edit. Asset type: STRICTLY REGISTERED GAME WALL TEXTURE SUPER-RESOLUTION. Input image 1 is the ONLY exact edit target, an already approved 597 x 354 pixel crop. Enhance existing pixels in place into a native high-resolution crop at least 1600 pixels wide and at least 950 pixels tall, with the exact same 597:354 aspect ratio. THE CRITICAL REQUIREMENT IS GEOMETRIC REGISTRATION: every rock silhouette, white opening, ledge top edge, column cap and branch must retain its original normalized X/Y coordinates. Do not reposition, recenter, crop, zoom, stretch, enlarge a formation, or move anything vertically. All four frame edges must correspond exactly to the source frame edges. Specifically preserve the left narrow column cap around X 18.9%, Y 48.0% of frame; the central broad arch and its yellow-green top ridge at the exact SOURCE height; the small floating platform in front of its right opening; the right tall column/arch with exact same narrow white tunnel boundary. CRITICALLY the long yellow-green ledge along the bottom third, its ramp climbing up at the right, and all blue stone mass beneath it must remain at the precise input height and footprint across the whole width. Do not raise the bottom platform or compress white space above it. Restore sharp original-scale small deep-blue stone bricks, clean narrow dark mortar seams, fine grain and chips, crisp individual yellow-green cap rocks, green hanging seaweed, red/orange/pink/purple coral. Keep the original stylized 2D pixel-game palette and original small-brick scale. Pure white background in all existing negative space, with those white silhouettes geometrically identical to the input. No margins, new objects, layout changes, perspective, silhouette shifts, text, white halos, blur, painterly smoothing, or enlarged fuzzy pixels. Fine-detail clarity restoration only, same full-frame crop and same geometry.",
+      "input": "D:\\gamejam-main\\ArtDirection\\wall-clarity-v02\\tiles\\r0-c2-source.png",
+      "generated": "C:/Users/95476/.codex/generated_images/01a0f68d-95ea-77b3-b9d6-cdb68a2672ac/exec-f45d06d9-43fe-498b-b2d5-dee42af11c66.png",
+      "output": "D:\\gamejam-main\\ArtDirection\\wall-clarity-v02\\tiles\\r0-c2-hd.png",
+      "inputWidth": 597,
+      "inputHeight": 354,
+      "nativeWidth": 1628,
+      "nativeHeight": 966,
+      "widthRatio": 2.726968174204355,
+      "heightRatio": 2.7288135593220337,
+      "nativeAtLeast2x": true,
+      "inspection": "Viewed original source and previous output before retry, then inspected new native output. One built-in targeted retry strengthened strict normalized geometry, full-frame edges, exact ledge heights and white opening footprints. The left column cap and lower yellow-green ledge appear closer to source than first draft; definitive cross-tile alignment should be checked by root quantitative audit and actual assembly.",
+      "previousDraft": {
+        "output": "D:\\gamejam-main\\ArtDirection\\wall-clarity-v02\\tiles\\r0-c2-first-draft.png",
+        "generated": "C:/Users/95476/.codex/generated_images/01a0f68d-95ea-77b3-b9d6-cdb68a2672ac/exec-88d10b39-cf86-4c9f-a7c8-421ada1df8c0.png",
+        "nativeWidth": 1628,
+        "nativeHeight": 966,
+        "prompt": "Use case: precise-object-edit. Asset type: game wall texture SUPER-RESOLUTION. Input image: EXACT cropped edit target from approved underwater wall map. Restore the EXACT crop with the SAME aspect ratio and EXACT full-frame framing at highest native resolution, at least 1600 pixels wide. Preserve all rock boundaries, yellow-green ledges, white chamber openings, arches, columns, seaweed, coral at EXACT relative coordinates. Sharp small deep-blue stone bricks, clean dark mortar seams, fine grain and chips, crisp individual yellow-green ledge rocks, clean green hanging seaweed and red/orange/pink/purple corals. Preserve original small-brick scale, palette, and stylized 2D pixel-game illustration. Pure white background including all internal negative space. No margins, zoom, new layout, perspective, shifted silhouettes, new objects, characters, text, white halos, blur, or painterly smoothing. True fine-density detail restoration, not enlarged blur.",
+        "supersededReason": "Independent cross-tile silhouette audit found vertical drift in right-top crop, causing doubled edges near east arch. Replaced by one geometry-constrained built-in retry."
+      },
+      "revision": 2
+    }
+  ]
+}

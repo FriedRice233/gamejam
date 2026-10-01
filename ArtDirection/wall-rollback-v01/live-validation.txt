@@ -1,0 +1,5 @@
+Reference wall artwork previous artwork live capture - 2026-10-01T08:37:02.8908142Z
+PASS: Active runtime panorama uses the previous underwater HD artwork
+PASS: Restored wall shaders compile in Play Mode
+CAPTURE: ArtDirection/wall-rollback-v01/gameplay-live.png; current gameplay camera, 1600 x 900
+RESULT: PASS

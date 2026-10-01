@@ -29,8 +29,8 @@ public sealed class ReferenceReefPlayerLocator : MonoBehaviour
         marker.sizeDelta = new Vector2(120, 60);
         marker.pivot = new Vector2(0.5f, 0);
         label = cue.GetComponent<Text>();
-        label.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
-        label.text = "YOU\n\u25bc";
+        label.font = RegrowthLocalization.Font;
+        label.text = RegrowthLocalization.Text("legacy.you");
         label.fontSize = 19;
         label.fontStyle = FontStyle.Bold;
         label.alignment = TextAnchor.MiddleCenter;
@@ -47,6 +47,7 @@ public sealed class ReferenceReefPlayerLocator : MonoBehaviour
     private void LateUpdate()
     {
         if (label == null || world == null) return;
+        label.text = RegrowthLocalization.Text("legacy.you");
         bool visible = world.targetCamera != null && world.playerMovement != null &&
             world.playerMovement.gameObject.activeInHierarchy && (world.overview || Time.unscaledTime < showUntil);
         label.enabled = visible;

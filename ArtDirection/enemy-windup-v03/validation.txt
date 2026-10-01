@@ -1,0 +1,59 @@
+Enemy skill VFX verification - 2026-10-01T08:33:35.0609705Z
+PASS Charger anticipation combines the authored pose, red sprite pulse and pixel charging accents
+PASS Charger no longer draws a rectangular lane or path arrows
+PASS Windup tint uses a supported alpha-preserving sprite shader
+PASS Copying the original sprite material retains the intended red warning color
+PASS Red warning becomes stronger toward the end of the windup
+PASS Rendered blue monster visibly turns red during windup
+PASS Warning preserves every transparent canvas pixel; it creates no filled sprite rectangle
+PASS Pause freezes the red windup cue
+PASS One monster's warning does not tint an idle peer
+PASS Passive marine creatures retain their original material and palette
+PASS Charger accent geometry snaps to the pixel grid
+PASS Charge release immediately ends the red anticipation tint
+PASS Charge wake remains behind the moving collider instead of being attached to the torso
+PASS Collision transitions into a world-space splash and orbiting stun stars
+PASS Impact remains at the collision location when its attacker moves
+PASS Pause freezes detached impacts and attached warning animation
+PASS Unpause resumes the same impact
+PASS Impact clears its mesh at the end of its 0.65-second lifetime
+PASS Charger VFX adds no hitboxes and changes neither body size nor player health
+PASS Terrain does not restore the removed rectangle; the monster itself remains the windup cue
+PASS Death clears the charger's pending warning, including during a paused end screen
+PASS Crab turns red while raising its claws
+PASS Crab raises its claws over an amber pixel warning with a closing countdown ring
+PASS Crab warning border uses the real three-unit slam radius and committed center
+PASS The existing slam damage and pixel shockwave start on the same actual AI transition
+PASS Slam water/debris and release pose use the warning's fixed center
+PASS Expanding slam splashes remain cosmetic and cannot apply a second hit
+PASS Crab's recovery window restores its normal palette after the strike
+PASS Elite hit feedback uses the document's 0.3-second blue splash
+PASS Winning the encounter clears detached impacts
+PASS Whale wave anticipation tints the boss red
+PASS Whale wave windup has three white pixel crests and fixed escape-lane markers
+PASS Wave warning leaves three gaps rather than drawing an unbroken danger circle
+PASS Existing whale AI emits 18 projectiles after the warning
+PASS All actual projectiles avoid the six skipped lanes shown by the warning
+PASS White foam retains the original 0.38-unit projectile footprint
+PASS Wave projectiles visibly contain white pixel foam crests
+PASS Whale maw anticipation also tints the boss red
+PASS Maw warning is centered on the actual mouth and nine-unit suction radius
+PASS Active suction restores the normal palette and shows its actual vortex
+PASS Active maw combines a black mouth vortex with visible inward water strands
+PASS Suction particles stay within the existing nine-unit range
+PASS Whale charge uses red anticipation without a rectangular lane
+PASS Whale charge uses a white conical bow wave distinct from the charger's red anticipation
+PASS Whale charge finishes with the large terminal water splash
+PASS Victory clears whale telegraphs, vortex and all lingering wave meshes
+PASS Prism hunter starts its existing unique cross-cut
+PASS Prism anticipation uses the red monster cue and removes its target-box brackets
+PASS First cut gets magenta fracture sparks and ends its red anticipation
+PASS The dodge interval remains free of damaging blades and flashes red before the second cut
+PASS Second cut gets separate cyan fracture sparks
+PASS Prism VFX does not move the committed target or damage a player who dodged
+PASS Recovery has falling light fragments during the existing 1.4-second counter window
+PASS Cancel clears both original blades and their new accent meshes immediately
+PASS Prism accents do not introduce any extra damage colliders
+PASS Verification preserves the live player's progress and enemy roster
+PASS Temporary verification actors, projectiles and bursts are disposed
+57 checks; 0 failures

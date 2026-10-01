@@ -1,0 +1,401 @@
+Installed combat audio playback / 2026-10-01T07:49:01.5249483Z
+Real accepted cast entry points; isolated combat sources; actual live production music ducking; preexisting duck state and user controls restored.
+PASS Async playback uses the actual live production music duck path
+PASS Actual accepted skill respects current playback controls: Tentacle Sweep
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Tentacle Sweep
+PASS Installed source and clip mapped: Tentacle Sweep
+  Tentacle Sweep; blocks=479; source peak=0.767889; RMS=0.186762; listener peak=0.649763; active blocks=315; active RMS=0.230304; maximum block RMS=0.482630; DSP seconds=0.832; buffer grace=0.256; production duck blocks=319; duck gains valid=True
+  Source DSP / Tentacle Sweep; block delta=39; input peak=0.772174; output peak=0.600000
+PASS Installed recording has measured source output: Tentacle Sweep
+PASS Skill is measurably audible above a nonzero-only signal: Tentacle Sweep
+PASS Installed skill source DSP callback runs with bounded output: Tentacle Sweep
+PASS Actual production music and ambience stay ducked during the skill cue: Tentacle Sweep
+PASS Recording reaches listener with sampled headroom: Tentacle Sweep
+PASS One-shot finishes without looping: Tentacle Sweep
+PASS Actual accepted skill respects current playback controls: Jet Propulsion
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Jet Propulsion
+PASS Installed source and clip mapped: Jet Propulsion
+  Jet Propulsion; blocks=477; source peak=0.639862; RMS=0.145505; listener peak=0.610588; active blocks=261; active RMS=0.196706; maximum block RMS=0.290463; DSP seconds=0.789; buffer grace=0.256; production duck blocks=361; duck gains valid=True
+  Source DSP / Jet Propulsion; block delta=37; input peak=0.772174; output peak=0.600000
+PASS Installed recording has measured source output: Jet Propulsion
+PASS Skill is measurably audible above a nonzero-only signal: Jet Propulsion
+PASS Installed skill source DSP callback runs with bounded output: Jet Propulsion
+PASS Actual production music and ambience stay ducked during the skill cue: Jet Propulsion
+PASS Recording reaches listener with sampled headroom: Jet Propulsion
+PASS One-shot finishes without looping: Jet Propulsion
+PASS Actual accepted skill respects current playback controls: Ink Cloud
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Ink Cloud
+PASS Installed source and clip mapped: Ink Cloud
+  Ink Cloud; blocks=579; source peak=0.772174; RMS=0.183299; listener peak=0.682258; active blocks=441; active RMS=0.210029; maximum block RMS=0.424942; DSP seconds=0.960; buffer grace=0.256; production duck blocks=448; duck gains valid=True
+  Source DSP / Ink Cloud; block delta=45; input peak=0.772174; output peak=0.600000
+PASS Installed recording has measured source output: Ink Cloud
+PASS Skill is measurably audible above a nonzero-only signal: Ink Cloud
+PASS Installed skill source DSP callback runs with bounded output: Ink Cloud
+PASS Actual production music and ambience stay ducked during the skill cue: Ink Cloud
+PASS Recording reaches listener with sampled headroom: Ink Cloud
+PASS One-shot finishes without looping: Ink Cloud
+PASS Actual accepted skill respects current playback controls: Camouflage
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Camouflage
+PASS Installed source and clip mapped: Camouflage
+  Camouflage; blocks=696; source peak=0.765527; RMS=0.185756; listener peak=0.612557; active blocks=540; active RMS=0.210887; maximum block RMS=0.404744; DSP seconds=1.131; buffer grace=0.256; production duck blocks=564; duck gains valid=True
+  Source DSP / Camouflage; block delta=53; input peak=0.772174; output peak=0.600000
+PASS Installed recording has measured source output: Camouflage
+PASS Skill is measurably audible above a nonzero-only signal: Camouflage
+PASS Installed skill source DSP callback runs with bounded output: Camouflage
+PASS Actual production music and ambience stay ducked during the skill cue: Camouflage
+PASS Recording reaches listener with sampled headroom: Camouflage
+PASS One-shot finishes without looping: Camouflage
+PASS Actual accepted skill respects current playback controls: Paralyzing Saliva
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Paralyzing Saliva
+PASS Installed source and clip mapped: Paralyzing Saliva
+  Paralyzing Saliva; blocks=331; source peak=0.772174; RMS=0.177419; listener peak=0.623845; active blocks=169; active RMS=0.248297; maximum block RMS=0.411137; DSP seconds=0.640; buffer grace=0.256; production duck blocks=180; duck gains valid=True
+  Source DSP / Paralyzing Saliva; block delta=30; input peak=0.772174; output peak=0.600000
+PASS Installed recording has measured source output: Paralyzing Saliva
+PASS Skill is measurably audible above a nonzero-only signal: Paralyzing Saliva
+PASS Installed skill source DSP callback runs with bounded output: Paralyzing Saliva
+PASS Actual production music and ambience stay ducked during the skill cue: Paralyzing Saliva
+PASS Recording reaches listener with sampled headroom: Paralyzing Saliva
+PASS One-shot finishes without looping: Paralyzing Saliva
+PASS Actual accepted skill respects current playback controls: Water Barrier
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Water Barrier
+PASS Installed source and clip mapped: Water Barrier
+  Water Barrier; blocks=725; source peak=0.768933; RMS=0.197028; listener peak=0.648435; active blocks=593; active RMS=0.217856; maximum block RMS=0.424727; DSP seconds=1.237; buffer grace=0.256; production duck blocks=605; duck gains valid=True
+  Source DSP / Water Barrier; block delta=58; input peak=0.772174; output peak=0.600000
+PASS Installed recording has measured source output: Water Barrier
+PASS Skill is measurably audible above a nonzero-only signal: Water Barrier
+PASS Installed skill source DSP callback runs with bounded output: Water Barrier
+PASS Actual production music and ambience stay ducked during the skill cue: Water Barrier
+PASS Recording reaches listener with sampled headroom: Water Barrier
+PASS One-shot finishes without looping: Water Barrier
+PASS Actual empty SPACE respects playback controls with no eating
+PASS Installed source and clip mapped: SPACE / tentacle swing
+  SPACE / tentacle swing; blocks=317; source peak=0.336579; RMS=0.051000; listener peak=0.353626; active blocks=152; active RMS=0.073650; maximum block RMS=0.144269; DSP seconds=0.555; buffer grace=0.256; production duck blocks=0; duck gains valid=True
+PASS Installed recording has measured source output: SPACE / tentacle swing
+PASS Recording reaches listener with sampled headroom: SPACE / tentacle swing
+PASS One-shot finishes without looping: SPACE / tentacle swing
+PASS Actual confirmed swallowed fish respects eating playback controls
+PASS Installed source and clip mapped: Confirmed fish eating
+  Confirmed fish eating; blocks=263; source peak=0.238077; RMS=0.038873; listener peak=0.304062; active blocks=143; active RMS=0.052718; maximum block RMS=0.070462; DSP seconds=0.725; buffer grace=0.256; production duck blocks=0; duck gains valid=True
+PASS Installed recording has measured source output: Confirmed fish eating
+PASS Recording reaches listener with sampled headroom: Confirmed fish eating
+PASS One-shot finishes without looping: Confirmed fish eating
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Tentacle Sweep
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Tentacle Sweep
+PASS Actual rapid overlap cast plays exactly once: Jet Propulsion
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Jet Propulsion
+PASS Actual rapid overlap cast plays exactly once: Ink Cloud
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Ink Cloud
+PASS Actual rapid overlap cast plays exactly once: Camouflage
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Camouflage
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 0,1,4,6 + SPACE; blocks=344; source peak=1.914734; active RMS=0.360622; stereo listener peak=0.829849; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=271; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=53; limiter input peak before=0.772174; limiter input peak after=1.914734; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Tentacle Sweep
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Tentacle Sweep
+PASS Actual rapid overlap cast plays exactly once: Jet Propulsion
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Jet Propulsion
+PASS Actual rapid overlap cast plays exactly once: Ink Cloud
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Ink Cloud
+PASS Actual rapid overlap cast plays exactly once: Paralyzing Saliva
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Paralyzing Saliva
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 0,1,4,8 + SPACE; blocks=312; source peak=2.177609; active RMS=0.358757; stereo listener peak=0.800814; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=245; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=45; limiter input peak before=1.914734; limiter input peak after=2.177609; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Tentacle Sweep
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Tentacle Sweep
+PASS Actual rapid overlap cast plays exactly once: Jet Propulsion
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Jet Propulsion
+PASS Actual rapid overlap cast plays exactly once: Ink Cloud
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Ink Cloud
+PASS Actual rapid overlap cast plays exactly once: Water Barrier
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Water Barrier
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 0,1,4,9 + SPACE; blocks=364; source peak=1.989610; active RMS=0.357031; stereo listener peak=0.796220; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=294; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=58; limiter input peak before=2.177609; limiter input peak after=2.177609; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Tentacle Sweep
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Tentacle Sweep
+PASS Actual rapid overlap cast plays exactly once: Jet Propulsion
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Jet Propulsion
+PASS Actual rapid overlap cast plays exactly once: Camouflage
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Camouflage
+PASS Actual rapid overlap cast plays exactly once: Paralyzing Saliva
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Paralyzing Saliva
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 0,1,6,8 + SPACE; blocks=297; source peak=2.005014; active RMS=0.338980; stereo listener peak=0.752069; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=270; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=56; limiter input peak before=2.177609; limiter input peak after=2.177609; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Tentacle Sweep
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Tentacle Sweep
+PASS Actual rapid overlap cast plays exactly once: Jet Propulsion
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Jet Propulsion
+PASS Actual rapid overlap cast plays exactly once: Camouflage
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Camouflage
+PASS Actual rapid overlap cast plays exactly once: Water Barrier
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Water Barrier
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 0,1,6,9 + SPACE; blocks=273; source peak=2.118045; active RMS=0.400784; stereo listener peak=0.739195; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=209; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=58; limiter input peak before=2.177609; limiter input peak after=2.177609; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Tentacle Sweep
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Tentacle Sweep
+PASS Actual rapid overlap cast plays exactly once: Jet Propulsion
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Jet Propulsion
+PASS Actual rapid overlap cast plays exactly once: Paralyzing Saliva
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Paralyzing Saliva
+PASS Actual rapid overlap cast plays exactly once: Water Barrier
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Water Barrier
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 0,1,8,9 + SPACE; blocks=412; source peak=2.202914; active RMS=0.298814; stereo listener peak=0.804858; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=330; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=58; limiter input peak before=2.177609; limiter input peak after=2.202914; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Tentacle Sweep
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Tentacle Sweep
+PASS Actual rapid overlap cast plays exactly once: Ink Cloud
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Ink Cloud
+PASS Actual rapid overlap cast plays exactly once: Camouflage
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Camouflage
+PASS Actual rapid overlap cast plays exactly once: Paralyzing Saliva
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Paralyzing Saliva
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 0,4,6,8 + SPACE; blocks=384; source peak=2.232642; active RMS=0.365021; stereo listener peak=0.809573; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=310; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=53; limiter input peak before=2.202914; limiter input peak after=2.232642; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Tentacle Sweep
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Tentacle Sweep
+PASS Actual rapid overlap cast plays exactly once: Ink Cloud
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Ink Cloud
+PASS Actual rapid overlap cast plays exactly once: Camouflage
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Camouflage
+PASS Actual rapid overlap cast plays exactly once: Water Barrier
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Water Barrier
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 0,4,6,9 + SPACE; blocks=410; source peak=2.027829; active RMS=0.381591; stereo listener peak=0.735037; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=341; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=58; limiter input peak before=2.232642; limiter input peak after=2.232642; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Tentacle Sweep
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Tentacle Sweep
+PASS Actual rapid overlap cast plays exactly once: Ink Cloud
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Ink Cloud
+PASS Actual rapid overlap cast plays exactly once: Paralyzing Saliva
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Paralyzing Saliva
+PASS Actual rapid overlap cast plays exactly once: Water Barrier
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Water Barrier
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 0,4,8,9 + SPACE; blocks=413; source peak=2.278235; active RMS=0.340751; stereo listener peak=0.800681; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=339; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=58; limiter input peak before=2.232642; limiter input peak after=2.278235; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Tentacle Sweep
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Tentacle Sweep
+PASS Actual rapid overlap cast plays exactly once: Camouflage
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Camouflage
+PASS Actual rapid overlap cast plays exactly once: Paralyzing Saliva
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Paralyzing Saliva
+PASS Actual rapid overlap cast plays exactly once: Water Barrier
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Water Barrier
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 0,6,8,9 + SPACE; blocks=417; source peak=2.146317; active RMS=0.346262; stereo listener peak=0.797758; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=344; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=58; limiter input peak before=2.278235; limiter input peak after=2.278235; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Jet Propulsion
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Jet Propulsion
+PASS Actual rapid overlap cast plays exactly once: Ink Cloud
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Ink Cloud
+PASS Actual rapid overlap cast plays exactly once: Camouflage
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Camouflage
+PASS Actual rapid overlap cast plays exactly once: Paralyzing Saliva
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Paralyzing Saliva
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 1,4,6,8 + SPACE; blocks=378; source peak=1.956262; active RMS=0.336170; stereo listener peak=0.780526; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=312; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=53; limiter input peak before=2.278235; limiter input peak after=2.278235; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Jet Propulsion
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Jet Propulsion
+PASS Actual rapid overlap cast plays exactly once: Ink Cloud
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Ink Cloud
+PASS Actual rapid overlap cast plays exactly once: Camouflage
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Camouflage
+PASS Actual rapid overlap cast plays exactly once: Water Barrier
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Water Barrier
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 1,4,6,9 + SPACE; blocks=411; source peak=2.092053; active RMS=0.354583; stereo listener peak=0.839144; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=342; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=58; limiter input peak before=2.278235; limiter input peak after=2.278235; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Jet Propulsion
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Jet Propulsion
+PASS Actual rapid overlap cast plays exactly once: Ink Cloud
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Ink Cloud
+PASS Actual rapid overlap cast plays exactly once: Paralyzing Saliva
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Paralyzing Saliva
+PASS Actual rapid overlap cast plays exactly once: Water Barrier
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Water Barrier
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 1,4,8,9 + SPACE; blocks=417; source peak=1.986987; active RMS=0.325286; stereo listener peak=0.850838; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=340; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=58; limiter input peak before=2.278235; limiter input peak after=2.278235; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Jet Propulsion
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Jet Propulsion
+PASS Actual rapid overlap cast plays exactly once: Camouflage
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Camouflage
+PASS Actual rapid overlap cast plays exactly once: Paralyzing Saliva
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Paralyzing Saliva
+PASS Actual rapid overlap cast plays exactly once: Water Barrier
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Water Barrier
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 1,6,8,9 + SPACE; blocks=434; source peak=2.054096; active RMS=0.339393; stereo listener peak=0.861278; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=353; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=58; limiter input peak before=2.278235; limiter input peak after=2.278235; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Actual overlap sources use the installed protected native mixer group
+PASS Every actual overlap skill source has an enabled DSP limiter
+PASS Overlap loadout has four unique owned active skills on H/J/K/L
+PASS Actual rapid overlap cast plays exactly once: Ink Cloud
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Ink Cloud
+PASS Actual rapid overlap cast plays exactly once: Camouflage
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Camouflage
+PASS Actual rapid overlap cast plays exactly once: Paralyzing Saliva
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Paralyzing Saliva
+PASS Actual rapid overlap cast plays exactly once: Water Barrier
+PASS Accepted cast ducks the actual three production sources for its full cue and tail: Water Barrier
+PASS Four-skill overlap accepts SPACE with no extra eating sound
+  Legal four skills 4,6,8,9 + SPACE; blocks=441; source peak=2.051340; active RMS=0.364831; stereo listener peak=0.809630; native mixer=RegrowthSkillMix; master volume=1.000000; production duck blocks=363; duck gains valid=True
+  Probe shared skill bus; source DSP block delta=58; limiter input peak before=2.278235; limiter input peak after=2.278235; limiter output peak=0.600000
+PASS Legal simultaneous skills have meaningful measured source energy
+PASS Every actual skill source DSP callback processes the overlap with bounded output
+PASS All three production music and ambience gains stay at the duck floor during the actual overlap cue
+PASS Actual four skills plus SPACE and live music reach both listener channels without clipping
+PASS This full-master overlap has measured pre-filter source output above full scale and bounded DSP output
+PASS All simultaneous skill and SPACE one-shots finish without loops
+PASS Overlap playback does not retrigger casts or the feeding recording
+PASS Playback sampling restores the preexisting production music duck state
+PASS Playback sampling preserves live gameplay, skill assignment and counters
+PASS Playback sampling preserves user listener controls
+353 checks; 0 failures; 0 suppressed measurements
+RESULT: PASS

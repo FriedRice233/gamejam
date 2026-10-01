@@ -1,0 +1,15 @@
+High-resolution wall detail installation - 2026-10-01T08:25:40.8521088Z
+PASS: Current scene, original panorama, previous HD artwork and reference wall JPG bytes preserved
+PASS: All shader assignments, masks, reference wall bindings and grading properties outside the two new detail properties preserved
+PASS: All collider identities, transforms and shapes preserved: 98
+PASS: All original sprites, mesh vertices/UVs, renderer transforms and materials preserved: 333
+PASS: World bounds, camera scale, player references, encounters and spawn points preserved
+PASS: Terrain, passage and removed-wall mask bindings preserved
+PASS: Scene dirty status preserved; no scene was rebuilt or saved
+PRESERVED MASK: Assets/Regrowth/OpenedReef.mat|_TerrainMask|Assets/Textures/ReferenceReef/Depth/Navigable water mask.asset|59974e128d58f624c8d485a4fc5824eb:2800000
+PRESERVED MASK: Assets/Regrowth/OpenedReef.mat|_PassageMask|Assets/Textures/ReferenceReef/Depth/Authored passage exclusion.asset|d56c8b36a7e1e36458a2418452ea95d2:2800000
+PRESERVED MASK: Assets/Regrowth/OpenedReef.mat|_RemovalMask|Assets/Regrowth/RemovedWallsMask.asset|c8089d9255fa9074986e95d1c2a76f76:2800000
+PRESERVED MASK: Assets/Textures/ReferenceReef/Reference Reef Unlit.mat|_TerrainMask|Assets/Textures/ReferenceReef/Depth/Navigable water mask.asset|59974e128d58f624c8d485a4fc5824eb:2800000
+PRESERVED MASK: Assets/Textures/ReferenceReef/Reference Reef Unlit.mat|_PassageMask|Assets/Textures/ReferenceReef/Depth/Authored passage exclusion.asset|d56c8b36a7e1e36458a2418452ea95d2:2800000
+PRESERVED MASK: Assets/Textures/ReferenceReef/Reference Reef Unlit.mat|_RemovalMask||null
+RESULT: PASS

@@ -1,0 +1,10 @@
+{
+  "OriginalMatchesBeforeWall": true,
+  "OriginalHDMatchesBeforeWall": true,
+  "RestoredFiles": [
+    "Assets/Textures/ReferenceReef/ReefEnvironment.shader",
+    "Assets/Regrowth/OpenedReef.mat",
+    "Assets/Textures/ReferenceReef/Reference Reef Unlit.mat"
+  ],
+  "UndoScope": "Only these three wall shader/material files; unused new texture files kept as backups."
+}

@@ -1,0 +1,10 @@
+{
+  "Assets/Resources/RegrowthAudio/ability-barrier.wav": "a641f41baad55afbcb7e36cb6598c76ad018a2a7d5e3539a4b54c5e392b25c91",
+  "Assets/Resources/RegrowthAudio/ability-camouflage.wav": "11b79f0347224a45691b1497c90b72719116b3041088eadedfcbf7511476340d",
+  "Assets/Resources/RegrowthAudio/ability-dash.wav": "ab3118346b0e8870f74e629b15943bf1861bac491140f03982dd106e400d9ce9",
+  "Assets/Resources/RegrowthAudio/ability-ink.wav": "8976225df49091110eb5c3ad3a9ed722cc17c43950f12b2b4f5e30f5e808cd27",
+  "Assets/Resources/RegrowthAudio/ability-saliva.wav": "6ffe86b9ab0968e71b5f18aedee91925a3d1381dcbe41dcbf58205c8c99c45f5",
+  "Assets/Resources/RegrowthAudio/ability-sweep.wav": "0bcca9ba374b3c2bce398956a1c05975c89e2947fbff853a80b44c43bebee7cf",
+  "Assets/Resources/RegrowthAudio/melee-swing.wav": "570b6d9fdd84f225c1512a7a86c5456e31cccafc1572c02b1145b26b9072941c",
+  "Assets/Sounds/Chomp.mp3": "eec3025470e03cdabfeff4bf4b2eb88884c2f5e615255a29440ce6f32cccc591"
+}

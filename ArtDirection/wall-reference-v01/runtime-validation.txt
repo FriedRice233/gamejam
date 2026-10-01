@@ -1,0 +1,5 @@
+Reference wall artwork live capture - 2026-10-01T08:15:29.4434970Z
+PASS: The active runtime panorama uses the supplied wall artwork
+PASS: Wall shaders compile in Play Mode
+CAPTURE: ArtDirection/wall-reference-v01/gameplay-live.png; current gameplay camera, 1600 x 900
+RESULT: PASS

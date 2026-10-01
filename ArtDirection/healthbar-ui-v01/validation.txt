@@ -1,4 +1,4 @@
-Health bar artwork and encounter visibility / 2026-10-01T06:42:09.2503647Z
+Health bar artwork and encounter visibility / 2026-10-01T07:49:46.2203730Z
 PASS All six supplied-frame/fill textures load from Resources
 PASS Pixel import/transparency preserved: health-frame
 PASS Pixel import/transparency preserved: experience-frame
@@ -52,6 +52,6 @@ PASS Boss HUD disappears immediately outside detection range
 PASS Elite frame follows the actual monster above its body
 PASS Offscreen/out-of-range elites do not leave orphan bars
 PASS Passive prey do not acquire elite bars
-PASS Boss frame occupies the upper center of the battle UI
+PASS Boss frame fits between player health and skill cards, preserving its artwork aspect ratio
 PASS Live progress and position preserved by isolated validation
 RESULT 55 checks / 0 failures

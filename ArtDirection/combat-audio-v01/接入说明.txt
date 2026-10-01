@@ -22,3 +22,5 @@
 试听 combat-sound-preview.wav 的顺序：普攻、横扫、喷射、墨雾、伪装、麻痹唾液、水流屏障。此文件不包含原有 Chomp，以免试听时混淆新旧用途。
 
 生成器：Tools/Generate-RegrowthCombatAudio.py。资源电平检查见 asset-report.json；游戏触发验证和实际输出测量见 validation.txt、playback-validation.txt。
+
+最终验证：136 项资源与真实触发逻辑检查、42 项 Unity 实际播放检查（0 静音跳过）、32 项近战回归检查均通过，0 失败。普攻、吞食与六项主动技能实际音源及监听器输出均有信号并保留混音余量，单次播放正常结束。验证保留实时游戏进度、技能与主音量设置。

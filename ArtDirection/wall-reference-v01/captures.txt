@@ -1,0 +1,15 @@
+Reference wall artwork captures - 2026-10-01T08:14:00.7300833Z
+CAPTURE: ArtDirection/wall-reference-v01/after-spawn.png; center=(0.00, 0.00); camera size=5.5; 1600 x 900
+CAPTURE: ArtDirection/wall-reference-v01/after-central.png; center=(22.00, -11.00); camera size=5.5; 1600 x 900
+CAPTURE: ArtDirection/wall-reference-v01/after-east-arch.png; center=(54.00, -6.00); camera size=5.5; 1600 x 900
+CAPTURE: ArtDirection/wall-reference-v01/after-west-deep.png; center=(0.00, -25.00); camera size=5.5; 1600 x 900
+CAPTURE: ArtDirection/wall-reference-v01/overview.png; entire current world bounds; 1600 x 900
+PASS: Current scene, original panorama and previous HD artwork preserved
+PASS: All shader assignments, masks, HD bindings and grading properties outside the two wall properties preserved
+PASS: All collider identities, transforms and shapes preserved: 98
+PASS: All original sprites, mesh vertices/UVs, renderer transforms and materials preserved: 333
+PASS: World bounds, camera scale, player references, encounters and spawn points preserved
+PASS: Terrain, passage and removed-wall mask bindings preserved
+PASS: Original scene dirty status preserved
+Camera, world overview, depth root transforms, renderer visibility and property blocks restored; no gameplay or physics steps.
+RESULT: PASS

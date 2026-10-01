@@ -1,0 +1,11 @@
+{
+  "output": "D:\\gamejam-main\\Assets\\Textures\\ReferenceReef\\Reef Walls Detail v02.png",
+  "width": 5010,
+  "height": 2826,
+  "generatedTiles": 9,
+  "uncoveredPixels": 0,
+  "featherHalfWidthSourcePixels": 2,
+  "featherHalfWidthOutputPixels": 6,
+  "method": "Registered nearest-neighbor tile assembly with core-exclusive overlap and narrow seam feathering",
+  "sourceArt": "Built-in image_gen restoration from original registered crops"
+}

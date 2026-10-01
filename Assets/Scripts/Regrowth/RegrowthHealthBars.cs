@@ -9,9 +9,10 @@ public partial class RegrowthUI
         // Rebuild native GUIStyle caches after editor script reloads, including
         // newly added styles that Unity can restore as empty style instances.
         healthBars=null;
+        text=title=small=button=skillName=skillHeading=cardCaption=cardBadge=cardGlyph=cardCooldown=null;
         barValue=experienceValue=eliteValue=bossValue=enemyCaption=null;
     }
-    public static readonly Rect BossHealthBarRect=new Rect(360,44,560,560f*160/1088);
+    public static readonly Rect BossHealthBarRect=new Rect(350,44,420,420f*160/1088);
     public float HealthBarRatio { get { return game==null?0:RegrowthHealthBarSkin.Ratio(game.Health,game.MaxHealth); } }
     public bool GrowthComplete { get { return game!=null&&game.UnlockedCount==8&&game.LivingCount==8; } }
     public float ExperienceBarRatio { get { return game==null?0:GrowthComplete?1:RegrowthHealthBarSkin.Ratio(game.Experience,20); } }
@@ -34,15 +35,15 @@ public partial class RegrowthUI
         style.normal.textColor=old;
         GUI.Label(rect,value,style);
     }
-    static string EnemyDisplayName(RegrowthEnemy enemy) { return enemy.name.Replace(" · 精英","").Replace(" · BOSS",""); }
+    static string EnemyDisplayName(RegrowthEnemy enemy) { return RegrowthLocalization.EnemyName(enemy.kind); }
     void PlayerHealthBars()
     {
         HealthBarStyles();
         if(!healthBars.IsComplete)return;
         Rect hp=RegrowthHealthBarSkin.Draw(new Rect(18,8,318.5f,101.5f),healthBars.healthFrame,healthBars.healthFill,healthBars.healthWell,HealthBarRatio);
         Rect xp=RegrowthHealthBarSkin.Draw(new Rect(18,100,318.5f*.75f,100.1f*.75f),healthBars.experienceFrame,healthBars.experienceFill,healthBars.experienceWell,ExperienceBarRatio);
-        BarLabel(hp,"生命  "+game.Health+" / "+game.MaxHealth,barValue);
-        BarLabel(new Rect(xp.x,xp.center.y-12,xp.width,24),GrowthComplete?"生长经验  MAX":"经验  "+game.Experience+" / 20",experienceValue);
+        BarLabel(hp,RegrowthLocalization.Text("hud.health",game.Health,game.MaxHealth),barValue);
+        BarLabel(new Rect(xp.x,xp.center.y-12,xp.width,24),GrowthComplete?RegrowthLocalization.Text("hud.xpMax"):RegrowthLocalization.Text("hud.xp",game.Experience),experienceValue);
     }
     public RegrowthEnemy ActiveBoss()
     {
@@ -83,13 +84,13 @@ public partial class RegrowthUI
             Rect value=RegrowthHealthBarSkin.Draw(rect,healthBars.enemyFrame,healthBars.enemyFill,healthBars.enemyWell,
                 RegrowthHealthBarSkin.Ratio(enemy.health,enemy.maxHealth),true);
             BarLabel(new Rect(value.x,value.center.y-10,value.width,20),Mathf.Max(0,enemy.health)+" / "+enemy.maxHealth,eliteValue);
-            BarLabel(new Rect(rect.x-30,rect.y-23,rect.width+60,22),EnemyDisplayName(enemy)+" · "+enemy.state,enemyCaption);
+            BarLabel(new Rect(rect.x-45,rect.y-23,rect.width+90,22),EnemyDisplayName(enemy)+" · "+RegrowthLocalization.EnemyState(enemy.state),enemyCaption);
         }
         var boss=ActiveBoss();
         if(boss==null)return;
         Rect bossValueRect=RegrowthHealthBarSkin.Draw(BossHealthBarRect,healthBars.enemyFrame,healthBars.enemyFill,healthBars.enemyWell,
             RegrowthHealthBarSkin.Ratio(boss.health,boss.maxHealth),true);
-        BarLabel(new Rect(360,16,560,27),"BOSS  ·  "+EnemyDisplayName(boss)+"  /  "+boss.state,bossValue);
+        BarLabel(new Rect(BossHealthBarRect.x,16,BossHealthBarRect.width,27),RegrowthLocalization.Text("hud.boss",EnemyDisplayName(boss),RegrowthLocalization.EnemyState(boss.state)),bossValue);
         BarLabel(bossValueRect,Mathf.Max(0,boss.health)+" / "+boss.maxHealth,bossValue);
     }
 }

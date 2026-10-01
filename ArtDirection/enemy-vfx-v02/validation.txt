@@ -1,0 +1,45 @@
+Enemy skill VFX verification - 2026-10-01T08:19:23.1089862Z
+PASS Charger anticipation combines the authored pose, straight warning lane and pixel charging accents
+PASS Charger warning is red
+PASS Charger accent geometry snaps to the pixel grid
+PASS Charge wake remains behind the moving collider instead of being attached to the torso
+PASS Collision transitions into a world-space splash and orbiting stun stars
+PASS Impact remains at the collision location when its attacker moves
+PASS Pause freezes detached impacts and attached warning animation
+PASS Unpause resumes the same impact
+PASS Impact clears its mesh at the end of its 0.65-second lifetime
+PASS Charger VFX adds no hitboxes and changes neither body size nor player health
+PASS Straight warning still clips to the existing terrain obstruction
+PASS Death clears the charger's pending warning, including during a paused end screen
+PASS Crab raises its claws over an amber pixel warning with a closing countdown ring
+PASS Crab warning border uses the real three-unit slam radius and committed center
+PASS The existing slam damage and pixel shockwave start on the same actual AI transition
+PASS Slam water/debris and release pose use the warning's fixed center
+PASS Expanding slam splashes remain cosmetic and cannot apply a second hit
+PASS Crab's recovery window stays visually clear after the strike
+PASS Elite hit feedback uses the document's 0.3-second blue splash
+PASS Winning the encounter clears detached impacts
+PASS Whale wave windup has three white pixel crests and fixed escape-lane markers
+PASS Wave warning leaves three gaps rather than drawing an unbroken danger circle
+PASS Existing whale AI emits 18 projectiles after the warning
+PASS All actual projectiles avoid the six skipped lanes shown by the warning
+PASS White foam retains the original 0.38-unit projectile footprint
+PASS Wave projectiles visibly contain white pixel foam crests
+PASS Maw warning is centered on the actual mouth and nine-unit suction radius
+PASS Active maw combines a black mouth vortex with visible inward water strands
+PASS Suction particles stay within the existing nine-unit range
+PASS Whale charge uses a white conical bow wave distinct from the charger's red anticipation
+PASS Whale charge finishes with the large terminal water splash
+PASS Victory clears whale telegraphs, vortex and all lingering wave meshes
+PASS Prism hunter starts its existing unique cross-cut
+PASS Prism targeting has crisp pixel corner brackets
+PASS First cut gets magenta fracture sparks
+PASS The existing dodge interval stays free of damaging blades
+PASS Second cut gets separate cyan fracture sparks
+PASS Prism VFX does not move the committed target or damage a player who dodged
+PASS Recovery has falling light fragments during the existing 1.4-second counter window
+PASS Cancel clears both original blades and their new accent meshes immediately
+PASS Prism accents do not introduce any extra damage colliders
+PASS Verification preserves the live player's progress and enemy roster
+PASS Temporary verification actors, projectiles and bursts are disposed
+43 checks; 0 failures

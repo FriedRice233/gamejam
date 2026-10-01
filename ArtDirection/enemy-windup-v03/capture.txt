@@ -1,0 +1,1 @@
+PASS: six rendered Unity sequences at 800x450, 24 fps; eight sampled stages. Gameplay, art and global random/time state preserved.

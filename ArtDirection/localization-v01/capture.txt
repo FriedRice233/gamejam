@@ -1,0 +1,21 @@
+Saved hud-en.png
+Saved hud-zh.png
+Saved archive-en.png
+Saved archive-zh.png
+Saved guide-en.png
+Saved guide-zh.png
+Saved guide-bottom-en.png
+Saved guide-bottom-zh.png
+Saved pause-en.png
+Saved pause-zh.png
+Saved elite-en.png
+Saved elite-zh.png
+Saved boss-en.png
+Saved boss-zh.png
+Saved end-en.png
+Saved end-zh.png
+Saved menu-en.png
+Saved menu-zh.png
+Saved options-en.png
+Saved options-zh.png
+PASS: both languages captured; live game and preferences restored.

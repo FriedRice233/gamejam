@@ -116,6 +116,15 @@ public static class CodexLocalLink
         string path = Path.Combine(LinkPath, "request.json");
         if (!File.Exists(path)) return;
         string json = File.ReadAllText(path);
+        if (RegrowthCombatAudioValidation.IsSampling || RegrowthLocalizationValidation.IsCapturing)
+        {
+            var pending = JsonUtility.FromJson<Request>(json);
+            // An asynchronous recording or capture owns the isolated test state.
+            // Leave other requests queued until its cleanup has completed.
+            if (pending != null && pending.command != "status" && pending.command != "stop" &&
+                pending.command != "pause" && pending.command != "resume" &&
+                pending.command != "showGame" && pending.command != "clearErrors") return;
+        }
         File.Delete(path);
         var response = new Response();
         try
@@ -164,6 +173,17 @@ public static class CodexLocalLink
                 case "verifyReefDressing": ReferenceReefDressingValidation.Verify(); break;
                 case "installReefVolume": ReferenceReefVolumeSetup.Install(); break;
                 case "installReefClarity": ReferenceReefClaritySetup.Install(); break;
+                case "installWallArt": ReferenceReefWallArtSetup.Install(); break;
+                case "verifyWallArt": ReferenceReefWallArtSetup.Verify(); break;
+                case "captureWallArt": ReferenceReefWallArtSetup.Capture(); break;
+                case "captureWallArtLive": ReferenceReefWallArtSetup.CaptureLive(); break;
+                case "verifyPreviousWalls": ReferenceReefWallArtSetup.VerifyPreviousArtwork(); break;
+                case "capturePreviousWallsLive": ReferenceReefWallArtSetup.CapturePreviousLive(); break;
+                case "installWallClarity": ReferenceReefWallClaritySetup.Install(); break;
+                case "verifyWallClarity": ReferenceReefWallClaritySetup.Verify(); break;
+                case "captureWallClarityBefore": ReferenceReefWallClaritySetup.CaptureBefore(); break;
+                case "captureWallClarityAfter": ReferenceReefWallClaritySetup.CaptureAfter(); break;
+                case "captureWallClarityLive": ReferenceReefWallClaritySetup.CaptureLive(); break;
                 case "verifyReefClarity": ReferenceReefClaritySetup.Verify(); break;
                 case "captureReefClarityBefore": ReferenceReefClaritySetup.CaptureBefore(); break;
                 case "captureReefClarityAfter": ReferenceReefClaritySetup.CaptureAfter(); break;
@@ -184,6 +204,8 @@ public static class CodexLocalLink
                 case "installPrismShark": RegrowthPrismSharkSetup.Install(); break;
                 case "validatePrismShark": RegrowthPrismSharkSetup.ValidateAssets(); break;
                 case "verifyPrismShark": RegrowthPrismSharkValidation.Verify(); break;
+                case "verifyEnemyVfx": RegrowthEnemyVfxValidation.Verify(); break;
+                case "captureEnemyVfx": RegrowthEnemyVfxValidation.Capture(); break;
                 case "capturePrismShark": RegrowthPrismSharkValidation.Capture(); break;
                 case "installHealthBarUI": RegrowthHealthBarValidation.Install(); break;
                 case "verifyHealthBarUI": RegrowthHealthBarValidation.Verify(); break;
@@ -194,6 +216,11 @@ public static class CodexLocalLink
                 case "verifyExpandedSkills": RegrowthAbilityExpansionValidation.Verify(); break;
                 case "verifySkillAcquisition": RegrowthSkillAcquisitionValidation.Verify(); break;
                 case "captureSkillAcquisition": RegrowthSkillAcquisitionValidation.Capture(); break;
+                case "verifySkillCards": RegrowthSkillCardValidation.Verify(); break;
+                case "verifyLocalization": RegrowthLocalizationValidation.Verify(); break;
+                case "captureLocalization": RegrowthLocalizationValidation.Capture(); break;
+                case "installSkillCardArt": RegrowthSkillCardValidation.InstallArtwork(); break;
+                case "captureSkillCards": RegrowthSkillCardValidation.Capture(); break;
                 case "captureExpandedSkills": RegrowthAbilityExpansionValidation.Capture(); break;
                 case "captureSkillVfx": RegrowthSkillVfxValidation.Capture(); break;
                 case "inspectReefAudio": ReefAudioSetup.Inspect(); break;
@@ -205,6 +232,8 @@ public static class CodexLocalLink
                 case "sampleHitAudio": RegrowthHitAudioValidation.Run(); break;
                 case "installCombatAudio": ReefAudioSetup.InstallCombat(); break;
                 case "verifyCombatAudio": RegrowthCombatAudioValidation.Verify(); break;
+                case "verifyAudioLimiter": RegrowthAudioMixSetup.Verify(); RegrowthAudioLimiterValidation.Verify(); break;
+                case "installSkillMixer": RegrowthAudioMixSetup.Install(); break;
                 case "sampleCombatAudio": RegrowthCombatAudioValidation.Sample(); break;
                 case "installMonsterArt": RegrowthMonsterArtSetup.Install(); break;
                 case "validateMonsterArt": RegrowthMonsterArtSetup.Validate(); break;
@@ -268,6 +297,11 @@ public static class CodexLocalLink
             response.success = false;
             response.message = exception.Message;
         }
+        // Preserve each completion when another chat submits a queued command
+        // immediately after a long synchronous capture finishes.
+        Guid responseId;
+        if (Guid.TryParseExact(response.id, "N", out responseId))
+            WriteJson("response-" + responseId.ToString("N") + ".json", response);
         WriteJson("response.json", response);
     }
 }

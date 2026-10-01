@@ -1,0 +1,35 @@
+{
+  "before": {
+    "duration_seconds": 0.68,
+    "sample_rate": 48000,
+    "channels": 1,
+    "bits": 16,
+    "peak": 0.67999267578125,
+    "rms_dbfs": -16.77290885465173,
+    "centroid_hz": 1997.4076137899049,
+    "energy_below_500": 0.11906744375178341,
+    "energy_above_2000": 0.39726551311270214,
+    "clipped_samples": 0,
+    "first_sample": 0.0,
+    "last_sample": 0.0
+  },
+  "after": {
+    "duration_seconds": 0.52,
+    "sample_rate": 48000,
+    "channels": 1,
+    "bits": 16,
+    "peak": 0.739990234375,
+    "rms_dbfs": -15.139503698377574,
+    "centroid_hz": 3674.4664981060255,
+    "energy_below_500": 0.003653475305840186,
+    "energy_above_2000": 0.8487389380469248,
+    "clipped_samples": 0,
+    "first_sample": 0.0,
+    "last_sample": 0.0
+  },
+  "changed_audio": [
+    "Assets/Resources/RegrowthAudio/ability-sweep.wav"
+  ],
+  "sha256": "f53e525e12b9ed851a16ba0ea3013890ab9454e479c79db59384ea1bf4526bd7",
+  "description": "短促破水甩鞭、明亮挥击、水滴尾音；减少低频并保留混音余量"
+}

@@ -43,6 +43,8 @@ public static class RegrowthSkillAcquisitionValidation
         var random = Random.state;
         string randomBefore = JsonUtility.ToJson(random);
         float scale = Time.timeScale;
+        var existingFixtureIds = new HashSet<int>(Resources.FindObjectsOfTypeAll<GameObject>()
+            .Where(o => o != null && o.name.StartsWith(FixturePrefix)).Select(o => o.GetInstanceID()));
         int checks = 0, failures = 0;
         var report = new StringBuilder("Skill acquisition and owned UI / " + DateTime.UtcNow.ToString("o") + "\n");
         Action<bool, string> check = (condition, label) =>
@@ -95,15 +97,13 @@ public static class RegrowthSkillAcquisitionValidation
                 for (int cycle = 0; cycle < 64; cycle++)
                 {
                     int[] before = Held(g);
-                    var beforeKeys = CurrentKeys(g);
                     f.Damage(1);
                     int lost = before.Single(s => !g.SlotAlive(s));
                     int oldAbility = g.AbilityAt(lost);
                     bool active = RegrowthGame.ActiveAbility(oldAbility);
-                    int oldKey = active ? beforeKeys[oldAbility] : -1;
                     var survivingKeys = CurrentKeys(g);
                     removed &= g.Health == 55 && g.LivingCount == 7 && !g.Has(oldAbility) &&
-                               (!active || g.SlotForKey(oldKey) == -1) &&
+                               (!active || g.abilityKeys[oldAbility] == -1) &&
                                g.SlotKey(lost) == "—" && g.SlotName(lost) != RegrowthGame.Names[oldAbility] &&
                                (oldAbility != RegrowthAbilities.Siphon || !g.SiphonActive);
                     ui &= !f.ui.VisibleSkillSlots().Contains(lost) && f.ui.HeldSkillStatus(lost) == "" && ValidUI(f);
@@ -128,10 +128,10 @@ public static class RegrowthSkillAcquisitionValidation
                     ui &= ValidUI(f) && f.ui.VisibleSkillSlots().Contains(lost);
                 }
                 check(activeLosses > 0 && passiveLosses > 0, "Repeated real one-HP damage crosses the 56-to-55 band and samples both slot types");
-                check(removed, "Lost abilities immediately stop Has/Siphon and cease responding to their old key");
+                check(removed, "Lost abilities immediately stop Has/Siphon and have no active key binding");
                 check(rerolled, "Active regeneration selects another legal library skill; a sole missing passive safely returns");
                 check(seenActive.SetEquals(RegrowthAbilities.ActiveCandidates), "Repeated regrowth reaches all six active skills, including the two outside the first full build");
-                check(preserved, "Living skills keep their keys while lost keys are reused");
+                check(preserved, "Regenerated skills append after the compacted living cards without changing their keys");
                 check(valid, "All 64 loss/regrowth cycles preserve unique skills, four-key limits and valid indices");
                 check(cooldown, "Regrown slots start a fresh growth timestamp and clear their cooldown");
                 check(ui, "Main HUD removes lost cards immediately and displays each new active/passive card after regrowth");
@@ -233,8 +233,8 @@ public static class RegrowthSkillAcquisitionValidation
             check(progress.Matches(live), "Verification preserves live position, health, XP, slots, cooldowns, keys and phase");
             check(JsonUtility.ToJson(Random.state) == randomBefore && Time.timeScale == scale,
                   "Verification restores the exact global random state and time scale");
-            check(!Resources.FindObjectsOfTypeAll<GameObject>().Any(o => o != null && o.name.StartsWith(FixturePrefix)),
-                  "All isolated fixture actors, nutrients, remnants and visual effects are cleaned up");
+            check(!Resources.FindObjectsOfTypeAll<GameObject>().Any(o => o != null && o.name.StartsWith(FixturePrefix) && !existingFixtureIds.Contains(o.GetInstanceID())),
+                  "All fixtures created by this verification are cleaned up; pre-existing editor probes are preserved");
             report.AppendLine(checks + " checks; " + failures + " failures");
             Directory.CreateDirectory(Output);
             File.WriteAllText(Output + "validation.txt", report.ToString());
@@ -266,7 +266,7 @@ public static class RegrowthSkillAcquisitionValidation
         int[] slots = f.ui.VisibleSkillSlots();
         return slots.Distinct().Count() == slots.Length && slots.OrderBy(x => x).SequenceEqual(Held(f.game)) &&
                slots.All(slot => RegrowthGame.ActiveAbility(f.game.AbilityAt(slot)) ?
-                   f.ui.HeldSkillStatus(slot).StartsWith(f.game.SlotKey(slot) + " · ") : f.ui.HeldSkillStatus(slot) == "被动 · 生效") &&
+                   f.ui.HeldSkillStatus(slot).StartsWith(f.game.SlotKey(slot) + " · ") : f.ui.HeldSkillStatus(slot) == RegrowthLocalization.Text("status.passiveHeld")) &&
                Enumerable.Range(0, 8).Where(s => !f.game.SlotAlive(s)).All(s => f.ui.HeldSkillStatus(s) == "");
     }
     static void Call(object target, string name) { target.GetType().GetMethod(name, Flags).Invoke(target, null); }
@@ -297,7 +297,7 @@ public static class RegrowthSkillAcquisitionValidation
         }
     }
 
-    sealed class Fixture : IDisposable
+    internal sealed class Fixture : IDisposable
     {
         public readonly GameObject root;
         public readonly RegrowthGame game;

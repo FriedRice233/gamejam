@@ -1,0 +1,173 @@
+Combat and skill audio / 2026-10-01T07:40:41.6839064Z
+PASS Live audio controller belongs to the player
+PASS Swing, eating, shared cast bus and retained skill/jet controls have distinct sources
+PASS SPACE uses its own swing recording rather than the retained eating recording
+PASS Approved basic swing recording is byte-for-byte unchanged
+PASS Original eating recording is byte-for-byte unchanged
+PASS Skill clip table covers all ten stable library IDs
+PASS Live combat audio uses the installed native RegrowthSkillMix mixer
+PASS Combat source routes through the shared protected native group: Tentacle swing sound
+PASS Combat source routes through the shared protected native group: Tentacle impact sound
+PASS Combat source routes through the shared protected native group: Active skill sound
+PASS Combat source routes through the shared protected native group: Jet dash sound
+PASS Combat source routes through the shared protected native group: Active skill mix
+PASS Live audio retains its reef music and ambience controller
+PASS Music or ambience routes through the same protected native group: Water ambience - entire reef
+PASS Music or ambience routes through the same protected native group: Music
+PASS Music or ambience routes through the same protected native group: Deep water music
+PASS Shared cast bus has its enabled DSP peak limiter: Active skill mix
+PASS Short, useful-rate recording exists: Active 0 / Tentacle Sweep
+PASS Immediately available preloaded PCM import: Active 0 / Tentacle Sweep
+PASS PCM contains a valid useful signal with authored headroom: Active 0 / Tentacle Sweep
+PASS Reauthored skill has full-rate stereo PCM: Active 0 / Tentacle Sweep
+PASS Skill master has useful loudness with unclipped headroom: Active 0 / Tentacle Sweep
+  Assets/Resources/RegrowthAudio/ability-sweep.wav; seconds=0.570; peak=0.85797; RMS=0.24000
+PASS Active skill does not reuse basic swing or eating: Tentacle Sweep
+PASS Short, useful-rate recording exists: Active 1 / Jet Propulsion
+PASS Immediately available preloaded PCM import: Active 1 / Jet Propulsion
+PASS PCM contains a valid useful signal with authored headroom: Active 1 / Jet Propulsion
+PASS Reauthored skill has full-rate stereo PCM: Active 1 / Jet Propulsion
+PASS Skill master has useful loudness with unclipped headroom: Active 1 / Jet Propulsion
+  Assets/Resources/RegrowthAudio/ability-dash.wav; seconds=0.530; peak=0.85797; RMS=0.24000
+PASS Active skill does not reuse basic swing or eating: Jet Propulsion
+PASS Short, useful-rate recording exists: Active 4 / Ink Cloud
+PASS Immediately available preloaded PCM import: Active 4 / Ink Cloud
+PASS PCM contains a valid useful signal with authored headroom: Active 4 / Ink Cloud
+PASS Reauthored skill has full-rate stereo PCM: Active 4 / Ink Cloud
+PASS Skill master has useful loudness with unclipped headroom: Active 4 / Ink Cloud
+  Assets/Resources/RegrowthAudio/ability-ink.wav; seconds=0.700; peak=0.85797; RMS=0.24000
+PASS Active skill does not reuse basic swing or eating: Ink Cloud
+PASS Short, useful-rate recording exists: Active 6 / Camouflage
+PASS Immediately available preloaded PCM import: Active 6 / Camouflage
+PASS PCM contains a valid useful signal with authored headroom: Active 6 / Camouflage
+PASS Reauthored skill has full-rate stereo PCM: Active 6 / Camouflage
+PASS Skill master has useful loudness with unclipped headroom: Active 6 / Camouflage
+  Assets/Resources/RegrowthAudio/ability-camouflage.wav; seconds=0.860; peak=0.85797; RMS=0.24000
+PASS Active skill does not reuse basic swing or eating: Camouflage
+PASS Short, useful-rate recording exists: Active 8 / Paralyzing Saliva
+PASS Immediately available preloaded PCM import: Active 8 / Paralyzing Saliva
+PASS PCM contains a valid useful signal with authored headroom: Active 8 / Paralyzing Saliva
+PASS Reauthored skill has full-rate stereo PCM: Active 8 / Paralyzing Saliva
+PASS Skill master has useful loudness with unclipped headroom: Active 8 / Paralyzing Saliva
+  Assets/Resources/RegrowthAudio/ability-saliva.wav; seconds=0.370; peak=0.85797; RMS=0.24000
+PASS Active skill does not reuse basic swing or eating: Paralyzing Saliva
+PASS Short, useful-rate recording exists: Active 9 / Water Barrier
+PASS Immediately available preloaded PCM import: Active 9 / Water Barrier
+PASS PCM contains a valid useful signal with authored headroom: Active 9 / Water Barrier
+PASS Reauthored skill has full-rate stereo PCM: Active 9 / Water Barrier
+PASS Skill master has useful loudness with unclipped headroom: Active 9 / Water Barrier
+  Assets/Resources/RegrowthAudio/ability-barrier.wav; seconds=0.970; peak=0.85437; RMS=0.24000
+PASS Active skill does not reuse basic swing or eating: Water Barrier
+PASS All six active skills contain distinct PCM waveforms
+PASS Short, useful-rate recording exists: Basic tentacle swing
+PASS Immediately available preloaded PCM import: Basic tentacle swing
+PASS PCM contains a valid useful signal with authored headroom: Basic tentacle swing
+  Assets/Resources/RegrowthAudio/melee-swing.wav; seconds=0.280; peak=0.67999; RMS=0.14500
+PASS Short, useful-rate recording exists: Retained eating recording
+PASS Immediately available preloaded PCM import: Retained eating recording
+PASS PCM contains a valid useful signal: Retained eating recording
+  Assets/Sounds/Chomp.mp3; seconds=0.456; peak=0.36630; RMS=0.07366
+PASS Passive has no cast recording: Longer Tentacles
+PASS Passive has no cast recording: Swift Swimming
+PASS Passive has no cast recording: Sticky Tentacles
+PASS Passive has no cast recording: Nutrient Siphon
+PASS Independent 2D one-shot respects player audio controls: Tentacle swing sound
+PASS Independent 2D one-shot respects player audio controls: Active skill sound
+PASS Independent 2D one-shot respects player audio controls: Jet dash sound
+PASS Independent 2D one-shot respects player audio controls: Tentacle impact sound
+PASS Independent 2D one-shot respects player audio controls: Active skill mix
+PASS An accepted empty SPACE strike immediately requests one swing
+PASS Held SPACE cannot replay audio during anticipation
+PASS A missed SPACE strike retains its swing and never plays eating
+PASS The next ready empty strike gets a new swing
+PASS A real nonlethal melee contact deals damage without an eating sound
+PASS Neither contact nor repeated input duplicates the swing
+PASS Confirmed swallowed fish waits for actual feeding before food audio
+PASS Feeding anticipation remains food-silent; instant=True
+PASS Eating plays once when the confirmed fish reaches the mouth; instant=True
+PASS The swallow finish never repeats its food audio; instant=True
+PASS Confirmed lethal-hit fish waits for actual feeding before food audio
+PASS Feeding anticipation remains food-silent; instant=False
+PASS Eating plays once when the confirmed fish reaches the mouth; instant=False
+PASS The swallow finish never repeats its food audio; instant=False
+PASS A large feeding step crossing both sound cue and finish still plays once
+PASS A confirmed normal swallow outside a melee resolution retains exactly one fallback food sound
+PASS Generic nutrition and reward collection do not request eating audio
+PASS A sweep killing three fish plays its unique cast once, with no feeding or basic swing sound
+PASS Defeating the whale keeps victory behavior and never plays fish eating
+PASS A ready cast with no targets plays its own recording exactly once: Tentacle Sweep
+PASS Cooldown refusal remains silent: Tentacle Sweep
+PASS No other skill sound leaks into the cast: Tentacle Sweep
+PASS Jet legacy counter belongs only to the accepted jet cast: Tentacle Sweep
+PASS A severed limb is audio-silent: Tentacle Sweep
+PASS A locked limb is audio-silent: Tentacle Sweep
+PASS Open skill menu blocks sound: Tentacle Sweep
+PASS Pending upgrade blocks sound: Tentacle Sweep
+PASS Death blocks sound: Tentacle Sweep
+PASS Invalid slots block sound: Tentacle Sweep
+PASS A ready repeat cast gets its next sound: Tentacle Sweep
+PASS A ready cast with no targets plays its own recording exactly once: Jet Propulsion
+PASS Cooldown refusal remains silent: Jet Propulsion
+PASS No other skill sound leaks into the cast: Jet Propulsion
+PASS Jet legacy counter belongs only to the accepted jet cast: Jet Propulsion
+PASS A severed limb is audio-silent: Jet Propulsion
+PASS A locked limb is audio-silent: Jet Propulsion
+PASS Open skill menu blocks sound: Jet Propulsion
+PASS Pending upgrade blocks sound: Jet Propulsion
+PASS Death blocks sound: Jet Propulsion
+PASS Invalid slots block sound: Jet Propulsion
+PASS A ready repeat cast gets its next sound: Jet Propulsion
+PASS A ready cast with no targets plays its own recording exactly once: Ink Cloud
+PASS Cooldown refusal remains silent: Ink Cloud
+PASS No other skill sound leaks into the cast: Ink Cloud
+PASS Jet legacy counter belongs only to the accepted jet cast: Ink Cloud
+PASS A severed limb is audio-silent: Ink Cloud
+PASS A locked limb is audio-silent: Ink Cloud
+PASS Open skill menu blocks sound: Ink Cloud
+PASS Pending upgrade blocks sound: Ink Cloud
+PASS Death blocks sound: Ink Cloud
+PASS Invalid slots block sound: Ink Cloud
+PASS A ready repeat cast gets its next sound: Ink Cloud
+PASS A ready cast with no targets plays its own recording exactly once: Camouflage
+PASS Cooldown refusal remains silent: Camouflage
+PASS No other skill sound leaks into the cast: Camouflage
+PASS Jet legacy counter belongs only to the accepted jet cast: Camouflage
+PASS A severed limb is audio-silent: Camouflage
+PASS A locked limb is audio-silent: Camouflage
+PASS Open skill menu blocks sound: Camouflage
+PASS Pending upgrade blocks sound: Camouflage
+PASS Death blocks sound: Camouflage
+PASS Invalid slots block sound: Camouflage
+PASS A ready repeat cast gets its next sound: Camouflage
+PASS A ready cast with no targets plays its own recording exactly once: Paralyzing Saliva
+PASS Cooldown refusal remains silent: Paralyzing Saliva
+PASS No other skill sound leaks into the cast: Paralyzing Saliva
+PASS Jet legacy counter belongs only to the accepted jet cast: Paralyzing Saliva
+PASS A severed limb is audio-silent: Paralyzing Saliva
+PASS A locked limb is audio-silent: Paralyzing Saliva
+PASS Open skill menu blocks sound: Paralyzing Saliva
+PASS Pending upgrade blocks sound: Paralyzing Saliva
+PASS Death blocks sound: Paralyzing Saliva
+PASS Invalid slots block sound: Paralyzing Saliva
+PASS A ready repeat cast gets its next sound: Paralyzing Saliva
+PASS A ready cast with no targets plays its own recording exactly once: Water Barrier
+PASS Cooldown refusal remains silent: Water Barrier
+PASS No other skill sound leaks into the cast: Water Barrier
+PASS Jet legacy counter belongs only to the accepted jet cast: Water Barrier
+PASS A severed limb is audio-silent: Water Barrier
+PASS A locked limb is audio-silent: Water Barrier
+PASS Open skill menu blocks sound: Water Barrier
+PASS Pending upgrade blocks sound: Water Barrier
+PASS Death blocks sound: Water Barrier
+PASS Invalid slots block sound: Water Barrier
+PASS A ready repeat cast gets its next sound: Water Barrier
+PASS Passive skill presses cannot request cast audio: Longer Tentacles
+PASS Passive skill presses cannot request cast audio: Swift Swimming
+PASS Passive skill presses cannot request cast audio: Sticky Tentacles
+PASS Passive skill presses cannot request cast audio: Nutrient Siphon
+PASS Menu and death also block SPACE swing audio
+PASS Validation preserves live position, health, rewards, loadout and audio counters
+PASS Validation preserves user listener volume and pause
+PASS All isolated combat audio fixtures are cleaned up
+162 checks; 0 failures
+RESULT: PASS

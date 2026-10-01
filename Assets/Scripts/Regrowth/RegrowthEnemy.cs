@@ -163,7 +163,7 @@ public class RegrowthEnemy : MonoBehaviour
         }
         else if(state=="冲锋")
         {
-            if(!Move(committedDirection*(kind==6?7:12)*Time.deltaTime)){state="撞墙眩晕";stateUntil=Time.time+1.8f;game.Flash(transform.position,Color.yellow,1,.35f);}
+            if(!Move(committedDirection*(kind==6?7:12)*Time.deltaTime)){state="撞墙眩晕";stateUntil=Time.time+1.8f;if(enemyVisual==null)game.Flash(transform.position,Color.yellow,1,.35f);}
             else if(Time.time>=stateUntil){state="恢复";stateUntil=Time.time+1;}
             if(CanTargetPlayer&&RegrowthContact.Touching(BodyCollider,game.BodyCollider))game.Damage(kind==6?game.tuning.bossDamage:game.tuning.chargeEliteDamage);
         }
@@ -264,7 +264,7 @@ public class RegrowthEnemy : MonoBehaviour
         if(dead)return;
         if(damage>0&&PlayerInDetectionRange)combatEngaged=true;
         health-=damage;Push(push);if(slow)slowedUntil=Time.time+2;
-        if(showRing)RegrowthSkillEffect.Spawn(game,RegrowthSkillEffectKind.Impact,transform.position,.6f,.18f);
+        if(showRing)RegrowthSkillEffect.Spawn(game,RegrowthSkillEffectKind.Impact,transform.position,.6f,IsHostile?.3f:.18f);
         if(health<=0)Defeat(false);
     }
     public void Defeat(bool eaten){if(dead)return;dead=true;game.EnemyDefeated(this,eaten);Destroy(gameObject);}

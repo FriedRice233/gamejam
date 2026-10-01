@@ -1,46 +1,46 @@
-Combat and skill audio / 2026-10-01T06:52:04.4396640Z
+Combat and skill audio / 2026-10-01T06:59:09.5225275Z
 PASS Live audio controller belongs to the player
 PASS Swing, eating, normal skills and jet have independent audio sources
 PASS SPACE uses its own swing recording rather than the retained eating recording
 PASS Skill clip table covers all ten stable library IDs
 PASS Short, useful-rate recording exists: Active 0 / 触腕横扫
 PASS Immediately available preloaded PCM import: Active 0 / 触腕横扫
-PASS PCM has real signal with peak headroom: Active 0 / 触腕横扫
-  Assets/Resources/RegrowthAudio/ability-sweep.wav; seconds=0.680; peak=0.67999; RMS=0.14500
+PASS PCM contains a valid useful signal with authored headroom: Active 0 / 触腕横扫
+  Assets/Resources/RegrowthAudio/ability-sweep.wav; seconds=0.520; peak=0.73999; RMS=0.17499
 PASS Active skill does not reuse basic swing or eating: 触腕横扫
 PASS Short, useful-rate recording exists: Active 1 / 喷射推进
 PASS Immediately available preloaded PCM import: Active 1 / 喷射推进
-PASS PCM has real signal with peak headroom: Active 1 / 喷射推进
+PASS PCM contains a valid useful signal with authored headroom: Active 1 / 喷射推进
   Assets/Resources/RegrowthAudio/ability-dash.wav; seconds=0.520; peak=0.67999; RMS=0.14500
 PASS Active skill does not reuse basic swing or eating: 喷射推进
 PASS Short, useful-rate recording exists: Active 4 / 墨雾
 PASS Immediately available preloaded PCM import: Active 4 / 墨雾
-PASS PCM has real signal with peak headroom: Active 4 / 墨雾
+PASS PCM contains a valid useful signal with authored headroom: Active 4 / 墨雾
   Assets/Resources/RegrowthAudio/ability-ink.wav; seconds=0.900; peak=0.67999; RMS=0.14500
 PASS Active skill does not reuse basic swing or eating: 墨雾
 PASS Short, useful-rate recording exists: Active 6 / 伪装
 PASS Immediately available preloaded PCM import: Active 6 / 伪装
-PASS PCM has real signal with peak headroom: Active 6 / 伪装
+PASS PCM contains a valid useful signal with authored headroom: Active 6 / 伪装
   Assets/Resources/RegrowthAudio/ability-camouflage.wav; seconds=0.820; peak=0.67999; RMS=0.14500
 PASS Active skill does not reuse basic swing or eating: 伪装
 PASS Short, useful-rate recording exists: Active 8 / 麻痹唾液
 PASS Immediately available preloaded PCM import: Active 8 / 麻痹唾液
-PASS PCM has real signal with peak headroom: Active 8 / 麻痹唾液
+PASS PCM contains a valid useful signal with authored headroom: Active 8 / 麻痹唾液
   Assets/Resources/RegrowthAudio/ability-saliva.wav; seconds=0.380; peak=0.67999; RMS=0.14500
 PASS Active skill does not reuse basic swing or eating: 麻痹唾液
 PASS Short, useful-rate recording exists: Active 9 / 水流屏障
 PASS Immediately available preloaded PCM import: Active 9 / 水流屏障
-PASS PCM has real signal with peak headroom: Active 9 / 水流屏障
+PASS PCM contains a valid useful signal with authored headroom: Active 9 / 水流屏障
   Assets/Resources/RegrowthAudio/ability-barrier.wav; seconds=0.950; peak=0.67999; RMS=0.14500
 PASS Active skill does not reuse basic swing or eating: 水流屏障
 PASS All six active skills contain distinct PCM waveforms
 PASS Short, useful-rate recording exists: Basic tentacle swing
 PASS Immediately available preloaded PCM import: Basic tentacle swing
-PASS PCM has real signal with peak headroom: Basic tentacle swing
+PASS PCM contains a valid useful signal with authored headroom: Basic tentacle swing
   Assets/Resources/RegrowthAudio/melee-swing.wav; seconds=0.280; peak=0.67999; RMS=0.14500
 PASS Short, useful-rate recording exists: Retained eating recording
 PASS Immediately available preloaded PCM import: Retained eating recording
-PASS PCM has real signal with peak headroom: Retained eating recording
+PASS PCM contains a valid useful signal: Retained eating recording
   Assets/Sounds/Chomp.mp3; seconds=0.456; peak=0.36630; RMS=0.07366
 PASS Passive has no cast recording: 更长的触腕
 PASS Passive has no cast recording: 快速游动
@@ -49,7 +49,7 @@ PASS Passive has no cast recording: 营养吸附
 PASS Independent 2D one-shot respects player audio controls: Tentacle swing sound
 PASS Independent 2D one-shot respects player audio controls: Active skill sound
 PASS Independent 2D one-shot respects player audio controls: Jet dash sound
-PASS Independent 2D one-shot respects player audio controls: Fish feeding sound
+PASS Independent 2D one-shot respects player audio controls: Tentacle impact sound
 PASS An accepted empty SPACE strike immediately requests one swing
 PASS Held SPACE cannot replay audio during anticipation
 PASS A missed SPACE strike retains its swing and never plays eating

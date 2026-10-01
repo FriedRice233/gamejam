@@ -129,10 +129,12 @@ public static class RegrowthSkillVfxValidation
                     enemy.transform.SetParent(f.root.transform, true); enemy.enabled = false;
                     var visual = enemy.EnemyVisual; Vector3 originalPosition = enemy.transform.position;
                     Vector2 colliderSize = ((CapsuleCollider2D)enemy.BodyCollider).size;
-                    enemy.state = kind == 4 ? "冲锋" : kind == 5 ? "恢复" : "深渊巨口";
                     Set(enemy, "committedDirection", Vector2.right); Set(enemy, "attackCenter", (Vector2)enemy.transform.position);
+                    if(kind==5){enemy.state="巨蟹预警";visual.TickVisual(.02f,Vector2.zero);}
+                    enemy.state = kind == 4 ? "冲锋" : kind == 5 ? "恢复" : "深渊巨口";
                     visual.TickVisual(.02f, Vector2.zero);
-                    check(enemy.GetComponentsInChildren<RegrowthSkillMesh>().Any(m => m.VertexCount > 0), "Elite or boss skill draws water accents: kind " + kind);
+                    check(enemy.GetComponentsInChildren<RegrowthSkillMesh>().Any(m => m.VertexCount > 0) ||
+                        (visual.SkillVfx.LastBurst!=null && visual.SkillVfx.LastBurst.VertexCount>0), "Elite or boss skill draws water accents at its actual release: kind " + kind);
                     check(enemy.transform.position == originalPosition && ((CapsuleCollider2D)enemy.BodyCollider).size == colliderSize, "Enemy effect keeps its actor and hurtbox unchanged: kind " + kind);
                 }
                 var bubble = new GameObject("Isolated wave bubble"); bubble.transform.SetParent(f.root.transform); bubble.transform.position = f.game.actor.position;

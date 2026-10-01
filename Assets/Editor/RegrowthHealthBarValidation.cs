@@ -133,7 +133,9 @@ public static class RegrowthHealthBarValidation
                 check(!ui.TryGetEliteHealthBarRect(tracked,out second),"Offscreen/out-of-range elites do not leave orphan bars");
                 var ordinary=f.Enemy(0);ordinary.transform.position=g.actor.position;
                 check(!ordinary.CombatHealthBarVisible&&!ui.TryGetEliteHealthBarRect(ordinary,out second),"Passive prey do not acquire elite bars");
-                check(RegrowthUI.BossHealthBarRect.center.x==640&&RegrowthUI.BossHealthBarRect.y<100,"Boss frame occupies the upper center of the battle UI");
+                Rect bossRect=RegrowthUI.BossHealthBarRect;
+                check(bossRect.x>=340&&bossRect.xMax<RegrowthUI.SkillCardRect(true,3,new Rect(0,0,1280,720)).x&&bossRect.y<100&&
+                    Mathf.Approximately(bossRect.height/bossRect.width,160f/1088),"Boss frame fits between player health and skill cards, preserving its artwork aspect ratio");
             }
         }
         finally {Random.state=random;Time.timeScale=scale;}

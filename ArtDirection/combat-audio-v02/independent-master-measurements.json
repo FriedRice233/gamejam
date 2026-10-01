@@ -1,0 +1,412 @@
+{
+  "checks": 54,
+  "failures": 0,
+  "measurements": {
+    "sweep": {
+      "path": "D:\\gamejam-main\\Assets\\Resources\\RegrowthAudio\\ability-sweep.wav",
+      "sha256": "a9f5060f6cff426d90c6ebcbff6e241149b7e1d8e3476b72a278c521be944e94",
+      "seconds": 0.57,
+      "rate": 48000,
+      "bits": 24,
+      "channels": 2,
+      "peak": 0.8579999208450317,
+      "rms": 0.23999994703496733,
+      "rms_dbfs": -12.395777082636544,
+      "crest_db": 11.065522038292062,
+      "spectral_centroid_hz": 4439.662934341071,
+      "stereo_difference_rms": 0.03683947418102492,
+      "endpoint_peak": 0.0,
+      "bright_energy_fraction_above_2khz": 0.6132260439282091
+    },
+    "dash": {
+      "path": "D:\\gamejam-main\\Assets\\Resources\\RegrowthAudio\\ability-dash.wav",
+      "sha256": "713abaf114ef846454601033ddfc6318e3e0f454ea4b85c9c358f487769c5eeb",
+      "seconds": 0.53,
+      "rate": 48000,
+      "bits": 24,
+      "channels": 2,
+      "peak": 0.8579999208450317,
+      "rms": 0.24000005654846793,
+      "rms_dbfs": -12.395773119210823,
+      "crest_db": 11.06551807486634,
+      "spectral_centroid_hz": 6616.950320191174,
+      "stereo_difference_rms": 0.024088655718398463,
+      "endpoint_peak": 0.0,
+      "bright_energy_fraction_above_2khz": 0.8801598929777175
+    },
+    "ink": {
+      "path": "D:\\gamejam-main\\Assets\\Resources\\RegrowthAudio\\ability-ink.wav",
+      "sha256": "3ed0689ec4af472b3598763c11c1a5e24a4db86b9bfb290873d7ad1c911ffba1",
+      "seconds": 0.7,
+      "rate": 48000,
+      "bits": 24,
+      "channels": 2,
+      "peak": 0.8579999208450317,
+      "rms": 0.24000005369111327,
+      "rms_dbfs": -12.39577322262191,
+      "crest_db": 11.06551817827743,
+      "spectral_centroid_hz": 1270.0621937763708,
+      "stereo_difference_rms": 0.014849804177043444,
+      "endpoint_peak": 0.0,
+      "bright_energy_fraction_above_2khz": 0.17901893685929035
+    },
+    "camouflage": {
+      "path": "D:\\gamejam-main\\Assets\\Resources\\RegrowthAudio\\ability-camouflage.wav",
+      "sha256": "970d6394a77f59f628bf96ca894ad4490d823c46c225ddca52b651a1de0f5e76",
+      "seconds": 0.86,
+      "rate": 48000,
+      "bits": 24,
+      "channels": 2,
+      "peak": 0.8579999208450317,
+      "rms": 0.24000005069327113,
+      "rms_dbfs": -12.395773331117413,
+      "crest_db": 11.065518286772933,
+      "spectral_centroid_hz": 3185.1848362683845,
+      "stereo_difference_rms": 0.038034651240044445,
+      "endpoint_peak": 0.0,
+      "bright_energy_fraction_above_2khz": 0.5400139616903831
+    },
+    "saliva": {
+      "path": "D:\\gamejam-main\\Assets\\Resources\\RegrowthAudio\\ability-saliva.wav",
+      "sha256": "9c83af1e090970881af78088d29085840dd61b011db95f4d6f307183d0bccec8",
+      "seconds": 0.37,
+      "rate": 48000,
+      "bits": 24,
+      "channels": 2,
+      "peak": 0.8579999208450317,
+      "rms": 0.2399999759458804,
+      "rms_dbfs": -12.39577603631554,
+      "crest_db": 11.06552099197106,
+      "spectral_centroid_hz": 6052.337817664269,
+      "stereo_difference_rms": 0.02220647466816339,
+      "endpoint_peak": 0.0,
+      "bright_energy_fraction_above_2khz": 0.9681555745431544
+    },
+    "barrier": {
+      "path": "D:\\gamejam-main\\Assets\\Resources\\RegrowthAudio\\ability-barrier.wav",
+      "sha256": "f2ea3f24991c099057a455cad2d1e0399a35c0d2224a2c0293ca29e6b6c6729d",
+      "seconds": 0.97,
+      "rate": 48000,
+      "bits": 24,
+      "channels": 2,
+      "peak": 0.8543803691864014,
+      "rms": 0.23999972118854815,
+      "rms_dbfs": -12.39578525629666,
+      "crest_db": 11.02881047948149,
+      "spectral_centroid_hz": 2125.847343040296,
+      "stereo_difference_rms": 0.029026168854575672,
+      "endpoint_peak": 0.0,
+      "bright_energy_fraction_above_2khz": 0.5418468687562805
+    }
+  },
+  "pairs": [
+    {
+      "first": "sweep",
+      "second": "dash",
+      "spectral_similarity": 0.8503272611784357,
+      "rhythmic_similarity": 0.5596964721150514
+    },
+    {
+      "first": "sweep",
+      "second": "ink",
+      "spectral_similarity": 0.4366517492601187,
+      "rhythmic_similarity": 0.5262003833847868
+    },
+    {
+      "first": "sweep",
+      "second": "camouflage",
+      "spectral_similarity": 0.550539619677142,
+      "rhythmic_similarity": 0.5841299352001234
+    },
+    {
+      "first": "sweep",
+      "second": "saliva",
+      "spectral_similarity": 0.783296439719309,
+      "rhythmic_similarity": 0.8848373477667149
+    },
+    {
+      "first": "sweep",
+      "second": "barrier",
+      "spectral_similarity": 0.40141825782480767,
+      "rhythmic_similarity": 0.6318182809976779
+    },
+    {
+      "first": "dash",
+      "second": "ink",
+      "spectral_similarity": 0.18896220843873437,
+      "rhythmic_similarity": 0.6446987155096466
+    },
+    {
+      "first": "dash",
+      "second": "camouflage",
+      "spectral_similarity": 0.3300110472379981,
+      "rhythmic_similarity": 0.7158666138316105
+    },
+    {
+      "first": "dash",
+      "second": "saliva",
+      "spectral_similarity": 0.8458376106552046,
+      "rhythmic_similarity": 0.542852368375961
+    },
+    {
+      "first": "dash",
+      "second": "barrier",
+      "spectral_similarity": 0.2192149103024704,
+      "rhythmic_similarity": 0.914587547898628
+    },
+    {
+      "first": "ink",
+      "second": "camouflage",
+      "spectral_similarity": 0.17332195988025825,
+      "rhythmic_similarity": 0.5400383919844911
+    },
+    {
+      "first": "ink",
+      "second": "saliva",
+      "spectral_similarity": 0.17382322455194968,
+      "rhythmic_similarity": 0.6003887825009283
+    },
+    {
+      "first": "ink",
+      "second": "barrier",
+      "spectral_similarity": 0.30605766544496465,
+      "rhythmic_similarity": 0.6197510092678165
+    },
+    {
+      "first": "camouflage",
+      "second": "saliva",
+      "spectral_similarity": 0.5226093234397019,
+      "rhythmic_similarity": 0.5304736685489067
+    },
+    {
+      "first": "camouflage",
+      "second": "barrier",
+      "spectral_similarity": 0.7814811287581616,
+      "rhythmic_similarity": 0.7782466562299813
+    },
+    {
+      "first": "saliva",
+      "second": "barrier",
+      "spectral_similarity": 0.4448200575912788,
+      "rhythmic_similarity": 0.5409074052722164
+    }
+  ],
+  "results": [
+    {
+      "pass": true,
+      "label": "Approved recording unchanged: melee-swing.wav"
+    },
+    {
+      "pass": true,
+      "label": "Approved recording unchanged: Chomp.mp3"
+    },
+    {
+      "pass": true,
+      "label": "48 kHz / 24-bit / stereo master: sweep"
+    },
+    {
+      "pass": true,
+      "label": "Useful one-shot duration: sweep"
+    },
+    {
+      "pass": true,
+      "label": "Audible unclipped master level: sweep"
+    },
+    {
+      "pass": true,
+      "label": "No near-full-scale clipping: sweep"
+    },
+    {
+      "pass": true,
+      "label": "Quiet file endpoints avoid cut-edge clicks: sweep"
+    },
+    {
+      "pass": true,
+      "label": "Stereo master contains useful channel difference: sweep"
+    },
+    {
+      "pass": true,
+      "label": "48 kHz / 24-bit / stereo master: dash"
+    },
+    {
+      "pass": true,
+      "label": "Useful one-shot duration: dash"
+    },
+    {
+      "pass": true,
+      "label": "Audible unclipped master level: dash"
+    },
+    {
+      "pass": true,
+      "label": "No near-full-scale clipping: dash"
+    },
+    {
+      "pass": true,
+      "label": "Quiet file endpoints avoid cut-edge clicks: dash"
+    },
+    {
+      "pass": true,
+      "label": "Stereo master contains useful channel difference: dash"
+    },
+    {
+      "pass": true,
+      "label": "48 kHz / 24-bit / stereo master: ink"
+    },
+    {
+      "pass": true,
+      "label": "Useful one-shot duration: ink"
+    },
+    {
+      "pass": true,
+      "label": "Audible unclipped master level: ink"
+    },
+    {
+      "pass": true,
+      "label": "No near-full-scale clipping: ink"
+    },
+    {
+      "pass": true,
+      "label": "Quiet file endpoints avoid cut-edge clicks: ink"
+    },
+    {
+      "pass": true,
+      "label": "Stereo master contains useful channel difference: ink"
+    },
+    {
+      "pass": true,
+      "label": "48 kHz / 24-bit / stereo master: camouflage"
+    },
+    {
+      "pass": true,
+      "label": "Useful one-shot duration: camouflage"
+    },
+    {
+      "pass": true,
+      "label": "Audible unclipped master level: camouflage"
+    },
+    {
+      "pass": true,
+      "label": "No near-full-scale clipping: camouflage"
+    },
+    {
+      "pass": true,
+      "label": "Quiet file endpoints avoid cut-edge clicks: camouflage"
+    },
+    {
+      "pass": true,
+      "label": "Stereo master contains useful channel difference: camouflage"
+    },
+    {
+      "pass": true,
+      "label": "48 kHz / 24-bit / stereo master: saliva"
+    },
+    {
+      "pass": true,
+      "label": "Useful one-shot duration: saliva"
+    },
+    {
+      "pass": true,
+      "label": "Audible unclipped master level: saliva"
+    },
+    {
+      "pass": true,
+      "label": "No near-full-scale clipping: saliva"
+    },
+    {
+      "pass": true,
+      "label": "Quiet file endpoints avoid cut-edge clicks: saliva"
+    },
+    {
+      "pass": true,
+      "label": "Stereo master contains useful channel difference: saliva"
+    },
+    {
+      "pass": true,
+      "label": "48 kHz / 24-bit / stereo master: barrier"
+    },
+    {
+      "pass": true,
+      "label": "Useful one-shot duration: barrier"
+    },
+    {
+      "pass": true,
+      "label": "Audible unclipped master level: barrier"
+    },
+    {
+      "pass": true,
+      "label": "No near-full-scale clipping: barrier"
+    },
+    {
+      "pass": true,
+      "label": "Quiet file endpoints avoid cut-edge clicks: barrier"
+    },
+    {
+      "pass": true,
+      "label": "Stereo master contains useful channel difference: barrier"
+    },
+    {
+      "pass": true,
+      "label": "All six skill masters are independently authored waveforms"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: sweep / dash"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: sweep / ink"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: sweep / camouflage"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: sweep / saliva"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: sweep / barrier"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: dash / ink"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: dash / camouflage"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: dash / saliva"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: dash / barrier"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: ink / camouflage"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: ink / saliva"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: ink / barrier"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: camouflage / saliva"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: camouflage / barrier"
+    },
+    {
+      "pass": true,
+      "label": "Different spectral or attack/rhythm signature: saliva / barrier"
+    }
+  ]
+}
