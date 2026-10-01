@@ -7,13 +7,19 @@ public sealed class ReefSoundscape : MonoBehaviour
 {
     public Transform player;
     public AudioSource ambience, shallowMusic, deepMusic;
-    [Range(0f, 1f)] public float ambienceVolume = .16f;
-    [Range(0f, 1f)] public float shallowVolume = .30f;
-    [Range(0f, 1f)] public float deepVolume = .24f;
+    [Range(0f, 1f)] public float ambienceVolume = .70f;
+    [Range(0f, 1f)] public float shallowVolume = .75f;
+    [Range(0f, 1f)] public float deepVolume = .75f;
     [Min(.1f)] public float crossfadeSeconds = 2.5f;
     public float shallowEdgeY = -12f;
     public float deepEdgeY = -24f;
     public float DeepBlend { get; private set; }
+    float duckUntil;
+    public void DuckFor(float seconds)
+    {
+        duckUntil = Mathf.Max(duckUntil, Time.unscaledTime + seconds);
+        ApplyGains();
+    }
 
     void OnEnable()
     {
@@ -53,9 +59,11 @@ public sealed class ReefSoundscape : MonoBehaviour
     void ApplyGains()
     {
         GetMusicGains(DeepBlend, out float shallow, out float deep);
-        if (ambience != null) ambience.volume = ambienceVolume;
-        if (shallowMusic != null) shallowMusic.volume = shallow;
-        if (deepMusic != null) deepMusic.volume = deep;
+        // Briefly give confirmed impacts and jet casts room in the mix.
+        float duck = duckUntil <= 0 ? 1 : Mathf.Lerp(.45f, 1f, Mathf.Clamp01((Time.unscaledTime - duckUntil) / .35f));
+        if (ambience != null) ambience.volume = ambienceVolume * duck;
+        if (shallowMusic != null) shallowMusic.volume = shallow * duck;
+        if (deepMusic != null) deepMusic.volume = deep * duck;
     }
 
     static void EnsurePlaying(AudioSource source)

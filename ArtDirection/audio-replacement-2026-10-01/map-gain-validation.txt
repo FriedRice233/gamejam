@@ -1,0 +1,7 @@
+PASS: Music/Water ambience - entire reef | clip=underwater-seashore | 2D loop, streaming
+PASS: Music | clip=浅水区 音乐 | 2D loop, streaming
+PASS: Music/Deep water music | clip=744116__viramiller__oceanic-depths | 2D loop, streaming
+PASS: 1590 full-map positions retain an ambience floor and continuous music gain.
+PASS: one listener; music blends follow the character rather than camera position.
+PASS: all audio layers belong to this scene; the old music starter is disabled.
+RESULT: PASS

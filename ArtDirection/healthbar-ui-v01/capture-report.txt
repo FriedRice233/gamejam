@@ -1,0 +1,6 @@
+Saved player.png / boss visible=False
+Saved elite.png / boss visible=False
+Saved boss.png / boss visible=True
+Saved disengaged.png / boss visible=False
+PASS Live progress preserved
+COMPLETE Four actual Unity OnGUI screenshots

@@ -1,6 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
 
-public class RegrowthUI : MonoBehaviour
+public partial class RegrowthUI : MonoBehaviour
 {
     public RegrowthGame game;
     [Header("Tab skill artwork")]
@@ -12,17 +13,21 @@ public class RegrowthUI : MonoBehaviour
     public AudioClip[] touchSounds = new AudioClip[3];
     AudioSource touchSource;
     int nextTouchSound;
-    GUIStyle text,title,small,button;
+    GUIStyle text,title,small,button,skillName;
+    bool showCatalog;
+    Vector2 catalogScroll;
     readonly Color cyan=new Color(.36f,.94f,.89f), navy=new Color(.025f,.07f,.12f,.96f);
     // Runtime ability IDs are separate from the numbers printed on the supplied cards.
-    static readonly int[] CardNumbers={4,3,1,2,8,6,9,5};
+    static readonly int[] CardNumbers={4,3,1,2,8,6,9,5,7,10};
     string Cooldown(int ability)
     {
         if(!RegrowthGame.ActiveAbility(ability))return "常驻";
         if(game.tuning==null)return "";
         float seconds=ability==0?game.tuning.sweepCooldown:
             ability==1?game.tuning.dashCooldown:
-            ability==4?game.tuning.inkCooldown:game.tuning.camouflageCooldown;
+            ability==4?game.tuning.inkCooldown:
+            ability==6?game.tuning.camouflageCooldown:
+            ability==RegrowthAbilities.Saliva?game.tuning.salivaCooldown:game.tuning.barrierCooldown;
         return seconds.ToString("0.#")+" 秒";
     }
     void Styles()
@@ -32,6 +37,7 @@ public class RegrowthUI : MonoBehaviour
         text=new GUIStyle(GUI.skin.label){font=font,fontSize=18,wordWrap=true};text.normal.textColor=new Color(.85f,.94f,.97f);
         title=new GUIStyle(text){fontSize=32,fontStyle=FontStyle.Bold};
         small=new GUIStyle(text){fontSize=14};small.normal.textColor=new Color(.58f,.72f,.78f);
+        skillName=new GUIStyle(text){fontSize=16,wordWrap=false};
         button=new GUIStyle(GUI.skin.button){font=font,fontSize=17,wordWrap=true};
         button.normal.textColor=Color.white;button.padding=new RectOffset(12,12,8,8);
     }
@@ -65,50 +71,82 @@ public class RegrowthUI : MonoBehaviour
         Matrix4x4 previous=GUI.matrix;float scale=Mathf.Min(Screen.width/1280f,Screen.height/720f);
         GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-1280*scale)/2,(Screen.height-720*scale)/2,0),Quaternion.identity,Vector3.one*scale);
         HUD();
-        if(game.MenuOpen)SkillScreen();
+        if(game.MenuOpen){if(game.PauseScreen)PauseScreen();else if(showCatalog)CatalogScreen();else SkillScreen();}
         if(game.PendingUpgrades>0&&game.Phase==RegrowthPhase.Playing)UpgradeScreen();
         if(game.Phase!=RegrowthPhase.Playing)EndScreen();
         GUI.matrix=previous;
     }
     void HUD()
     {
-        Fill(new Rect(24,22,310,132),navy);Fill(new Rect(24,22,4,132),cyan);
-        Label(42,30,270,28,"REGROWTH  /  章鱼再生");
-        Label(42,65,260,25,"生命  "+game.Health+" / "+game.MaxHealth+"     触手  "+game.LivingCount+" / "+game.UnlockedCount);
-        Fill(new Rect(42,97,270,9),new Color(.15f,.23f,.29f));Fill(new Rect(42,97,270f*game.Health/game.MaxHealth,9),cyan);
-        Label(42,113,280,26,game.UnlockedCount==8?"已完全生长  ·  营养仍可治疗":"生长经验  "+game.Experience+" / 20   ·   下次生长 +1 触手",small);
+        PlayerHealthBars();
         Fill(new Rect(946,22,310,100),navy);
         Label(964,30,280,25,game.actor.position.y<game.deepBoundaryY?"深水区  /  THE ABYSS":"浅水区  /  SUNLIT REEF");
-        Label(964,61,280,48,"鲸鱼位于地图左下角\n精英击败  "+game.ElitesDefeated+" / 2",small);
-        Label(30,166,440,65,"WASD 游动  ·  空格 触手鞭打\n"+game.explorationHint,small);
-        int[] slots={0,1,4,6};
-        for(int i=0;i<4;i++)
-        {
-            int slot=slots[i];float x=345+i*150;
-            Fill(new Rect(x,624,140,69),navy);Fill(new Rect(x,624,140,3),game.SlotAlive(slot)?cyan:new Color(.35f,.3f,.4f));
-            Label(x+12,632,126,24,RegrowthGame.Keys[slot]+"  "+game.SlotName(slot),small);
-            Label(x+12,659,126,25,Status(slot),small);
-        }
-        if(Button(new Rect(993,639,255,48),"TAB   触手 / 技能"))game.ToggleMenu();
+        Label(964,61,280,48,"分数  "+game.Score+"   ·   ESC 暂停\n精英击败  "+game.ElitesDefeated+" / "+game.EliteTotal,small);
+        SkillHUD();
+        if(Button(new Rect(993,136,255,48),"TAB   触手 / 技能"))game.ToggleMenu();
         if(Time.unscaledTime<game.noticeUntil){Fill(new Rect(340,548,600,56),navy);Label(358,557,564,46,game.notice,small);}
-        foreach(var e in game.enemies)
+        float skillAge=Time.time-game.newSkillAt;
+        if(skillAge>=0&&skillAge<2.4f&&NewSkillStillHeld())
         {
-            if(e==null||e.kind<4)continue;Vector3 p=game.gameCamera.WorldToViewportPoint(e.transform.position);
-            if(p.x<0||p.x>1||p.y<0||p.y>1)continue;
-            // Convert the camera viewport to the same letterboxed design coordinates.
-            float s=Mathf.Min(Screen.width/1280f,Screen.height/720f);
-            float x=(p.x*Screen.width-(Screen.width-1280*s)/2)/s-90;
-            float y=((1-p.y)*Screen.height-(Screen.height-720*s)/2)/s-65;
-            Fill(new Rect(x,y,180,7),new Color(.16f,.12f,.21f));Fill(new Rect(x,y,180f*Mathf.Max(0,e.health)/e.maxHealth,7),new Color(1,.45f,.58f));
-            Label(x,y-25,220,25,e.name+" · "+e.state,small);
+            float slide=skillAge<.2f?Mathf.SmoothStep(0,1,skillAge/.2f):skillAge>2.2f?1-Mathf.SmoothStep(0,1,(skillAge-2.2f)/.2f):1;
+            float x=Mathf.Lerp(-330,24,slide);Fill(new Rect(x,284,288,74),navy);Fill(new Rect(x,284,4,74),cyan);
+            Label(x+18,295,250,22,"新技能！",small);Label(x+18,323,250,28,game.newSkillName);
         }
+        EnemyHealthBars();
+    }
+    // The same owned-slot list drives rendering and validation. Lost and locked
+    // limbs never reserve a HUD card; active keys remain attached to their slots.
+    public int[] VisibleSkillSlots()
+    {
+        var slots=new List<int>(8);
+        if(game==null)return slots.ToArray();
+        for(int key=0;key<RegrowthGame.KeyNames.Length;key++)
+        {
+            int slot=game.SlotForKey(key);
+            if(game.SlotAlive(slot)&&RegrowthGame.ActiveAbility(game.AbilityAt(slot)))slots.Add(slot);
+        }
+        for(int slot=0;slot<8;slot++)
+            if(game.SlotAlive(slot)&&!slots.Contains(slot))slots.Add(slot);
+        return slots.ToArray();
+    }
+    void SkillHUD()
+    {
+        int[] slots=VisibleSkillSlots();
+        const float width=140,gap=8,y=622,height=74;
+        float left=(1280-(slots.Length*(width+gap)-gap))*.5f;
+        for(int index=0;index<slots.Length;index++)
+        {
+            int slot=slots[index],ability=game.AbilityAt(slot);float x=left+index*(width+gap);
+            Fill(new Rect(x,y,width,height),navy);
+            Fill(new Rect(x,y,width,3),RegrowthAbilities.ColorFor(ability));
+            Label(x+10,y+10,width-20,25,game.SlotName(slot),skillName);
+            Label(x+10,y+43,width-20,25,HeldSkillStatus(slot),small);
+        }
+    }
+    public string HeldSkillStatus(int slot)
+    {
+        if(game==null||!game.SlotAlive(slot))return "";
+        if(!RegrowthGame.ActiveAbility(game.AbilityAt(slot)))return "被动 · 生效";
+        return game.SlotKey(slot)+" · "+Status(slot);
+    }
+    bool NewSkillStillHeld()
+    {
+        for(int slot=0;slot<8;slot++)
+            if(game.SlotAlive(slot)&&game.SlotName(slot)==game.newSkillName)return true;
+        return false;
+    }
+    string ArchiveSlotName(int slot)
+    {
+        return !game.unlocked[slot]?"未解锁":game.SlotAlive(slot)?game.SlotName(slot):"待再生";
     }
     string Status(int slot)
     {
+        if(slot<0)return "未获得 / 暂未持有";
         if(!game.unlocked[slot])return "未解锁  [锁定]";
-        if(!game.intact[slot])return "已断裂";
+        if(!game.SlotAlive(slot))return "已失去技能";
+        if(!RegrowthGame.ActiveAbility(game.AbilityAt(slot)))return "被动生效";
         float remaining=game.readyAt[slot]-Time.time;
-        return remaining>0?"冷却 "+remaining.ToString("0.0")+" 秒":RegrowthGame.Keys[slot]=="被动"?"被动生效":"可使用";
+        return remaining>0?"冷却 "+remaining.ToString("0.0")+" 秒":"可使用";
     }
     void SkillScreen()
     {
@@ -151,7 +189,7 @@ public class RegrowthUI : MonoBehaviour
         else Fill(new Rect(852,126,384,536),new Color(.045f,.10f,.16f));
         int slot=game.selectedSlot,cardNumber=CardNumbers[game.AbilityAt(slot)];
         Label(874,147,335,47,game.SlotName(slot),title);
-        Label(875,199,335,28,"卡片 "+cardNumber+"  ·  "+RegrowthGame.Keys[slot]+"  ·  "+Status(slot),small);
+        Label(875,199,335,28,"卡片 "+cardNumber+"  ·  "+game.SlotKey(slot)+"  ·  "+Status(slot),small);
         Fill(new Rect(873,239,338,2),cyan);
         int ability=game.AbilityAt(slot);
         Label(875,253,330,26,"完整触手效果  /  "+Cooldown(ability),small);
@@ -159,6 +197,9 @@ public class RegrowthUI : MonoBehaviour
         Fill(new Rect(873,409,338,1),new Color(.24f,.48f,.53f));
         Label(875,423,330,26,"断裂残留效果",small);
         Label(875,459,329,115,RegrowthGame.RemnantEffects[ability]);
+        Label(875,586,330,56,"每20经验解锁一槽，生命与上限+9。\n满级缺肢时仍可积累经验，升级回血。",small);
+        Label(44,667,740,28,"生命 "+game.Health+" / "+game.MaxHealth+"   ·   触手 "+game.LivingCount+" / "+game.UnlockedCount+"   ·   分数 "+game.Score,small);
+        if(Button(new Rect(856,35,190,42),"技能图鉴  /  10"))showCatalog=true;
     }
     void DrawSprite(Rect rect,Sprite sprite)
     {
@@ -174,6 +215,33 @@ public class RegrowthUI : MonoBehaviour
         Rect uv=new Rect((image.x+36)/sprite.texture.width,(image.y+28)/sprite.texture.height,
             59f/sprite.texture.width,80f/sprite.texture.height);
         GUI.DrawTextureWithTexCoords(rect,sprite.texture,uv,true);
+    }
+    void CatalogScreen()
+    {
+        Fill(new Rect(0,0,1280,720),new Color(.015f,.035f,.065f,.99f));
+        Label(42,28,780,48,"技能图鉴  /  v0.9",title);
+        Label(44,82,1135,42,"技能库包含 6 个主动与 4 个被动。开局随机 2 主动 + 2 被动，最多同时持有 4 主动 + 4 被动；再生时重新抽取未持有技能。",small);
+        if(Button(new Rect(1020,35,215,42),"返回触手档案"))showCatalog=false;
+        catalogScroll=GUI.BeginScrollView(new Rect(38,137,1204,534),catalogScroll,new Rect(0,0,1178,6*146));
+        int active=0,passive=0;
+        for(int id=0;id<RegrowthAbilities.Count;id++)
+        {
+            bool isActive=RegrowthGame.ActiveAbility(id);int row=isActive?active++:passive++;
+            float x=isActive?0:596,y=row*146;
+            Fill(new Rect(x,y,580,134),new Color(.045f,.10f,.16f));
+            Fill(new Rect(x,y,4,134),RegrowthAbilities.ColorFor(id));
+            Label(x+18,y+11,548,29,RegrowthGame.Names[id]+"   /   "+(isActive?"主动":"被动")+(game.Has(id)?" · 已持有":" · 未持有"));
+            Label(x+18,y+47,548,76,RegrowthGame.Effects[id],small);
+        }
+        GUI.EndScrollView();
+        Label(44,680,1160,28,"断肢会立即移除对应技能；升级生长、回血长肢时重新抽取。主动复用空出的按键，被动持续生效。TAB 返回战斗。",small);
+    }
+    void PauseScreen()
+    {
+        Fill(new Rect(0,0,1280,720),new Color(.015f,.035f,.065f,.9f));Fill(new Rect(420,190,440,335),navy);
+        Label(495,226,310,58,"游戏暂停",title);
+        if(Button(new Rect(475,320,330,58),"返回游戏  /  ESC"))game.TogglePause();
+        if(Button(new Rect(475,405,330,58),"重新开始"))game.Restart();
     }
     void UpgradeScreen()
     {
@@ -192,8 +260,8 @@ public class RegrowthUI : MonoBehaviour
     {
         Fill(new Rect(0,0,1280,720),new Color(.01f,.03f,.06f,.94f));bool won=game.Phase==RegrowthPhase.Won;
         Label(385,215,650,60,won?"深海重生。":"生命的循环，暂时停息。",title);
-        Label(385,298,530,80,won?"鲸鱼已被击败，你完成了本次探索。":"完整触手少于 4 条。下一次，及时捕食并保留生命。");
-        Label(385,396,530,40,"生长 "+game.UnlockedCount+" / 8   ·   精英击败 "+game.ElitesDefeated+" / 2");
+        Label(385,298,530,80,won?"鲸鱼已被击败，你完成了本次探索。":"生命已归零。及时捕食回血，利用随机技能继续下潜。");
+        Label(385,396,530,40,"生长 "+game.UnlockedCount+" / 8   ·   精英击败 "+game.ElitesDefeated+" / "+game.EliteTotal);
         if(Button(new Rect(385,472,510,55),"R   重新开始"))game.Restart();
     }
 }

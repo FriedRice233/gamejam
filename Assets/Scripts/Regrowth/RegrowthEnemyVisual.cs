@@ -15,6 +15,7 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
     [SerializeField] float swimTime, stateStarted;
     [SerializeField] string previousState;
     [SerializeField] int currentPose;
+    [SerializeField] RegrowthSkillMesh attackPixels;
 
     public RegrowthEnemyArt Art { get { return art; } }
     public int CurrentPose { get { return currentPose; } }
@@ -74,6 +75,7 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
             body.sprite = held;
         }
         if (enemy == null || enemy.kind < 4) return;
+        if (attackPixels == null) attackPixels = RegrowthSkillMesh.Create(transform, "Elite attack water accents", 13);
         if (lineMaterial == null)
             lineMaterial = new Material(Shader.Find("Sprites/Default")) { name = "Enemy telegraph lines", hideFlags = HideFlags.DontSave };
         if (telegraphs == null || telegraphs.Length != TelegraphCount) telegraphs = new LineRenderer[TelegraphCount];
@@ -102,7 +104,7 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
     {
         if (body == null || body.sharedMaterial != art.material) return false;
         if (enemy.kind < 4) return true;
-        if (lineMaterial == null || telegraphs == null || telegraphs.Length != TelegraphCount) return false;
+        if (attackPixels == null || lineMaterial == null || telegraphs == null || telegraphs.Length != TelegraphCount) return false;
         foreach (var line in telegraphs) if (line == null || line.sharedMaterial != lineMaterial) return false;
         return true;
     }
@@ -142,8 +144,55 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
             pose = enemy.state == "巨蟹预警" ? 1 : enemy.state == "恢复" ? (elapsed < .24f ? 2 : 3) : 0;
         else if (enemy.kind == 6)
             pose = enemy.state == "巨浪预警" ? 1 : enemy.state == "巨口预警" || enemy.state == "深渊巨口" ? 2 : enemy.state == "冲锋" ? 3 : 0;
+        else if (enemy.kind == RegrowthPrismShark.Kind && enemy.PrismShark != null)
+            pose = enemy.PrismShark.VisualPose;
         ApplyPose(pose);
         DrawTelegraph(elapsed);
+        DrawAttackWater(elapsed);
+    }
+
+    void DrawAttackWater(float elapsed)
+    {
+        if (attackPixels == null) return;
+        attackPixels.Begin();
+        float scale = Mathf.Max(.01f, transform.lossyScale.x);
+        if (enemy.state == "巨口预警" || enemy.state == "深渊巨口")
+        {
+            Vector2 center = transform.InverseTransformPoint(MouthWorldPosition);
+            float strength = enemy.state == "深渊巨口" ? .52f : .21f;
+            // Spiral beads flow into the real suction origin, with no damage
+            // outside the existing nine-unit range.
+            for (int strand = 0; strand < 5; strand++)
+            for (int i = 0; i < 15; i++)
+            {
+                float t = Mathf.Repeat(i / 15f - elapsed * .33f, 1);
+                float angle = strand * 72 + t * 105;
+                Vector2 p = center + RegrowthSkillMesh.Direction(angle) * Mathf.Lerp(.65f, 8.5f, t) / scale;
+                attackPixels.Dot(p, .045f / scale, new Color(.44f, .86f, 1, strength * Mathf.Sin(t * Mathf.PI)));
+            }
+        }
+        else if (enemy.kind == 5 && enemy.state == "恢复" && elapsed < .35f)
+        {
+            Vector2 center = transform.InverseTransformPoint(enemy.AttackCenter);
+            float t = elapsed / .35f;
+            attackPixels.Arc(center, Mathf.Lerp(.25f, 3, t) / scale, 0, 360, .09f / scale, new Color(.42f, .88f, 1, (1 - t) * .65f));
+            for (int i = 0; i < 14; i++)
+            {
+                Vector2 p = center + RegrowthSkillMesh.Direction(i * 137.508f) * (t * 2.8f) / scale;
+                attackPixels.Dot(p, .07f / scale, new Color(.76f, .88f, .65f, (1 - t) * .7f));
+            }
+        }
+        else if (enemy.state == "冲锋")
+        {
+            Vector2 behind = -enemy.CommittedDirection, across = new Vector2(-behind.y, behind.x);
+            for (int i = 0; i < 12; i++)
+            {
+                float t = Mathf.Repeat(i / 12f + elapsed * 2, 1);
+                Vector2 p = (behind * (1.3f + t * 1.7f) + across * ((i % 3 - 1) * .22f)) / scale;
+                attackPixels.Dot(p, .055f / scale, new Color(.53f, .93f, 1, (1 - t) * .45f));
+            }
+        }
+        attackPixels.End();
     }
 
     void ApplyPose(int pose)
@@ -263,6 +312,7 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
     void OnDisable()
     {
         if (telegraphs != null) foreach (var line in telegraphs) if (line != null) line.enabled = false;
+        if (attackPixels != null) attackPixels.Clear();
     }
 
     void OnDestroy()

@@ -1,0 +1,249 @@
+Current gameplay rules - 2026-10-01T04:58:59.6402692Z
+PASS Actual Awake starts with 12 HP and four living/unlocked tentacles
+PASS Initial abilities and fixed H/J/K/L slot keys
+PASS First HP lost does not sever a tentacle
+PASS Second HP lost stays above the three-HP limb threshold
+PASS Third HP lost severs one random tentacle and immediately ends a four-limb run
+PASS Nutrition cannot revive or upgrade a defeated player
+PASS Manual detach is disabled for slot -1
+PASS Manual detach is disabled for slot 0
+PASS Manual detach is disabled for slot 1
+PASS Manual detach is disabled for slot 2
+PASS Manual detach is disabled for slot 3
+PASS Manual detach is disabled for slot 4
+PASS Manual detach is disabled for slot 5
+PASS Manual detach is disabled for slot 6
+PASS Manual detach is disabled for slot 7
+PASS Manual detach is disabled for slot 8
+PASS Disabled detach has no health or remnant side effects
+PASS Four XP thresholds add four new limbs and 12 HP without an upgrade-choice pause
+PASS Manual detach remains disabled after full growth, slot 0
+PASS Manual detach remains disabled after full growth, slot 1
+PASS Manual detach remains disabled after full growth, slot 2
+PASS Manual detach remains disabled after full growth, slot 3
+PASS Manual detach remains disabled after full growth, slot 4
+PASS Manual detach remains disabled after full growth, slot 5
+PASS Manual detach remains disabled after full growth, slot 6
+PASS Manual detach remains disabled after full growth, slot 7
+PASS Full-grown player cannot sacrifice a limb manually
+PASS Threshold damage selects exactly one living slot, seed 0
+PASS Body size follows living tentacles after damage, seed 0
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 0
+PASS A broken slot cannot cast, seed 0
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 0
+PASS Threshold damage selects exactly one living slot, seed 1
+PASS Body size follows living tentacles after damage, seed 1
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 1
+PASS A broken slot cannot cast, seed 1
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 1
+PASS Threshold damage selects exactly one living slot, seed 2
+PASS Body size follows living tentacles after damage, seed 2
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 2
+PASS A broken slot cannot cast, seed 2
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 2
+PASS Threshold damage selects exactly one living slot, seed 3
+PASS Body size follows living tentacles after damage, seed 3
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 3
+PASS A broken slot cannot cast, seed 3
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 3
+PASS Threshold damage selects exactly one living slot, seed 4
+PASS Body size follows living tentacles after damage, seed 4
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 4
+PASS A broken slot cannot cast, seed 4
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 4
+PASS Threshold damage selects exactly one living slot, seed 5
+PASS Body size follows living tentacles after damage, seed 5
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 5
+PASS A broken slot cannot cast, seed 5
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 5
+PASS Threshold damage selects exactly one living slot, seed 6
+PASS Body size follows living tentacles after damage, seed 6
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 6
+PASS A broken slot cannot cast, seed 6
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 6
+PASS Threshold damage selects exactly one living slot, seed 7
+PASS Body size follows living tentacles after damage, seed 7
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 7
+PASS A broken slot cannot cast, seed 7
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 7
+PASS Threshold damage selects exactly one living slot, seed 8
+PASS Body size follows living tentacles after damage, seed 8
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 8
+PASS A broken slot cannot cast, seed 8
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 8
+PASS Threshold damage selects exactly one living slot, seed 9
+PASS Body size follows living tentacles after damage, seed 9
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 9
+PASS A broken slot cannot cast, seed 9
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 9
+PASS Threshold damage selects exactly one living slot, seed 10
+PASS Body size follows living tentacles after damage, seed 10
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 10
+PASS A broken slot cannot cast, seed 10
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 10
+PASS Threshold damage selects exactly one living slot, seed 11
+PASS Body size follows living tentacles after damage, seed 11
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 11
+PASS A broken slot cannot cast, seed 11
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 11
+PASS Threshold damage selects exactly one living slot, seed 12
+PASS Body size follows living tentacles after damage, seed 12
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 12
+PASS A broken slot cannot cast, seed 12
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 12
+PASS Threshold damage selects exactly one living slot, seed 13
+PASS Body size follows living tentacles after damage, seed 13
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 13
+PASS A broken slot cannot cast, seed 13
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 13
+PASS Threshold damage selects exactly one living slot, seed 14
+PASS Body size follows living tentacles after damage, seed 14
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 14
+PASS A broken slot cannot cast, seed 14
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 14
+PASS Threshold damage selects exactly one living slot, seed 15
+PASS Body size follows living tentacles after damage, seed 15
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 15
+PASS A broken slot cannot cast, seed 15
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 15
+PASS Threshold damage selects exactly one living slot, seed 16
+PASS Body size follows living tentacles after damage, seed 16
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 16
+PASS A broken slot cannot cast, seed 16
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 16
+PASS Threshold damage selects exactly one living slot, seed 17
+PASS Body size follows living tentacles after damage, seed 17
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 17
+PASS A broken slot cannot cast, seed 17
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 17
+PASS Threshold damage selects exactly one living slot, seed 18
+PASS Body size follows living tentacles after damage, seed 18
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 18
+PASS A broken slot cannot cast, seed 18
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 18
+PASS Threshold damage selects exactly one living slot, seed 19
+PASS Body size follows living tentacles after damage, seed 19
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 19
+PASS A broken slot cannot cast, seed 19
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 19
+PASS Threshold damage selects exactly one living slot, seed 20
+PASS Body size follows living tentacles after damage, seed 20
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 20
+PASS A broken slot cannot cast, seed 20
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 20
+PASS Threshold damage selects exactly one living slot, seed 21
+PASS Body size follows living tentacles after damage, seed 21
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 21
+PASS A broken slot cannot cast, seed 21
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 21
+PASS Threshold damage selects exactly one living slot, seed 22
+PASS Body size follows living tentacles after damage, seed 22
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 22
+PASS A broken slot cannot cast, seed 22
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 22
+PASS Threshold damage selects exactly one living slot, seed 23
+PASS Body size follows living tentacles after damage, seed 23
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 23
+PASS A broken slot cannot cast, seed 23
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 23
+PASS Threshold damage selects exactly one living slot, seed 24
+PASS Body size follows living tentacles after damage, seed 24
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 24
+PASS A broken slot cannot cast, seed 24
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 24
+PASS Threshold damage selects exactly one living slot, seed 25
+PASS Body size follows living tentacles after damage, seed 25
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 25
+PASS A broken slot cannot cast, seed 25
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 25
+PASS Threshold damage selects exactly one living slot, seed 26
+PASS Body size follows living tentacles after damage, seed 26
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 26
+PASS A broken slot cannot cast, seed 26
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 26
+PASS Threshold damage selects exactly one living slot, seed 27
+PASS Body size follows living tentacles after damage, seed 27
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 27
+PASS A broken slot cannot cast, seed 27
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 27
+PASS Threshold damage selects exactly one living slot, seed 28
+PASS Body size follows living tentacles after damage, seed 28
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 28
+PASS A broken slot cannot cast, seed 28
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 28
+PASS Threshold damage selects exactly one living slot, seed 29
+PASS Body size follows living tentacles after damage, seed 29
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 29
+PASS A broken slot cannot cast, seed 29
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 29
+PASS Threshold damage selects exactly one living slot, seed 30
+PASS Body size follows living tentacles after damage, seed 30
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 30
+PASS A broken slot cannot cast, seed 30
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 30
+PASS Threshold damage selects exactly one living slot, seed 31
+PASS Body size follows living tentacles after damage, seed 31
+PASS One HP across the threshold regrows an unused ability without duplicates, seed 31
+PASS A broken slot cannot cast, seed 31
+PASS Regrowth preserves the slot's active/passive type and excludes all living abilities, seed 31
+PASS Damage chooses different living slots across deterministic seeds
+PASS Regrowth can assign a different unused ability
+PASS An XP upgrade adds only its new slot and preserves an old broken slot
+PASS Nutrition heals across the 12-to-13 HP threshold before adding the XP-growth limb
+PASS Maximum growth no longer accumulates XP
+PASS A third damage remnant replaces the oldest; the live list is capped at two
+PASS Damage remnant lifetime is six seconds
+PASS Each regrowth consumes the oldest remaining remnant
+PASS Five living tentacles can swallow an ordinary four-tier animal
+PASS Damage can remove the swallow advantage; elites and the whale are never edible
+PASS Passive ability 2 is owned and cannot be manually cast
+PASS Passive ability 3 is owned and cannot be manually cast
+PASS Passive ability 5 is owned and cannot be manually cast
+PASS Passive ability 7 is owned and cannot be manually cast
+PASS Quick swimming passive is removed while its tentacle is absent
+PASS H sweep reaches extended range and applies the sticky passive
+PASS Losing the long-tentacle passive removes extended sweep reach
+PASS Losing the sticky passive removes the slow
+PASS J starts jet propulsion along the committed facing
+PASS Jet propulsion respects cooldown
+PASS Jet propulsion does not grant invulnerability
+PASS K ink hides the actor within the ink cloud
+PASS L camouflage activates
+PASS Biting cancels camouflage
+PASS Taking damage cancels camouflage
+PASS Intact digestion adds exactly one extra point to nutrition healing
+PASS Missing digestion does not grant the additional healing point
+PASS The skills menu pauses and blocks active casts
+PASS Biting cannot damage enemies through the paused menu
+PASS Closing the menu restores gameplay time
+PASS Detached sweep remnant deals the weaker residual damage rather than a full active sweep
+PASS Shallow species 0 never attacks or damages on body overlap
+PASS Shallow species 1 never attacks or damages on body overlap
+PASS Shallow species 2 never attacks or damages on body overlap
+PASS Shallow species 3 never attacks or damages on body overlap
+PASS Hostile kind 4 does not acquire a shallow-water target
+PASS Committed attack kind 4 cannot hit a shallow player or cross the boundary
+PASS Hostile kind 4 still deals configured attack damage in deep water
+PASS Hostile kind 5 does not acquire a shallow-water target
+PASS Committed attack kind 5 cannot hit a shallow player or cross the boundary
+PASS Hostile kind 5 still deals configured attack damage in deep water
+PASS Hostile kind 6 does not acquire a shallow-water target
+PASS Committed attack kind 6 cannot hit a shallow player or cross the boundary
+PASS Whale suction cannot drag or damage a shallow-water player
+PASS Hostile kind 6 still deals configured attack damage in deep water
+PASS Whale spawn lies in the lower-left deep-water part of the actual Level
+PASS Whale spawn clears its terrain movement radius
+PASS Live shallow-animal damage tuning is zero
+PASS Actual Level spawns the configured 32 shallow-water animals
+PASS All four ordinary species are represented in the live shallow population
+PASS All live ordinary animals stay passive and in shallow water
+PASS Live Level retains two distinct elites and one whale boss
+PASS Configured prism shark joins the original elites as exactly one additional elite
+PASS No fixture-owned remnant survives cleanup, including child-only slime visuals
+PASS No fixture-owned enemy survives cleanup
+PASS No fixture-owned nutrient survives cleanup
+PASS No fixture-owned boss bubble survives cleanup
+PASS No fixture-created visual effect survives cleanup
+PASS Live player health, experience, limbs, phase and all actor/enemy positions preserved
+Checks=246; failures=0
+PASS: current gameplay rules verified in isolated objects.

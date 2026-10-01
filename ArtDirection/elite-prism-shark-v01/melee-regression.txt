@@ -1,0 +1,34 @@
+Tentacle whip integration checks - 2026-10-01T04:59:00.6478123Z
+PASS Anticipation does not damage the target
+PASS Starting the whip cancels camouflage
+PASS No damage or mouth before contact
+PASS One melee hit deals the original two damage at 120 ms
+PASS Nonlethal hit never starts feeding
+PASS Holding SPACE during the same strike cannot apply extra damage
+PASS Second strike confirms the kill before feeding
+PASS The killed prey echo starts after contact and grants no duplicate XP
+PASS Feeding replaces the pickup ring during the kill animation
+PASS The original nutrient collector still grants exactly one kill reward
+PASS Only a confirmed kill opens the mouth
+PASS Feeding prey is visual only, without collision or extra damage
+PASS Mouth closes after swallowing
+PASS Finishing the swallow does not repeat the collected reward
+PASS Directional melee hits in front only: (1.00, 0.00)
+PASS Directional melee hits in front only: (-1.00, 0.00)
+PASS Directional melee hits in front only: (0.00, 1.00)
+PASS Directional melee hits in front only: (0.00, -1.00)
+PASS Directional melee hits in front only: (0.71, 0.71)
+PASS Whiff beyond the original 2.2-unit reach creates no mouth or damage
+PASS Target leaving melee range during wind-up escapes the strike
+PASS Menu freezes both wind-up and damage
+PASS Closing menu resumes one pending strike
+PASS Death cancels the pending attack
+PASS Melee does not strike through terrain
+PASS Larger octopus retains instant prey defeat and exactly one nutrition reward
+PASS Eating animation does not add a second reward
+PASS Feeding freezes with the skill menu
+PASS Lethal boss strike still triggers victory
+PASS Victory freeze allows the finishing animation to complete
+PASS Victory finishing mouth closes
+PASS All isolated test actors are destroyed immediately
+32 checks; 0 failures

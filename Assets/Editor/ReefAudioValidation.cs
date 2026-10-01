@@ -42,7 +42,7 @@ public sealed class ReefAudioValidationRunner : MonoBehaviour
     const string Output = "Logs/AudioCoverage/live-validation.txt";
     readonly StringBuilder report = new StringBuilder();
     readonly List<EnemyState> enemies = new List<EnemyState>();
-    readonly float[] sourceBuffer = new float[2048], listenerBuffer = new float[2048];
+    readonly float[] sourceBuffer = new float[2048], listenerBuffer = new float[2048], shallowBuffer = new float[2048], deepBuffer = new float[2048];
     ReefSoundscape soundscape;
     RegrowthGame game;
     Camera view;
@@ -50,7 +50,7 @@ public sealed class ReefAudioValidationRunner : MonoBehaviour
     Vector3 cameraPosition, actorPosition;
     Quaternion cameraRotation;
     float cameraSize, originalTimeScale;
-    bool gameEnabled, snapshotTaken, completed, hostDestroyed;
+    bool gameEnabled, snapshotTaken, completed, hostDestroyed, reloadLocked;
     int checks, failures, audioSkips, pointsCompleted;
     double wallStarted;
 
@@ -60,10 +60,12 @@ public sealed class ReefAudioValidationRunner : MonoBehaviour
     sealed class AudioStats
     {
         public int blocks, values;
-        public double sourceSquares, listenerSquares;
-        public float sourcePeak, listenerPeak;
+        public double sourceSquares, listenerSquares, shallowSquares, deepSquares;
+        public float sourcePeak, listenerPeak, shallowPeak, deepPeak;
         public float SourceRms { get { return values > 0 ? (float)Math.Sqrt(sourceSquares / values) : 0f; } }
         public float ListenerRms { get { return values > 0 ? (float)Math.Sqrt(listenerSquares / values) : 0f; } }
+        public float ShallowRms { get { return values > 0 ? (float)Math.Sqrt(shallowSquares / values) : 0f; } }
+        public float DeepRms { get { return values > 0 ? (float)Math.Sqrt(deepSquares / values) : 0f; } }
     }
 
     public void Begin()
@@ -76,7 +78,12 @@ public sealed class ReefAudioValidationRunner : MonoBehaviour
         AssemblyReloadEvents.beforeAssemblyReload += BeforeReload;
         Directory.CreateDirectory(Path.GetDirectoryName(Output));
         File.WriteAllText(Output, report + "RUNNING\n");
-        StartCoroutine(Guard());
+        // Keep this short live sample atomic if another editor task imports a
+        // script. Any deferred reload resumes as soon as the probe restores state.
+        EditorApplication.LockReloadAssemblies();
+        reloadLocked = true;
+        try { StartCoroutine(Guard()); }
+        catch { Complete(); throw; }
     }
 
     IEnumerator Guard()
@@ -173,7 +180,8 @@ public sealed class ReefAudioValidationRunner : MonoBehaviour
                     "; camera=" + view.transform.position.ToString("F2") + "; mix=" + soundscape.DeepBlend.ToString("F4") +
                     "; gains=" + soundscape.shallowMusic.volume.ToString("F4") + "/" + soundscape.deepMusic.volume.ToString("F4") +
                     "; output blocks=" + stats.blocks + "; bed peak/RMS=" + stats.sourcePeak.ToString("G6") + "/" + stats.SourceRms.ToString("G6") +
-                    "; listener peak/RMS=" + stats.listenerPeak.ToString("G6") + "/" + stats.ListenerRms.ToString("G6"));
+                    "; listener peak/RMS=" + stats.listenerPeak.ToString("G6") + "/" + stats.ListenerRms.ToString("G6") +
+                    "; shallow/deep peaks=" + stats.shallowPeak.ToString("G6") + "/" + stats.deepPeak.ToString("G6"));
                 if (skipped)
                 {
                     audioSkips++;
@@ -186,6 +194,11 @@ public sealed class ReefAudioValidationRunner : MonoBehaviour
                         label + " global ambience has nonzero measured output");
                     Check(stats.listenerPeak > .000001f && stats.ListenerRms > .0000001f,
                         label + " listener has nonzero measured output");
+                    Check(stats.ListenerRms >= .008f * AudioListener.volume && stats.SourceRms >= .005f,
+                        label + " retains the calibrated audible output floor instead of only nonzero data");
+                    Check(stats.listenerPeak < .98f, label + " sampled mix retains headroom without clipping");
+                    if (shallow > .01f) Check(stats.ShallowRms > .0025f, label + " assigned shallow track has usable measured level");
+                    if (deep > .01f) Check(stats.DeepRms > .0025f, label + " assigned deep track has usable measured level");
                 }
                 CheckSources(label + " after output sampling");
                 if (!overview) pointsCompleted++;
@@ -265,6 +278,8 @@ public sealed class ReefAudioValidationRunner : MonoBehaviour
     void Sample(AudioStats stats)
     {
         soundscape.ambience.GetOutputData(sourceBuffer, 0);
+        soundscape.shallowMusic.GetOutputData(shallowBuffer, 0);
+        soundscape.deepMusic.GetOutputData(deepBuffer, 0);
         AudioListener.GetOutputData(listenerBuffer, 0);
         stats.blocks++;
         stats.values += sourceBuffer.Length;
@@ -272,8 +287,12 @@ public sealed class ReefAudioValidationRunner : MonoBehaviour
         {
             stats.sourceSquares += (double)sourceBuffer[i] * sourceBuffer[i];
             stats.listenerSquares += (double)listenerBuffer[i] * listenerBuffer[i];
+            stats.shallowSquares += (double)shallowBuffer[i] * shallowBuffer[i];
+            stats.deepSquares += (double)deepBuffer[i] * deepBuffer[i];
             stats.sourcePeak = Mathf.Max(stats.sourcePeak, Mathf.Abs(sourceBuffer[i]));
             stats.listenerPeak = Mathf.Max(stats.listenerPeak, Mathf.Abs(listenerBuffer[i]));
+            stats.shallowPeak = Mathf.Max(stats.shallowPeak, Mathf.Abs(shallowBuffer[i]));
+            stats.deepPeak = Mathf.Max(stats.deepPeak, Mathf.Abs(deepBuffer[i]));
         }
     }
 
@@ -330,6 +349,7 @@ public sealed class ReefAudioValidationRunner : MonoBehaviour
         EditorApplication.update -= WatchForInterruption;
         AssemblyReloadEvents.beforeAssemblyReload -= BeforeReload;
         ReefAudioValidation.Running = false;
+        if (reloadLocked) { reloadLocked = false; EditorApplication.UnlockReloadAssemblies(); }
         if (pointsCompleted != 6) Fail("Only " + pointsCompleted + " of 6 location probes completed.");
         report.AppendLine("Checks=" + checks + "; failures=" + failures + "; audio-output skips=" + audioSkips);
         report.AppendLine(failures == 0 ? "PASS: audio routing/depth coverage checks completed." : "FAIL: see the recorded checks/errors above.");

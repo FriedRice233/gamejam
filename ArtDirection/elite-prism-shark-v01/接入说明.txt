@@ -1,0 +1,24 @@
+棱光猎鲨已接入 Level，作为第三种精英，kind=7。原冲锋鱼 kind=4、深水巨蟹 kind=5、鲸鱼 BOSS kind=6 保留。
+
+出生位置：(42.5, -25.5)，深水遗迹中部。AI 保持中距离游动；发现深水玩家后施法。
+技能“棱镜交叉斩”：锁定玩家当前位置，背甲发亮、凝出四枚晶片，并画出两条交叉虚线。1.15 秒后第一条粉紫光刃生效 0.20 秒，间隔 0.28 秒后第二条青蓝光刃生效 0.20 秒。随后虚弱 1.4 秒，再冷却 2.2 秒。
+每轮最多造成一次 2 点伤害，避免两段连续秒杀。警示线和伤害共用同一组固定线段；被墙体及深浅水边界截断。玩家进入浅水区不会受到伤害。晶片的一点/两点也表示先后顺序。
+血量 28，不可被体型吞食直接秒杀。击败走原精英奖励路径：营养治疗 3、经验 20、精英计数 +1；不会触发鲸鱼胜利。
+菜单暂停同时冻结技能与判定；击败施法者、玩家死亡、鲸鱼胜利都会清除剩余攻击。
+
+素材：imagegen 内置工具依据已确认设计生成 2x2 真透明状态图。原图 production-poses.png，提示词 production-prompt.txt。
+以眼睛为锚点机械裁切并最近邻缩放到 4 张 128x96 原生像素图。Point 采样、无压缩、无 Mipmap，32 PPU；完整轮廓和主体碰撞分别配置。
+游戏素材：Assets/Graphics/RegrowthMonsters/PrismShark/
+绑定资产：Assets/Regrowth/MonsterArt/PrismShark.asset
+AI 与动效：Assets/Scripts/Regrowth/RegrowthPrismShark.cs
+安装与验证：Assets/Editor/RegrowthPrismSharkSetup.cs、RegrowthPrismSharkValidation.cs
+HUD 精英总数读取 EliteTotal，本场为 3。
+
+验证：37 项专项检查通过；246 项现有玩法检查通过；32 项近战检查通过；原主角技能动效及既有怪物美术资产检查通过。Unity recentErrors 为空。
+早期测试因运行中的脚本重新载入导致敌人列表未恢复而出现数量断言失败；重新进入 Level 后，完整专项与回归检查均通过。
+
+查看 skill-preview.html 或 prism-cross-cut.gif；installed-encounter.png 是实际 Level 场景截图。
+复查命令：Tools/Unity-Link.ps1 validatePrismShark、verifyPrismShark、capturePrismShark。后两项要求 Level 正在运行。
+export-skill-preview.py 只将 Unity 原始摄像机帧打包为 GIF。
+
+integration-before/ 保存接入前的代码、场景与配置快照。项目有其他并行修改，撤回本功能时应只移除 kind=7 绑定/生成、计数调整和对应接入片段，不能整份覆盖后续代码或场景修改。

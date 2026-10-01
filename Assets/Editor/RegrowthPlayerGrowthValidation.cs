@@ -171,8 +171,8 @@ public static class RegrowthPlayerGrowthValidation
                     (firstFold == null ? "" : " (" + firstFold + ")"), report, failures);
                 Check(connected, count + " arms: every newborn portrait keeps painted limbs connected to the body", report, failures);
                 if (count == 5 || count == 7)
-                    Check(visual.GetPaintedLimbSlot(count / 2) == count - 1,
-                        count + " arms: the new odd limb occupies the central painted arm", report, failures);
+                    Check(visual.GetPaintedLimbSlot(count == 5 ? 0 : count - 1) == count - 1,
+                        count + " arms: the newborn occupies the " + (count == 5 ? "leftmost" : "rightmost") + " painted arm", report, failures);
                 if (count == 8)
                     Check(visual.GetPaintedLimbSlot(3) == 7 || visual.GetPaintedLimbSlot(4) == 7,
                         "Eight arms: the newest limb occupies one of the bottom pair", report, failures);
@@ -196,10 +196,32 @@ public static class RegrowthPlayerGrowthValidation
             int[] originalOrder = Enumerable.Range(0, 4).Select(transition.GetPaintedLimbSlot).ToArray();
             float[] newFive = OldBirths(); newFive[4] = 10;
             Pose(transition, art, 5, newFive);
-            Check(transition.GetPaintedLimbSlot(2) == 4 && transition.GetPaintedLimbSlot(0) == originalOrder[0] &&
-                transition.GetPaintedLimbSlot(1) == originalOrder[1] && transition.GetPaintedLimbSlot(3) == originalOrder[2] &&
-                transition.GetPaintedLimbSlot(4) == originalOrder[3],
-                "Actual four-to-five transition inserts slot four at the center and preserves the four surviving arms in order", report, failures);
+            Check(transition.GetPaintedLimbSlot(0) == 4 && Enumerable.Range(0, 4).All(i =>
+                transition.GetPaintedLimbSlot(i + 1) == originalOrder[i]),
+                "Actual four-to-five transition grows on the far left and preserves survivor order", report, failures);
+            Pose(transition, art, 6, OldBirths());
+            int[] sixOrder = Enumerable.Range(0, 6).Select(transition.GetPaintedLimbSlot).ToArray();
+            float[] newSeven = OldBirths(); newSeven[6] = 10;
+            Pose(transition, art, 7, newSeven);
+            Check(transition.GetPaintedLimbSlot(6) == 6 && Enumerable.Range(0, 6).All(i =>
+                transition.GetPaintedLimbSlot(i) == sixOrder[i]),
+                "Actual six-to-seven transition grows on the far right and preserves survivor order", report, failures);
+            foreach (int count in new[] { 5, 7 })
+            {
+                var mirroredRoot = PreviewObject(scene, "Mirrored " + count + " arm birth");
+                mirroredRoot.AddComponent<SpriteRenderer>();
+                var mirrored = mirroredRoot.AddComponent<RegrowthPlayerVisual>();
+                float[] births = OldBirths(); births[count - 1] = 10;
+                mirrored.ConfigureGrowthPreview(art, count - 1, 10, OldBirths(), true);
+                mirrored.ConfigureGrowthPreview(art, count, 10, births, true);
+                int edge = count == 5 ? count - 1 : 0;
+                Check(mirrored.GetPaintedLimbSlot(edge) == count - 1,
+                    count + " arms: mirrored birth still begins on the requested screen edge", report, failures);
+                int[] order = Enumerable.Range(0, count).Select(mirrored.GetPaintedLimbSlot).ToArray();
+                mirrored.ConfigureGrowthPreview(art, count, 10.5f, births, false);
+                Check(Enumerable.Range(0, count).All(i => mirrored.GetPaintedLimbSlot(i) == order[i]),
+                    count + " arms: turning does not detach or relocate an already growing arm", report, failures);
+            }
 
             RegrowthPlayerVisual multiple = Create(scene, art, 8);
             float[] staggered = OldBirths(); staggered[6] = 9.5f; staggered[7] = 8;
@@ -320,6 +342,55 @@ public static class RegrowthPlayerGrowthValidation
                 "Eight portrait PNGs capture the actual UI renderer at those same stages.\n" +
                 "length-stages.png: fifth arm across the top row, eighth arm across the bottom; columns 0/1/2/3 seconds.\n" +
                 "all-eight-newborn-slots.png: logical slots 0,1,2,3 across the top row; 4,5,6,7 across the bottom.\n");
+        }
+        finally
+        {
+            RenderTexture.active = previous; RenderTexture.ReleaseTemporary(target);
+            Object.DestroyImmediate(pixels); EditorSceneManager.ClosePreviewScene(scene);
+        }
+        CaptureSides();
+    }
+
+    [MenuItem("Tools/Codex/Player Art/Capture Fifth Left And Seventh Right")]
+    public static void CaptureSides()
+    {
+        RequireEditMode();
+        const string output = "ArtDirection/player-growth-sides-v01/";
+        var art = LoadArt();
+        Scene scene = EditorSceneManager.NewPreviewScene();
+        const int width = 960, height = 420, fps = 30, frames = 105;
+        RenderTexture target = RenderTexture.GetTemporary(width, height, 24, RenderTextureFormat.ARGB32);
+        RenderTexture previous = RenderTexture.active;
+        var pixels = new Texture2D(width, height, TextureFormat.RGBA32, false);
+        try
+        {
+            Directory.CreateDirectory(output + "frames");
+            var camera = PreviewObject(scene, "Side growth preview camera").AddComponent<Camera>();
+            camera.enabled = false; camera.scene = scene; camera.orthographic = true;
+            camera.orthographicSize = 1.8f; camera.aspect = width / (float)height;
+            camera.transform.position = new Vector3(0, -.2f, -10);
+            camera.clearFlags = CameraClearFlags.SolidColor; camera.backgroundColor = new Color(.025f, .09f, .12f, 1);
+            camera.allowHDR = camera.allowMSAA = false; camera.targetTexture = target;
+            var five = Create(scene, art, 4); var seven = Create(scene, art, 6);
+            five.transform.position = Vector3.left * 1.85f;
+            seven.transform.position = Vector3.right * 1.85f;
+            Label(scene, new Vector3(-1.85f, 1.15f, -.1f), .075f).text = "FIFTH / FAR LEFT";
+            Label(scene, new Vector3(1.85f, 1.15f, -.1f), .075f).text = "SEVENTH / FAR RIGHT";
+            var stage = Label(scene, new Vector3(0, -1.65f, -.1f), .075f);
+            for (int frame = 0; frame < frames; frame++)
+            {
+                float age = frame / (float)fps;
+                float[] fifthBirth = OldBirths(); fifthBirth[4] = 10;
+                float[] seventhBirth = OldBirths(); seventhBirth[6] = 10;
+                five.ConfigureGrowthPreview(art, 5, 10 + age, fifthBirth);
+                seven.ConfigureGrowthPreview(art, 7, 10 + age, seventhBirth);
+                stage.text = age.ToString("F1") + " s / " + Mathf.RoundToInt(five.GetLimbGrowth(4) * 100) + "% LENGTH";
+                camera.Render(); RenderTexture.active = target;
+                pixels.ReadPixels(new Rect(0, 0, width, height), 0, 0); pixels.Apply();
+                File.WriteAllBytes(output + "frames/frame-" + frame.ToString("D4") + ".png", pixels.EncodeToPNG());
+                if (frame == 0) File.WriteAllBytes(output + "newborn.png", pixels.EncodeToPNG());
+                if (frame == 90) File.WriteAllBytes(output + "fully-grown.png", pixels.EncodeToPNG());
+            }
         }
         finally
         {

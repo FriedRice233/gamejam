@@ -1,4 +1,4 @@
-Tentacle whip integration checks - 2026-10-01T04:11:54.6628923Z
+Tentacle whip integration checks - 2026-10-01T06:52:19.5805095Z
 PASS Anticipation does not damage the target
 PASS Starting the whip cancels camouflage
 PASS No damage or mouth before contact

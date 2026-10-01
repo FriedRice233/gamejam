@@ -6,6 +6,25 @@ public class RegrowthEnemy : MonoBehaviour
     public int kind, sizeTier, health, maxHealth;
     public string state="游弋";
     public float slowedUntil;
+    public float paralyzedUntil;
+    public bool IsCrustacean { get { return kind==1||kind==5; } }
+    public bool IsParalyzed { get { return Time.time<paralyzedUntil; } }
+    Vector2 paralysisFacing=Vector2.right;
+    RegrowthSkillEffect paralysisVisual;
+    public void Paralyze(float seconds)
+    {
+        if(dead)return;
+        if(!IsParalyzed)paralysisFacing=enemyVisual!=null?(enemyVisual.FacingLeft?Vector2.left:Vector2.right):heading.sqrMagnitude>.01f?heading.normalized:Vector2.right;
+        paralyzedUntil=Time.time+seconds;
+        if(paralysisVisual!=null)paralysisVisual.Stop();
+        paralysisVisual=RegrowthSkillEffect.Spawn(game,RegrowthSkillEffectKind.Paralysis,transform.position,
+            Mathf.Clamp(BodyCollider.bounds.extents.magnitude,.65f,1.9f),seconds,paralysisFacing,transform,IsCrustacean);
+    }
+    public bool PlayerIsBehind(Vector2 playerPosition)
+    {
+        Vector2 toPlayer=playerPosition-(Vector2)transform.position;
+        return toPlayer.sqrMagnitude>.01f&&Vector2.Dot(toPlayer.normalized,paralysisFacing)<-.35f;
+    }
     public RegrowthEnemy schoolLeader;
     public int schoolIndex;
     [SerializeField] int bossAttack;
@@ -14,12 +33,37 @@ public class RegrowthEnemy : MonoBehaviour
     [SerializeField] Collider2D bodyCollider;
     public Collider2D BodyCollider { get { return bodyCollider; } }
     public RegrowthEnemyVisual EnemyVisual { get { return enemyVisual; } }
+    public RegrowthPrismShark PrismShark { get { return prismShark; } }
+    [SerializeField] RegrowthPrismShark prismShark;
     public Vector2 CommittedDirection { get { return committedDirection; } }
     public Vector2 AttackCenter { get { return attackCenter; } }
     public float StateTimeRemaining { get { return Mathf.Max(0,stateUntil-Time.time); } }
     public bool IsHostile { get { return kind>=4; } }
     public bool IsDefeated { get { return dead; } }
-    bool CanTargetPlayer { get { return IsHostile&&game.actor.position.y<game.deepBoundaryY; } }
+    bool CanTargetPlayer { get { return IsHostile&&game!=null&&game.actor!=null&&game.actor.position.y<game.deepBoundaryY; } }
+    public float DetectionRange { get { return kind==RegrowthPrismShark.Kind&&game!=null&&game.tuning!=null?game.tuning.prismCastRange+2:12; } }
+    public bool PlayerInDetectionRange
+    {
+        get { return gameObject.activeInHierarchy&&!dead&&health>0&&CanTargetPlayer&&((Vector2)game.actor.position-(Vector2)transform.position).sqrMagnitude<DetectionRange*DetectionRange; }
+    }
+    public bool DetectsPlayer { get { return PlayerInDetectionRange&&!game.HiddenFrom(transform.position); } }
+    // Concealment does not end an established fight. Leaving the actual
+    // detection radius (or returning to shallow water) always hides the bar.
+    [SerializeField] bool combatEngaged;
+    public bool CombatHealthBarVisible { get { return game!=null&&game.Phase==RegrowthPhase.Playing&&PlayerInDetectionRange&&(DetectsPlayer||combatEngaged); } }
+    public Vector3 HealthBarWorldAnchor
+    {
+        get
+        {
+            Bounds bounds=visual!=null?visual.bounds:bodyCollider!=null?bodyCollider.bounds:new Bounds(transform.position,Vector3.one);
+            return new Vector3(bounds.center.x,bounds.max.y+.35f,transform.position.z);
+        }
+    }
+    void RefreshCombatPresence()
+    {
+        if(!PlayerInDetectionRange)combatEngaged=false;
+        else if(DetectsPlayer)combatEngaged=true;
+    }
     [SerializeField] Vector2 heading, committedDirection;
     [SerializeField] Vector2 swimVelocity;
     [SerializeField] RegrowthSwimFrames frames;
@@ -32,7 +76,7 @@ public class RegrowthEnemy : MonoBehaviour
     public void Initialize(RegrowthGame owner,int type,Sprite sprite)
     {
         game=owner;kind=type;sizeTier=kind<4?4:9;
-        health=maxHealth=kind<4?game.tuning.normalHealth:kind==6?game.tuning.bossHealth:game.tuning.eliteHealth;
+        health=maxHealth=kind<4?game.tuning.normalHealth:kind==6?game.tuning.bossHealth:kind==RegrowthPrismShark.Kind?game.tuning.prismEliteHealth:game.tuning.eliteHealth;
         RegrowthEnemyArt art=owner.enemyArt!=null&&type<owner.enemyArt.Length?owner.enemyArt[type]:null;
         bool hasArt=art!=null&&art.IsComplete;
         if(hasArt)sprite=art.poses[0];
@@ -63,6 +107,7 @@ public class RegrowthEnemy : MonoBehaviour
         visual.color=Color.white;
         if(hasArt){enemyVisual=gameObject.AddComponent<RegrowthEnemyVisual>();enemyVisual.Initialize(this,art,visual);}
         heading=Random.insideUnitCircle.normalized;nextAttack=Time.time+2;
+        if(kind==RegrowthPrismShark.Kind){prismShark=gameObject.AddComponent<RegrowthPrismShark>();prismShark.Initialize(this);}
         if(kind==1&&game.fishPixelMaterial==null)
         {
             crabMaterial=new Material(Shader.Find("Sprites/Default"));float unit=1/transform.localScale.x;
@@ -77,10 +122,14 @@ public class RegrowthEnemy : MonoBehaviour
             }
         }
     }
-    void OnDestroy(){if(crabMaterial!=null)Destroy(crabMaterial);}
+    void OnDestroy(){if(crabMaterial!=null)Destroy(crabMaterial);if(paralysisVisual!=null)paralysisVisual.Stop();}
     void Update()
     {
-        if(game==null||game.actor==null||game.Phase!=RegrowthPhase.Playing||Time.timeScale==0||dead)return;
+        if(game==null||game.actor==null||game.Phase!=RegrowthPhase.Playing||dead)return;
+        RefreshCombatPresence();
+        if(Time.timeScale==0)return;
+        if(IsParalyzed){stateUntil+=Time.deltaTime;nextAttack+=Time.deltaTime;nextDecision+=Time.deltaTime;return;}
+        if(prismShark!=null){prismShark.Tick(Time.deltaTime);return;}
         Vector2 before=transform.position;
         Vector2 delta=(Vector2)game.actor.position-(Vector2)transform.position;
         float distance=delta.magnitude;
@@ -121,7 +170,7 @@ public class RegrowthEnemy : MonoBehaviour
         else if(state=="撞墙眩晕"||state=="恢复") {if(Time.time>=stateUntil)state="游弋";}
         else
         {
-            bool detected=CanTargetPlayer&&distance<12&&!game.HiddenFrom(transform.position);
+            bool detected=DetectsPlayer;
             if(detected)
             {
                 heading=delta.normalized;
@@ -168,7 +217,7 @@ public class RegrowthEnemy : MonoBehaviour
         if(kind==1||kind==5)return Crawl(step.x);
         float radius=kind==6?1.3f:kind>=4?.7f:.35f;
         RaycastHit2D hit;
-        var capsule=kind==6?bodyCollider as CapsuleCollider2D:null;
+        var capsule=kind==6||kind==RegrowthPrismShark.Kind?bodyCollider as CapsuleCollider2D:null;
         if(capsule!=null)
         {
             // Cover the whale's long torso and its offset in either facing.
@@ -209,10 +258,13 @@ public class RegrowthEnemy : MonoBehaviour
         return true;
     }
     public void Push(Vector2 step){Move(step);}
+    public bool TryMove(Vector2 step){return Move(step);}
     public void Hit(int damage,Vector2 push,bool slow,bool showRing=true)
     {
-        if(dead)return;health-=damage;Push(push);if(slow)slowedUntil=Time.time+2;
-        if(showRing)game.Flash(transform.position,new Color(1,.6f,.4f),.6f,.18f);
+        if(dead)return;
+        if(damage>0&&PlayerInDetectionRange)combatEngaged=true;
+        health-=damage;Push(push);if(slow)slowedUntil=Time.time+2;
+        if(showRing)RegrowthSkillEffect.Spawn(game,RegrowthSkillEffectKind.Impact,transform.position,.6f,.18f);
         if(health<=0)Defeat(false);
     }
     public void Defeat(bool eaten){if(dead)return;dead=true;game.EnemyDefeated(this,eaten);Destroy(gameObject);}
@@ -231,7 +283,7 @@ public class RegrowthEnemy : MonoBehaviour
 public class RegrowthBubble : MonoBehaviour
 {
     RegrowthGame game;Vector2 direction;float expires;CircleCollider2D bodyCollider;
-    public void Initialize(RegrowthGame owner,Vector2 move){game=owner;direction=move;expires=Time.time+5;gameObject.AddComponent<RegrowthEffect>().Initialize(new Color(.3f,.9f,1),.38f,5);bodyCollider=gameObject.AddComponent<CircleCollider2D>();bodyCollider.radius=.38f;bodyCollider.isTrigger=true;}
+    public void Initialize(RegrowthGame owner,Vector2 move){game=owner;direction=move;expires=Time.time+5;var fx=RegrowthSkillEffect.Spawn(game,RegrowthSkillEffectKind.WaveBubble,transform.position,.38f,5,move,transform);fx.transform.SetParent(transform,true);bodyCollider=gameObject.AddComponent<CircleCollider2D>();bodyCollider.radius=.38f;bodyCollider.isTrigger=true;}
     void Update()
     {
         if(Time.timeScale==0||game==null||game.Phase!=RegrowthPhase.Playing)return;

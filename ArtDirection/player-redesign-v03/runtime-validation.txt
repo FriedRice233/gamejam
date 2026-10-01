@@ -1,4 +1,4 @@
-Player runtime validation - 2026-10-01T04:13:16.8522410Z
+Player runtime validation - 2026-10-01T04:28:50.2503328Z
 PASS: Fresh player shows exactly four tentacles
 PASS: Manual detach remains disabled under damage-only severing rules
 PASS: Nutrition begins only the new slot at quarter size

@@ -1,0 +1,54 @@
+Installed combat audio playback / 2026-10-01T06:52:18.5749606Z
+Real accepted cast entry points; isolated sources; user listener controls retained; no live music ducking.
+PASS Actual accepted skill respects current playback controls: 触腕横扫
+PASS Installed source and clip mapped: 触腕横扫
+  触腕横扫; blocks=371; source peak=0.346196; RMS=0.068254; listener peak=0.420657
+PASS Installed recording has measured source output: 触腕横扫
+PASS Recording reaches listener with sampled headroom: 触腕横扫
+PASS One-shot finishes without looping: 触腕横扫
+PASS Actual accepted skill respects current playback controls: 喷射推进
+PASS Installed source and clip mapped: 喷射推进
+  喷射推进; blocks=26; source peak=0.288497; RMS=0.082989; listener peak=0.302429
+PASS Installed recording has measured source output: 喷射推进
+PASS Recording reaches listener with sampled headroom: 喷射推进
+FAIL One-shot finishes without looping: 喷射推进
+PASS Actual accepted skill respects current playback controls: 墨雾
+PASS Installed source and clip mapped: 墨雾
+  墨雾; blocks=379; source peak=0.346196; RMS=0.074957; listener peak=0.419905
+PASS Installed recording has measured source output: 墨雾
+PASS Recording reaches listener with sampled headroom: 墨雾
+PASS One-shot finishes without looping: 墨雾
+PASS Actual accepted skill respects current playback controls: 伪装
+PASS Installed source and clip mapped: 伪装
+  伪装; blocks=353; source peak=0.346196; RMS=0.071812; listener peak=0.498431
+PASS Installed recording has measured source output: 伪装
+PASS Recording reaches listener with sampled headroom: 伪装
+PASS One-shot finishes without looping: 伪装
+PASS Actual accepted skill respects current playback controls: 麻痹唾液
+PASS Installed source and clip mapped: 麻痹唾液
+  麻痹唾液; blocks=149; source peak=0.346196; RMS=0.060676; listener peak=0.420010
+PASS Installed recording has measured source output: 麻痹唾液
+PASS Recording reaches listener with sampled headroom: 麻痹唾液
+PASS One-shot finishes without looping: 麻痹唾液
+PASS Actual accepted skill respects current playback controls: 水流屏障
+PASS Installed source and clip mapped: 水流屏障
+  水流屏障; blocks=498; source peak=0.346196; RMS=0.068843; listener peak=0.373512
+PASS Installed recording has measured source output: 水流屏障
+PASS Recording reaches listener with sampled headroom: 水流屏障
+PASS One-shot finishes without looping: 水流屏障
+PASS Actual empty SPACE respects playback controls with no eating
+PASS Installed source and clip mapped: SPACE / tentacle swing
+  SPACE / tentacle swing; blocks=179; source peak=0.336579; RMS=0.055148; listener peak=0.588046
+PASS Installed recording has measured source output: SPACE / tentacle swing
+PASS Recording reaches listener with sampled headroom: SPACE / tentacle swing
+PASS One-shot finishes without looping: SPACE / tentacle swing
+PASS Actual confirmed swallowed fish respects eating playback controls
+PASS Installed source and clip mapped: Confirmed fish eating
+  Confirmed fish eating; blocks=177; source peak=0.238077; RMS=0.041837; listener peak=0.359782
+PASS Installed recording has measured source output: Confirmed fish eating
+PASS Recording reaches listener with sampled headroom: Confirmed fish eating
+PASS One-shot finishes without looping: Confirmed fish eating
+PASS Playback sampling preserves live gameplay, skill assignment and counters
+PASS Playback sampling preserves user listener controls
+42 checks; 1 failures; 0 suppressed measurements
+RESULT: FAIL

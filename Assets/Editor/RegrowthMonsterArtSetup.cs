@@ -57,7 +57,7 @@ public static class RegrowthMonsterArtSetup
         for(int i=0;i<SceneManager.sceneCount;i++)
             Require(!SceneManager.GetSceneAt(i).isDirty,"Save pending scene edits before installing monster artwork.");
         RegrowthGame game = Game();
-        Require(game.fishSprites!=null && game.fishSprites.Length==7,"Expected seven existing monster slots.");
+        Require(game.fishSprites!=null && game.fishSprites.Length>=7,"Expected at least seven existing monster slots.");
         // Check every source before changing any assets or scene bindings.
         foreach(Species s in SpeciesList) Require(File.Exists(Source+s.name+".png"),"Missing generated source: "+s.name);
         Directory.CreateDirectory(Output+"before");
@@ -90,7 +90,8 @@ public static class RegrowthMonsterArtSetup
             AssetDatabase.CreateAsset(material,Data+"NativePixels.mat");
         }
         var report=new StringBuilder("Approved monster artwork installation - "+DateTime.UtcNow.ToString("o")+"\n");
-        var artSlots=new RegrowthEnemyArt[7];
+        var artSlots=new RegrowthEnemyArt[Mathf.Max(7,game.enemyArt==null?0:game.enemyArt.Length)];
+        if(game.enemyArt!=null)Array.Copy(game.enemyArt,artSlots,game.enemyArt.Length);
         var newFishSprites=(Sprite[])game.fishSprites.Clone();
         foreach(Species s in SpeciesList)
         {
@@ -285,9 +286,9 @@ public static class RegrowthMonsterArtSetup
         var report=new StringBuilder("Monster art validation - "+DateTime.UtcNow.ToString("o")+"\n");
         var failures=new List<string>();
         RegrowthGame game=Game();
-        Check(game.enemyArt!=null&&game.enemyArt.Length==7,"Seven monster hierarchy slots",report,failures);
+        Check(game.enemyArt!=null&&game.enemyArt.Length>=7,"Original seven monster hierarchy slots retained",report,failures);
         Check(Mathf.Abs(game.normalEnemyWorldSize-2.1f)<.001f,"Original ordinary crab shares the common creature tier size",report,failures);
-        Check(game.fishSprites!=null&&game.fishSprites.Length==7&&game.fishSprites.All(s=>s!=null),"All seven base sprites assigned",report,failures);
+        Check(game.fishSprites!=null&&game.fishSprites.Length>=7&&game.fishSprites.All(s=>s!=null),"All monster base sprites assigned",report,failures);
         foreach(Species species in SpeciesList)
         {
             var art=AssetDatabase.LoadAssetAtPath<RegrowthEnemyArt>(Data+species.name+".asset");

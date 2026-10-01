@@ -1,0 +1,20 @@
+--- before/Assets/Scripts/Regrowth/RegrowthHealthBars.cs
++++ Assets/Scripts/Regrowth/RegrowthHealthBars.cs
+@@ -43,7 +43,6 @@
+         Rect xp=RegrowthHealthBarSkin.Draw(new Rect(18,100,318.5f*.75f,100.1f*.75f),healthBars.experienceFrame,healthBars.experienceFill,healthBars.experienceWell,ExperienceBarRatio);
+         BarLabel(hp,"生命  "+game.Health+" / "+game.MaxHealth,barValue);
+         BarLabel(new Rect(xp.x,xp.center.y-12,xp.width,24),GrowthComplete?"生长经验  MAX":"经验  "+game.Experience+" / 20",experienceValue);
+-        BarLabel(new Rect(28,181,306,22),"触手  "+game.LivingCount+" / "+game.UnlockedCount+"   ·   "+(GrowthComplete?"完全生长":"升级生命 +9"),enemyCaption);
+     }
+     public RegrowthEnemy ActiveBoss()
+     {
+--- before/Assets/Scripts/Regrowth/RegrowthUI.cs
++++ Assets/Scripts/Regrowth/RegrowthUI.cs
+@@ -39,7 +39,6 @@
+         Fill(new Rect(946,22,310,100),navy);
+         Label(964,30,280,25,game.actor.position.y<game.deepBoundaryY?"深水区  /  THE ABYSS":"浅水区  /  SUNLIT REEF");
+         Label(964,61,280,48,"分数  "+game.Score+"   ·   ESC 暂停\n精英击败  "+game.ElitesDefeated+" / "+game.EliteTotal,small);
+-        Label(30,207,440,65,"WASD 游动  ·  空格 触手鞭打\n"+game.explorationHint,small);
+         SkillHUD();
+         if(Button(new Rect(993,136,255,48),"TAB   触手 / 技能"))game.ToggleMenu();
+         if(Time.unscaledTime<game.noticeUntil){Fill(new Rect(340,548,600,56),navy);Label(358,557,564,46,game.notice,small);}

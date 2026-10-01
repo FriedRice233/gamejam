@@ -1,0 +1,57 @@
+Health bar artwork and encounter visibility / 2026-10-01T06:42:09.2503647Z
+PASS All six supplied-frame/fill textures load from Resources
+PASS Pixel import/transparency preserved: health-frame
+PASS Pixel import/transparency preserved: experience-frame
+PASS Pixel import/transparency preserved: enemy-frame
+PASS Pixel import/transparency preserved: health-fill
+PASS Pixel import/transparency preserved: experience-fill
+PASS Pixel import/transparency preserved: enemy-fill
+PASS Frames retain the original pixel sizes after splitting transparent padding
+PASS Opening shows full health and empty experience
+PASS Actual player damage updates health fill to 50 percent
+PASS Healing and nutrition update separate health and XP fills
+PASS Growth resets XP and scales health against the new maximum
+PASS Eight intact limbs show a full MAX experience bar
+PASS Lost limb at maximum level resumes the actual nutrition XP meter
+PASS Zero, half, full and invalid fill values clip safely
+PASS Outside detection range hides kind 4
+PASS Detection boundary matches AI strict radius for kind 4
+PASS Entering the actual AI detection range displays kind 4
+PASS Concealment during an established encounter preserves kind 4
+PASS A concealed player does not start a new encounter with kind 4
+PASS Returning to shallow water hides kind 4
+PASS Finished gameplay hides kind 4
+PASS Zero-health monster has no bar for kind 4
+PASS Outside detection range hides kind 5
+PASS Detection boundary matches AI strict radius for kind 5
+PASS Entering the actual AI detection range displays kind 5
+PASS Concealment during an established encounter preserves kind 5
+PASS A concealed player does not start a new encounter with kind 5
+PASS Returning to shallow water hides kind 5
+PASS Finished gameplay hides kind 5
+PASS Zero-health monster has no bar for kind 5
+PASS Outside detection range hides kind 7
+PASS Detection boundary matches AI strict radius for kind 7
+PASS Entering the actual AI detection range displays kind 7
+PASS Concealment during an established encounter preserves kind 7
+PASS A concealed player does not start a new encounter with kind 7
+PASS Returning to shallow water hides kind 7
+PASS Finished gameplay hides kind 7
+PASS Zero-health monster has no bar for kind 7
+PASS Outside detection range hides kind 6
+PASS Detection boundary matches AI strict radius for kind 6
+PASS Entering the actual AI detection range displays kind 6
+PASS Concealment during an established encounter preserves kind 6
+PASS A concealed player does not start a new encounter with kind 6
+PASS Returning to shallow water hides kind 6
+PASS Finished gameplay hides kind 6
+PASS Zero-health monster has no bar for kind 6
+PASS An engaged boss is selected for the fixed screen HUD
+PASS Boss never gets a duplicate floating elite bar
+PASS Boss HUD disappears immediately outside detection range
+PASS Elite frame follows the actual monster above its body
+PASS Offscreen/out-of-range elites do not leave orphan bars
+PASS Passive prey do not acquire elite bars
+PASS Boss frame occupies the upper center of the battle UI
+PASS Live progress and position preserved by isolated validation
+RESULT 55 checks / 0 failures
