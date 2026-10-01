@@ -53,9 +53,11 @@ Material:
     - _SeparateWater: 0
     - _UseDetailArtwork: 1
     - _Vignette: 0.22
+    - _OpeningWaterX: 0.718
     m_Colors:
     - _Color: {r: 1, g: 1, b: 1, a: 1}
     - _EnvironmentTint: {r: 0.6, g: 0.69, b: 0.82, a: 1}
+    - _OpeningRect: {r: 0.6615, g: 0.5143, b: 0.7, a: 0.5707}
     - _Flip: {r: 1, g: 1, b: 1, a: 1}
     - _RendererColor: {r: 1, g: 1, b: 1, a: 1}
   m_BuildTextureStacks: []

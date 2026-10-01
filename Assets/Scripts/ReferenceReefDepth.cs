@@ -16,6 +16,8 @@ public sealed class ReferenceReefDepth : MonoBehaviour
     }
 
     public ReferenceReefWorld world;
+    [Tooltip("Show the same panorama and water colors during play as in the M map.")]
+    public bool useMapBackgroundInPlay = true;
     public Layer[] layers = new Layer[0];
     public Renderer[] depthRenderers = new Renderer[0];
     public Renderer terrainArtwork;
@@ -36,7 +38,7 @@ public sealed class ReferenceReefDepth : MonoBehaviour
                 layer.root.position = layer.origin + offset * (1f - layer.scrollSpeed);
 
         // The map stays legible and shows the exact navigable layout.
-        bool visible = isActiveAndEnabled && !world.overview;
+        bool visible = isActiveAndEnabled && !world.overview && !useMapBackgroundInPlay;
         if (properties == null) properties = new MaterialPropertyBlock();
         if (terrainArtwork != null)
         {

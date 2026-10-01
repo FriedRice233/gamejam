@@ -66,6 +66,8 @@ public static class RegrowthRemoveWalls
         mask.SetPixels32(pixels);mask.Apply();AssetDatabase.CreateAsset(mask,Folder+"RemovedWallsMask.asset");
         var material=new Material(depth.terrainArtwork.sharedMaterial);material.name="Level reef with central openings";
         material.SetTexture("_RemovalMask",mask);AssetDatabase.CreateAsset(material,Folder+"OpenedReef.mat");
+        material.SetVector("_OpeningRect",new Vector4(0.6615f,0.5143f,0.7f,0.5707f));
+        material.SetFloat("_OpeningWaterX",0.718f);
         depth.terrainArtwork.sharedMaterial=material;
         foreach(var wall in removed)UnityEngine.Object.DestroyImmediate(wall.gameObject);
         Physics2D.SyncTransforms();
