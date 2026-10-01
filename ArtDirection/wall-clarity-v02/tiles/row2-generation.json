@@ -1,0 +1,53 @@
+{
+  "tool": "built-in image_gen__imagegen",
+  "useCase": "precise-object-edit",
+  "method": "Native detail restoration on exact row 2 crop; generated images copied verbatim",
+  "prompt": "Use case: precise-object-edit. Asset type: game wall texture SUPER-RESOLUTION. Input image is the exact cropped edit target from the approved underwater wall map. Restore EXACT crop with SAME aspect ratio and EXACT full-frame framing, highest native resolution, at least 1600 pixels wide. Preserve all rock boundaries, yellow-green ledges, white chamber openings, arches, columns, seaweed, coral at EXACT relative coordinates. Sharp small deep-blue stone bricks, clean dark mortar seams, fine grain/chips, crisp individual yellow-green ledge rocks, clean green hanging seaweed and red/orange/pink/purple corals. Original small-brick scale and palette, stylized 2D pixel-game illustration. Pure white background including all internal negative space. No margins, no zoom, no new layout, no perspective changes, no shifted silhouettes, no new objects, no characters, no text, no white halos, no blur, no painterly smoothing. True fine-density detail restoration, not enlarged blur.",
+  "tiles": [
+    {
+      "row": 2,
+      "column": 0,
+      "input": "D:/gamejam-main/ArtDirection/wall-clarity-v02/tiles/r2-c0-source.png",
+      "generated": "C:/Users/95476/.codex/generated_images/01a0f68d-c930-7341-8965-c21d1dcb0be0/exec-66c95ce8-f7b5-489c-9056-ac3b7bb5ce1f.png",
+      "output": "D:/gamejam-main/ArtDirection/wall-clarity-v02/tiles/r2-c0-hd.png",
+      "sourceWidth": 596,
+      "sourceHeight": 354,
+      "nativeWidth": 1628,
+      "nativeHeight": 966,
+      "widthRatio": 2.731544,
+      "heightRatio": 2.728814,
+      "meetsTwiceSource": true,
+      "inspection": "Main arch openings, platform and ledge silhouettes, columns, hanging seaweed and coral grouping preserve crop framing and relative positions. Fine brick and coral highlights are visibly restored. Pure white openings preserved; no obvious framing shift or margins. Native tool result copied verbatim; no bitmap resizing."
+    },
+    {
+      "row": 2,
+      "column": 1,
+      "input": "D:/gamejam-main/ArtDirection/wall-clarity-v02/tiles/r2-c1-source.png",
+      "generated": "C:/Users/95476/.codex/generated_images/01a0f68d-c930-7341-8965-c21d1dcb0be0/exec-3da19df1-2d77-4c64-9777-4b0c85f00025.png",
+      "output": "D:/gamejam-main/ArtDirection/wall-clarity-v02/tiles/r2-c1-hd.png",
+      "sourceWidth": 637,
+      "sourceHeight": 354,
+      "nativeWidth": 1683,
+      "nativeHeight": 935,
+      "widthRatio": 2.642072,
+      "heightRatio": 2.641243,
+      "meetsTwiceSource": true,
+      "inspection": "Main arch openings, platform and ledge silhouettes, columns, hanging seaweed and coral grouping preserve crop framing and relative positions. Fine brick and coral highlights are visibly restored. Pure white openings preserved; no obvious framing shift or margins. Native tool result copied verbatim; no bitmap resizing."
+    },
+    {
+      "row": 2,
+      "column": 2,
+      "input": "D:/gamejam-main/ArtDirection/wall-clarity-v02/tiles/r2-c2-source.png",
+      "generated": "C:/Users/95476/.codex/generated_images/01a0f68d-c930-7341-8965-c21d1dcb0be0/exec-21462eed-6fcc-46a8-899d-8c03ccd2df78.png",
+      "output": "D:/gamejam-main/ArtDirection/wall-clarity-v02/tiles/r2-c2-hd.png",
+      "sourceWidth": 597,
+      "sourceHeight": 354,
+      "nativeWidth": 1628,
+      "nativeHeight": 966,
+      "widthRatio": 2.726968,
+      "heightRatio": 2.728814,
+      "meetsTwiceSource": true,
+      "inspection": "Main arch openings, platform and ledge silhouettes, columns, hanging seaweed and coral grouping preserve crop framing and relative positions. Fine brick and coral highlights are visibly restored. Pure white openings preserved; no obvious framing shift or margins. Native tool result copied verbatim; no bitmap resizing."
+    }
+  ]
+}

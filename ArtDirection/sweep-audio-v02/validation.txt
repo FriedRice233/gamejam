@@ -1,0 +1,147 @@
+Combat and skill audio / 2026-10-01T06:59:09.5225275Z
+PASS Live audio controller belongs to the player
+PASS Swing, eating, normal skills and jet have independent audio sources
+PASS SPACE uses its own swing recording rather than the retained eating recording
+PASS Skill clip table covers all ten stable library IDs
+PASS Short, useful-rate recording exists: Active 0 / 触腕横扫
+PASS Immediately available preloaded PCM import: Active 0 / 触腕横扫
+PASS PCM contains a valid useful signal with authored headroom: Active 0 / 触腕横扫
+  Assets/Resources/RegrowthAudio/ability-sweep.wav; seconds=0.520; peak=0.73999; RMS=0.17499
+PASS Active skill does not reuse basic swing or eating: 触腕横扫
+PASS Short, useful-rate recording exists: Active 1 / 喷射推进
+PASS Immediately available preloaded PCM import: Active 1 / 喷射推进
+PASS PCM contains a valid useful signal with authored headroom: Active 1 / 喷射推进
+  Assets/Resources/RegrowthAudio/ability-dash.wav; seconds=0.520; peak=0.67999; RMS=0.14500
+PASS Active skill does not reuse basic swing or eating: 喷射推进
+PASS Short, useful-rate recording exists: Active 4 / 墨雾
+PASS Immediately available preloaded PCM import: Active 4 / 墨雾
+PASS PCM contains a valid useful signal with authored headroom: Active 4 / 墨雾
+  Assets/Resources/RegrowthAudio/ability-ink.wav; seconds=0.900; peak=0.67999; RMS=0.14500
+PASS Active skill does not reuse basic swing or eating: 墨雾
+PASS Short, useful-rate recording exists: Active 6 / 伪装
+PASS Immediately available preloaded PCM import: Active 6 / 伪装
+PASS PCM contains a valid useful signal with authored headroom: Active 6 / 伪装
+  Assets/Resources/RegrowthAudio/ability-camouflage.wav; seconds=0.820; peak=0.67999; RMS=0.14500
+PASS Active skill does not reuse basic swing or eating: 伪装
+PASS Short, useful-rate recording exists: Active 8 / 麻痹唾液
+PASS Immediately available preloaded PCM import: Active 8 / 麻痹唾液
+PASS PCM contains a valid useful signal with authored headroom: Active 8 / 麻痹唾液
+  Assets/Resources/RegrowthAudio/ability-saliva.wav; seconds=0.380; peak=0.67999; RMS=0.14500
+PASS Active skill does not reuse basic swing or eating: 麻痹唾液
+PASS Short, useful-rate recording exists: Active 9 / 水流屏障
+PASS Immediately available preloaded PCM import: Active 9 / 水流屏障
+PASS PCM contains a valid useful signal with authored headroom: Active 9 / 水流屏障
+  Assets/Resources/RegrowthAudio/ability-barrier.wav; seconds=0.950; peak=0.67999; RMS=0.14500
+PASS Active skill does not reuse basic swing or eating: 水流屏障
+PASS All six active skills contain distinct PCM waveforms
+PASS Short, useful-rate recording exists: Basic tentacle swing
+PASS Immediately available preloaded PCM import: Basic tentacle swing
+PASS PCM contains a valid useful signal with authored headroom: Basic tentacle swing
+  Assets/Resources/RegrowthAudio/melee-swing.wav; seconds=0.280; peak=0.67999; RMS=0.14500
+PASS Short, useful-rate recording exists: Retained eating recording
+PASS Immediately available preloaded PCM import: Retained eating recording
+PASS PCM contains a valid useful signal: Retained eating recording
+  Assets/Sounds/Chomp.mp3; seconds=0.456; peak=0.36630; RMS=0.07366
+PASS Passive has no cast recording: 更长的触腕
+PASS Passive has no cast recording: 快速游动
+PASS Passive has no cast recording: 具黏性的触腕
+PASS Passive has no cast recording: 营养吸附
+PASS Independent 2D one-shot respects player audio controls: Tentacle swing sound
+PASS Independent 2D one-shot respects player audio controls: Active skill sound
+PASS Independent 2D one-shot respects player audio controls: Jet dash sound
+PASS Independent 2D one-shot respects player audio controls: Tentacle impact sound
+PASS An accepted empty SPACE strike immediately requests one swing
+PASS Held SPACE cannot replay audio during anticipation
+PASS A missed SPACE strike retains its swing and never plays eating
+PASS The next ready empty strike gets a new swing
+PASS A real nonlethal melee contact deals damage without an eating sound
+PASS Neither contact nor repeated input duplicates the swing
+PASS Confirmed swallowed fish waits for actual feeding before food audio
+PASS Feeding anticipation remains food-silent; instant=True
+PASS Eating plays once when the confirmed fish reaches the mouth; instant=True
+PASS The swallow finish never repeats its food audio; instant=True
+PASS Confirmed lethal-hit fish waits for actual feeding before food audio
+PASS Feeding anticipation remains food-silent; instant=False
+PASS Eating plays once when the confirmed fish reaches the mouth; instant=False
+PASS The swallow finish never repeats its food audio; instant=False
+PASS A large feeding step crossing both sound cue and finish still plays once
+PASS A confirmed normal swallow outside a melee resolution retains exactly one fallback food sound
+PASS Generic nutrition and reward collection do not request eating audio
+PASS A sweep killing three fish plays its unique cast once, with no feeding or basic swing sound
+PASS Defeating the whale keeps victory behavior and never plays fish eating
+PASS A ready cast with no targets plays its own recording exactly once: 触腕横扫
+PASS Cooldown refusal remains silent: 触腕横扫
+PASS No other skill sound leaks into the cast: 触腕横扫
+PASS Jet legacy counter belongs only to the accepted jet cast: 触腕横扫
+PASS A severed limb is audio-silent: 触腕横扫
+PASS A locked limb is audio-silent: 触腕横扫
+PASS Open skill menu blocks sound: 触腕横扫
+PASS Pending upgrade blocks sound: 触腕横扫
+PASS Death blocks sound: 触腕横扫
+PASS Invalid slots block sound: 触腕横扫
+PASS A ready repeat cast gets its next sound: 触腕横扫
+PASS A ready cast with no targets plays its own recording exactly once: 喷射推进
+PASS Cooldown refusal remains silent: 喷射推进
+PASS No other skill sound leaks into the cast: 喷射推进
+PASS Jet legacy counter belongs only to the accepted jet cast: 喷射推进
+PASS A severed limb is audio-silent: 喷射推进
+PASS A locked limb is audio-silent: 喷射推进
+PASS Open skill menu blocks sound: 喷射推进
+PASS Pending upgrade blocks sound: 喷射推进
+PASS Death blocks sound: 喷射推进
+PASS Invalid slots block sound: 喷射推进
+PASS A ready repeat cast gets its next sound: 喷射推进
+PASS A ready cast with no targets plays its own recording exactly once: 墨雾
+PASS Cooldown refusal remains silent: 墨雾
+PASS No other skill sound leaks into the cast: 墨雾
+PASS Jet legacy counter belongs only to the accepted jet cast: 墨雾
+PASS A severed limb is audio-silent: 墨雾
+PASS A locked limb is audio-silent: 墨雾
+PASS Open skill menu blocks sound: 墨雾
+PASS Pending upgrade blocks sound: 墨雾
+PASS Death blocks sound: 墨雾
+PASS Invalid slots block sound: 墨雾
+PASS A ready repeat cast gets its next sound: 墨雾
+PASS A ready cast with no targets plays its own recording exactly once: 伪装
+PASS Cooldown refusal remains silent: 伪装
+PASS No other skill sound leaks into the cast: 伪装
+PASS Jet legacy counter belongs only to the accepted jet cast: 伪装
+PASS A severed limb is audio-silent: 伪装
+PASS A locked limb is audio-silent: 伪装
+PASS Open skill menu blocks sound: 伪装
+PASS Pending upgrade blocks sound: 伪装
+PASS Death blocks sound: 伪装
+PASS Invalid slots block sound: 伪装
+PASS A ready repeat cast gets its next sound: 伪装
+PASS A ready cast with no targets plays its own recording exactly once: 麻痹唾液
+PASS Cooldown refusal remains silent: 麻痹唾液
+PASS No other skill sound leaks into the cast: 麻痹唾液
+PASS Jet legacy counter belongs only to the accepted jet cast: 麻痹唾液
+PASS A severed limb is audio-silent: 麻痹唾液
+PASS A locked limb is audio-silent: 麻痹唾液
+PASS Open skill menu blocks sound: 麻痹唾液
+PASS Pending upgrade blocks sound: 麻痹唾液
+PASS Death blocks sound: 麻痹唾液
+PASS Invalid slots block sound: 麻痹唾液
+PASS A ready repeat cast gets its next sound: 麻痹唾液
+PASS A ready cast with no targets plays its own recording exactly once: 水流屏障
+PASS Cooldown refusal remains silent: 水流屏障
+PASS No other skill sound leaks into the cast: 水流屏障
+PASS Jet legacy counter belongs only to the accepted jet cast: 水流屏障
+PASS A severed limb is audio-silent: 水流屏障
+PASS A locked limb is audio-silent: 水流屏障
+PASS Open skill menu blocks sound: 水流屏障
+PASS Pending upgrade blocks sound: 水流屏障
+PASS Death blocks sound: 水流屏障
+PASS Invalid slots block sound: 水流屏障
+PASS A ready repeat cast gets its next sound: 水流屏障
+PASS Passive skill presses cannot request cast audio: 更长的触腕
+PASS Passive skill presses cannot request cast audio: 快速游动
+PASS Passive skill presses cannot request cast audio: 具黏性的触腕
+PASS Passive skill presses cannot request cast audio: 营养吸附
+PASS Menu and death also block SPACE swing audio
+PASS Validation preserves live position, health, rewards, loadout and audio counters
+PASS Validation preserves user listener volume and pause
+PASS All isolated combat audio fixtures are cleaned up
+136 checks; 0 failures
+RESULT: PASS

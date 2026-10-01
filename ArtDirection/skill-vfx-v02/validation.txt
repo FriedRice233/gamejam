@@ -1,4 +1,4 @@
-Skill VFX integration - 2026-10-01T06:11:01.6134965Z
+Skill VFX integration - 2026-10-01T08:16:25.1657859Z
 PASS H triggers the real sweep controller
 PASS Water arc preserves forward damage and knockback selection
 PASS Long-arm passive is represented by the real extended radius
@@ -38,21 +38,21 @@ PASS Attacking ends concealment and restores the silhouette
 PASS Fast-swim passive leaves a small wake while moving
 PASS Nutrition shows absorption feedback after the existing reward is granted
 PASS Completing a healing effect never grants another reward
-PASS Remnant ability has rendered feedback: 触腕横扫
-PASS Remnant ability has rendered feedback: 喷射推进
-PASS Remnant ability has rendered feedback: 更长的触腕
-PASS Remnant ability has rendered feedback: 快速游动
-PASS Remnant ability has rendered feedback: 墨雾
-PASS Remnant ability has rendered feedback: 具黏性的触腕
+PASS Remnant ability has rendered feedback: Tentacle Sweep
+PASS Remnant ability has rendered feedback: Jet Propulsion
+PASS Remnant ability has rendered feedback: Longer Tentacles
+PASS Remnant ability has rendered feedback: Swift Swimming
+PASS Remnant ability has rendered feedback: Ink Cloud
+PASS Remnant ability has rendered feedback: Sticky Tentacles
 PASS Slime effect ends after two seconds while its detached arm remains for six
-PASS Remnant ability has rendered feedback: 伪装
-PASS Remnant ability has rendered feedback: 营养吸附
+PASS Remnant ability has rendered feedback: Camouflage
+PASS Remnant ability has rendered feedback: Nutrient Siphon
 PASS Every skill effect is visual only and cannot collide or apply damage
-PASS Elite or boss skill draws water accents: kind 4
+PASS Elite or boss skill draws water accents at its actual release: kind 4
 PASS Enemy effect keeps its actor and hurtbox unchanged: kind 4
-PASS Elite or boss skill draws water accents: kind 5
+PASS Elite or boss skill draws water accents at its actual release: kind 5
 PASS Enemy effect keeps its actor and hurtbox unchanged: kind 5
-PASS Elite or boss skill draws water accents: kind 6
+PASS Elite or boss skill draws water accents at its actual release: kind 6
 PASS Enemy effect keeps its actor and hurtbox unchanged: kind 6
 PASS Boss wave outline matches its existing damage collider radius
 PASS Mature arm stays connected without folded triangles during 4-arm sweep: (1.00, 0.00)

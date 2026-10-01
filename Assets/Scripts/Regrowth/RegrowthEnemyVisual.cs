@@ -16,6 +16,13 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
     [SerializeField] string previousState;
     [SerializeField] int currentPose;
     [SerializeField] RegrowthSkillMesh attackPixels;
+    [SerializeField] RegrowthEnemySkillVfx skillVfx;
+    [SerializeField] Material warningMaterial;
+    [SerializeField] float warningIntensity;
+    MaterialPropertyBlock warningProperties;
+    static readonly int WarningAmount = Shader.PropertyToID("_WarningAmount");
+    public float WarningIntensity { get { return warningIntensity; } }
+    public RegrowthEnemySkillVfx SkillVfx { get { return skillVfx; } }
 
     public RegrowthEnemyArt Art { get { return art; } }
     public int CurrentPose { get { return currentPose; } }
@@ -63,7 +70,18 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
         if (body != null && art != null && art.IsComplete)
         {
             body.color = Color.white;
-            if (body.sharedMaterial != art.material) body.sharedMaterial = art.material;
+            if (enemy != null && enemy.kind >= 4 && warningMaterial == null)
+            {
+                var shader = Resources.Load<Shader>("RegrowthEnemyWarning");
+                if (shader != null)
+                {
+                    warningMaterial = new Material(shader) { name = "Enemy windup pixels", hideFlags = HideFlags.DontSave };
+                    warningMaterial.CopyPropertiesFromMaterial(art.material);
+                }
+            }
+            if (warningMaterial != null) warningMaterial.SetColor("_WarningColor", new Color(1, .12f, .07f, 1));
+            var targetMaterial = warningMaterial != null ? warningMaterial : art.material;
+            if (body.sharedMaterial != targetMaterial) body.sharedMaterial = targetMaterial;
             var oldPixels = GetComponent<FishPixelStyle>();
             if (oldPixels != null && oldPixels.enabled) oldPixels.enabled = false;
             // SpriteRenderer owns its per-renderer texture binding. Clearing its
@@ -76,6 +94,9 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
         }
         if (enemy == null || enemy.kind < 4) return;
         if (attackPixels == null) attackPixels = RegrowthSkillMesh.Create(transform, "Elite attack water accents", 13);
+        if(skillVfx==null)skillVfx=GetComponent<RegrowthEnemySkillVfx>();
+        if(skillVfx==null)skillVfx=gameObject.AddComponent<RegrowthEnemySkillVfx>();
+        skillVfx.Initialize(enemy);
         if (lineMaterial == null)
             lineMaterial = new Material(Shader.Find("Sprites/Default")) { name = "Enemy telegraph lines", hideFlags = HideFlags.DontSave };
         if (telegraphs == null || telegraphs.Length != TelegraphCount) telegraphs = new LineRenderer[TelegraphCount];
@@ -102,9 +123,9 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
 
     bool RigIsReady()
     {
-        if (body == null || body.sharedMaterial != art.material) return false;
+        if (body == null || body.sharedMaterial != (warningMaterial != null ? warningMaterial : art.material)) return false;
         if (enemy.kind < 4) return true;
-        if (attackPixels == null || lineMaterial == null || telegraphs == null || telegraphs.Length != TelegraphCount) return false;
+        if (attackPixels == null || skillVfx == null || lineMaterial == null || telegraphs == null || telegraphs.Length != TelegraphCount) return false;
         foreach (var line in telegraphs) if (line == null || line.sharedMaterial != lineMaterial) return false;
         return true;
     }
@@ -147,12 +168,14 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
         else if (enemy.kind == RegrowthPrismShark.Kind && enemy.PrismShark != null)
             pose = enemy.PrismShark.VisualPose;
         ApplyPose(pose);
+        UpdateWindupTint();
         DrawTelegraph(elapsed);
         DrawAttackWater(elapsed);
     }
 
     void DrawAttackWater(float elapsed)
     {
+        if(skillVfx!=null){if(attackPixels!=null)attackPixels.Clear();skillVfx.Render(elapsed);return;}
         if (attackPixels == null) return;
         attackPixels.Begin();
         float scale = Mathf.Max(.01f, transform.lossyScale.x);
@@ -213,13 +236,56 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
         enemy.BodyCollider.offset = offset;
     }
 
+    void UpdateWindupTint()
+    {
+        float duration = 0, progress = 0;
+        if (enemy.kind >= 4)
+        {
+            if (enemy.state == "蓄力") duration = enemy.kind == 6 ? 1.8f : .9f;
+            else if (enemy.state == "巨蟹预警" || enemy.state == "巨浪预警") duration = 1.2f;
+            else if (enemy.state == "巨口预警") duration = 1.3f;
+            else if (enemy.kind == RegrowthPrismShark.Kind && enemy.PrismShark != null && enemy.PrismShark.Casting)
+            {
+                float age = enemy.PrismShark.Age;
+                if (age < RegrowthPrismShark.Windup)
+                {
+                    duration = RegrowthPrismShark.Windup;
+                    progress = age / duration;
+                }
+                else if (age >= RegrowthPrismShark.Windup + RegrowthPrismShark.BeamTime && age < RegrowthPrismShark.SecondStarts)
+                {
+                    duration = RegrowthPrismShark.BetweenBeams;
+                    progress = (age - RegrowthPrismShark.Windup - RegrowthPrismShark.BeamTime) / duration;
+                }
+            }
+        }
+        if (duration <= 0) { SetWarningIntensity(0); return; }
+        if (enemy.kind != RegrowthPrismShark.Kind) progress = Mathf.Clamp01(1 - enemy.StateTimeRemaining / duration);
+        // Use the AI's windup progress, so pause and paralysis freeze the cue
+        // together with the pending attack. Pulses get stronger and faster.
+        float elapsed = progress * duration;
+        float pulse = .5f + .5f * Mathf.Sin((1.8f * elapsed + 1.5f * elapsed * progress) * Mathf.PI * 2);
+        SetWarningIntensity(.15f + .28f * progress + (.16f + .10f * progress) * pulse);
+    }
+
+    void SetWarningIntensity(float intensity)
+    {
+        warningIntensity = intensity;
+        if (body == null || warningMaterial == null) return;
+        if (warningProperties == null) warningProperties = new MaterialPropertyBlock();
+        // Preserve SpriteRenderer's texture bindings and existing properties.
+        body.GetPropertyBlock(warningProperties);
+        warningProperties.SetFloat(WarningAmount, intensity);
+        body.SetPropertyBlock(warningProperties);
+    }
+
     void DrawTelegraph(float elapsed)
     {
         if (telegraphs == null) return;
         foreach (var line in telegraphs) if (line != null) line.enabled = false;
-        Color orange = new Color(1, .48f, .12f, .72f + .18f * Mathf.Sin(Time.time * 9));
-        if (enemy.state == "蓄力") DrawChargeLane(orange);
-        else if (enemy.state == "巨蟹预警") DrawArc(0, enemy.AttackCenter, 3, 0, 360, orange, .065f);
+        Color orange = enemy.kind==4?new Color(1,.18f,.22f,.72f+.18f*Mathf.Sin(Time.time*9)):
+            new Color(1, .48f, .12f, .72f + .18f * Mathf.Sin(Time.time * 9));
+        if (enemy.state == "巨蟹预警") DrawArc(0, enemy.AttackCenter, 3, 0, 360, orange, .065f);
         else if (enemy.kind == 5 && enemy.state == "恢复" && elapsed < .24f)
             DrawArc(0, enemy.AttackCenter, 3, 0, 360, new Color(1, .35f, .12f, 1 - elapsed / .24f), .11f);
         else if (enemy.state == "巨浪预警")
@@ -239,7 +305,7 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
                 DrawArrow(i + 1, mouth + outward * radius, -outward, .48f, new Color(.44f, .9f, 1, .7f));
             }
         }
-        else if (enemy.state == "撞墙眩晕")
+        else if (enemy.state == "撞墙眩晕" && skillVfx == null)
         {
             Vector2 top = body.bounds.center + Vector3.up * (body.bounds.extents.y + .22f);
             for (int i = 0; i < 3; i++)
@@ -248,35 +314,6 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
                 DrawArrow(i, p, Vector2.up, .13f, new Color(1, .88f, .28f, .9f));
             }
         }
-    }
-
-    void DrawChargeLane(Color color)
-    {
-        Vector2 direction = enemy.CommittedDirection;
-        if (direction.sqrMagnitude < .001f) return;
-        direction.Normalize();
-        float length = enemy.kind == 6 ? 7.7f : 9.6f;
-        var hit = Physics2D.CircleCast(transform.position, enemy.kind == 6 ? 1.3f : .7f, direction, length, enemy.game.terrainLayers);
-        if (hit.collider != null) length = Mathf.Min(length, hit.distance);
-        Vector2 origin = transform.position;
-        Rect world = enemy.game.world;
-        if (direction.x > .001f) length = Mathf.Min(length, (world.xMax - origin.x) / direction.x);
-        else if (direction.x < -.001f) length = Mathf.Min(length, (world.xMin - origin.x) / direction.x);
-        if (direction.y > .001f) length = Mathf.Min(length, (world.yMax - origin.y) / direction.y);
-        else if (direction.y < -.001f) length = Mathf.Min(length, (world.yMin - origin.y) / direction.y);
-        length = Mathf.Max(0, length);
-        Vector2 perpendicular = new Vector2(-direction.y, direction.x);
-        Bounds bounds = enemy.BodyCollider != null ? enemy.BodyCollider.bounds : body.bounds;
-        float halfWidth = Mathf.Abs(perpendicular.x) * bounds.extents.x + Mathf.Abs(perpendicular.y) * bounds.extents.y;
-        float halfLength = Mathf.Abs(direction.x) * bounds.extents.x + Mathf.Abs(direction.y) * bounds.extents.y;
-        Vector2 center = bounds.center;
-        var line = PrepareLine(0, color, .055f, 5);
-        line.SetPosition(0, center - direction * halfLength + perpendicular * halfWidth);
-        line.SetPosition(1, center + direction * (length + halfLength) + perpendicular * halfWidth);
-        line.SetPosition(2, center + direction * (length + halfLength) - perpendicular * halfWidth);
-        line.SetPosition(3, center - direction * halfLength - perpendicular * halfWidth);
-        line.SetPosition(4, center - direction * halfLength + perpendicular * halfWidth);
-        for (int i = 0; i < 3; i++) DrawArrow(i + 1, center + direction * length * ((i + 1) / 4f), direction, .3f, color);
     }
 
     LineRenderer PrepareLine(int index, Color color, float width, int points)
@@ -311,12 +348,20 @@ public sealed class RegrowthEnemyVisual : MonoBehaviour
 
     void OnDisable()
     {
+        ClearAttackVisuals();
+    }
+    public void ClearAttackVisuals()
+    {
+        SetWarningIntensity(0);
         if (telegraphs != null) foreach (var line in telegraphs) if (line != null) line.enabled = false;
         if (attackPixels != null) attackPixels.Clear();
+        if (skillVfx != null) skillVfx.Clear();
     }
+    void LateUpdate(){if(enemy!=null&&(enemy.IsDefeated||enemy.game==null||enemy.game.Phase!=RegrowthPhase.Playing))ClearAttackVisuals();}
 
     void OnDestroy()
     {
         if (lineMaterial != null) Destroy(lineMaterial);
+        if (warningMaterial != null) Destroy(warningMaterial);
     }
 }

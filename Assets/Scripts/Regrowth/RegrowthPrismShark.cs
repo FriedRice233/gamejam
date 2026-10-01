@@ -144,6 +144,7 @@ public sealed class RegrowthPrismShark : MonoBehaviour
     {
         casting = false; age = 0; cooldown = 1.8f;
         if (pixels != null) pixels.Clear();
+        if(enemy!=null&&enemy.EnemyVisual!=null)enemy.EnemyVisual.ClearAttackVisuals();
         if (enemy != null && !enemy.IsDefeated) enemy.state = "游弋";
     }
     void LateUpdate() { if (!CanFight()) Cancel(); }

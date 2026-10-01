@@ -1,0 +1,529 @@
+Bilingual runtime verification / 2026-10-01T07:55:00.6660461Z
+PASS New installations default to English
+PASS Invalid preferences fall back to English
+PASS Complete English entry / skill.0.name
+PASS Complete Chinese entry / skill.0.name
+PASS Matching format placeholders / skill.0.name
+PASS Complete English entry / skill.1.name
+PASS Complete Chinese entry / skill.1.name
+PASS Matching format placeholders / skill.1.name
+PASS Complete English entry / skill.2.name
+PASS Complete Chinese entry / skill.2.name
+PASS Matching format placeholders / skill.2.name
+PASS Complete English entry / skill.3.name
+PASS Complete Chinese entry / skill.3.name
+PASS Matching format placeholders / skill.3.name
+PASS Complete English entry / skill.4.name
+PASS Complete Chinese entry / skill.4.name
+PASS Matching format placeholders / skill.4.name
+PASS Complete English entry / skill.5.name
+PASS Complete Chinese entry / skill.5.name
+PASS Matching format placeholders / skill.5.name
+PASS Complete English entry / skill.6.name
+PASS Complete Chinese entry / skill.6.name
+PASS Matching format placeholders / skill.6.name
+PASS Complete English entry / skill.7.name
+PASS Complete Chinese entry / skill.7.name
+PASS Matching format placeholders / skill.7.name
+PASS Complete English entry / skill.8.name
+PASS Complete Chinese entry / skill.8.name
+PASS Matching format placeholders / skill.8.name
+PASS Complete English entry / skill.9.name
+PASS Complete Chinese entry / skill.9.name
+PASS Matching format placeholders / skill.9.name
+PASS Complete English entry / skill.0.short
+PASS Complete Chinese entry / skill.0.short
+PASS Matching format placeholders / skill.0.short
+PASS Complete English entry / skill.1.short
+PASS Complete Chinese entry / skill.1.short
+PASS Matching format placeholders / skill.1.short
+PASS Complete English entry / skill.2.short
+PASS Complete Chinese entry / skill.2.short
+PASS Matching format placeholders / skill.2.short
+PASS Complete English entry / skill.3.short
+PASS Complete Chinese entry / skill.3.short
+PASS Matching format placeholders / skill.3.short
+PASS Complete English entry / skill.4.short
+PASS Complete Chinese entry / skill.4.short
+PASS Matching format placeholders / skill.4.short
+PASS Complete English entry / skill.5.short
+PASS Complete Chinese entry / skill.5.short
+PASS Matching format placeholders / skill.5.short
+PASS Complete English entry / skill.6.short
+PASS Complete Chinese entry / skill.6.short
+PASS Matching format placeholders / skill.6.short
+PASS Complete English entry / skill.7.short
+PASS Complete Chinese entry / skill.7.short
+PASS Matching format placeholders / skill.7.short
+PASS Complete English entry / skill.8.short
+PASS Complete Chinese entry / skill.8.short
+PASS Matching format placeholders / skill.8.short
+PASS Complete English entry / skill.9.short
+PASS Complete Chinese entry / skill.9.short
+PASS Matching format placeholders / skill.9.short
+PASS Complete English entry / skill.0.effect
+PASS Complete Chinese entry / skill.0.effect
+PASS Matching format placeholders / skill.0.effect
+PASS Complete English entry / skill.1.effect
+PASS Complete Chinese entry / skill.1.effect
+PASS Matching format placeholders / skill.1.effect
+PASS Complete English entry / skill.2.effect
+PASS Complete Chinese entry / skill.2.effect
+PASS Matching format placeholders / skill.2.effect
+PASS Complete English entry / skill.3.effect
+PASS Complete Chinese entry / skill.3.effect
+PASS Matching format placeholders / skill.3.effect
+PASS Complete English entry / skill.4.effect
+PASS Complete Chinese entry / skill.4.effect
+PASS Matching format placeholders / skill.4.effect
+PASS Complete English entry / skill.5.effect
+PASS Complete Chinese entry / skill.5.effect
+PASS Matching format placeholders / skill.5.effect
+PASS Complete English entry / skill.6.effect
+PASS Complete Chinese entry / skill.6.effect
+PASS Matching format placeholders / skill.6.effect
+PASS Complete English entry / skill.7.effect
+PASS Complete Chinese entry / skill.7.effect
+PASS Matching format placeholders / skill.7.effect
+PASS Complete English entry / skill.8.effect
+PASS Complete Chinese entry / skill.8.effect
+PASS Matching format placeholders / skill.8.effect
+PASS Complete English entry / skill.9.effect
+PASS Complete Chinese entry / skill.9.effect
+PASS Matching format placeholders / skill.9.effect
+PASS Complete English entry / skill.0.remnant
+PASS Complete Chinese entry / skill.0.remnant
+PASS Matching format placeholders / skill.0.remnant
+PASS Complete English entry / skill.1.remnant
+PASS Complete Chinese entry / skill.1.remnant
+PASS Matching format placeholders / skill.1.remnant
+PASS Complete English entry / skill.2.remnant
+PASS Complete Chinese entry / skill.2.remnant
+PASS Matching format placeholders / skill.2.remnant
+PASS Complete English entry / skill.3.remnant
+PASS Complete Chinese entry / skill.3.remnant
+PASS Matching format placeholders / skill.3.remnant
+PASS Complete English entry / skill.4.remnant
+PASS Complete Chinese entry / skill.4.remnant
+PASS Matching format placeholders / skill.4.remnant
+PASS Complete English entry / skill.5.remnant
+PASS Complete Chinese entry / skill.5.remnant
+PASS Matching format placeholders / skill.5.remnant
+PASS Complete English entry / skill.6.remnant
+PASS Complete Chinese entry / skill.6.remnant
+PASS Matching format placeholders / skill.6.remnant
+PASS Complete English entry / skill.7.remnant
+PASS Complete Chinese entry / skill.7.remnant
+PASS Matching format placeholders / skill.7.remnant
+PASS Complete English entry / skill.8.remnant
+PASS Complete Chinese entry / skill.8.remnant
+PASS Matching format placeholders / skill.8.remnant
+PASS Complete English entry / skill.9.remnant
+PASS Complete Chinese entry / skill.9.remnant
+PASS Matching format placeholders / skill.9.remnant
+PASS Complete English entry / hud.abyss
+PASS Complete Chinese entry / hud.abyss
+PASS Matching format placeholders / hud.abyss
+PASS Complete English entry / hud.reef
+PASS Complete Chinese entry / hud.reef
+PASS Matching format placeholders / hud.reef
+PASS Complete English entry / hud.progress
+PASS Complete Chinese entry / hud.progress
+PASS Matching format placeholders / hud.progress
+PASS Complete English entry / hud.skills
+PASS Complete Chinese entry / hud.skills
+PASS Matching format placeholders / hud.skills
+PASS Complete English entry / hud.newSkill
+PASS Complete Chinese entry / hud.newSkill
+PASS Matching format placeholders / hud.newSkill
+PASS Complete English entry / hud.active
+PASS Complete Chinese entry / hud.active
+PASS Matching format placeholders / hud.active
+PASS Complete English entry / hud.passive
+PASS Complete Chinese entry / hud.passive
+PASS Matching format placeholders / hud.passive
+PASS Complete English entry / hud.health
+PASS Complete Chinese entry / hud.health
+PASS Matching format placeholders / hud.health
+PASS Complete English entry / hud.xp
+PASS Complete Chinese entry / hud.xp
+PASS Matching format placeholders / hud.xp
+PASS Complete English entry / hud.xpMax
+PASS Complete Chinese entry / hud.xpMax
+PASS Matching format placeholders / hud.xpMax
+PASS Complete English entry / hud.boss
+PASS Complete Chinese entry / hud.boss
+PASS Matching format placeholders / hud.boss
+PASS Complete English entry / status.passiveHeld
+PASS Complete Chinese entry / status.passiveHeld
+PASS Matching format placeholders / status.passiveHeld
+PASS Complete English entry / status.unlockedName
+PASS Complete Chinese entry / status.unlockedName
+PASS Matching format placeholders / status.unlockedName
+PASS Complete English entry / status.regrowing
+PASS Complete Chinese entry / status.regrowing
+PASS Matching format placeholders / status.regrowing
+PASS Complete English entry / status.random
+PASS Complete Chinese entry / status.random
+PASS Matching format placeholders / status.random
+PASS Complete English entry / status.notHeld
+PASS Complete Chinese entry / status.notHeld
+PASS Matching format placeholders / status.notHeld
+PASS Complete English entry / status.locked
+PASS Complete Chinese entry / status.locked
+PASS Matching format placeholders / status.locked
+PASS Complete English entry / status.lost
+PASS Complete Chinese entry / status.lost
+PASS Matching format placeholders / status.lost
+PASS Complete English entry / status.passive
+PASS Complete Chinese entry / status.passive
+PASS Matching format placeholders / status.passive
+PASS Complete English entry / status.passiveActive
+PASS Complete Chinese entry / status.passiveActive
+PASS Matching format placeholders / status.passiveActive
+PASS Complete English entry / status.cooldown
+PASS Complete Chinese entry / status.cooldown
+PASS Matching format placeholders / status.cooldown
+PASS Complete English entry / status.ready
+PASS Complete Chinese entry / status.ready
+PASS Matching format placeholders / status.ready
+PASS Complete English entry / archive.title
+PASS Complete Chinese entry / archive.title
+PASS Matching format placeholders / archive.title
+PASS Complete English entry / archive.subtitle
+PASS Complete Chinese entry / archive.subtitle
+PASS Matching format placeholders / archive.subtitle
+PASS Complete English entry / archive.back
+PASS Complete Chinese entry / archive.back
+PASS Matching format placeholders / archive.back
+PASS Complete English entry / archive.catalog
+PASS Complete Chinese entry / archive.catalog
+PASS Matching format placeholders / archive.catalog
+PASS Complete English entry / archive.arms
+PASS Complete Chinese entry / archive.arms
+PASS Matching format placeholders / archive.arms
+PASS Complete English entry / archive.slot
+PASS Complete Chinese entry / archive.slot
+PASS Matching format placeholders / archive.slot
+PASS Complete English entry / archive.lostEffect
+PASS Complete Chinese entry / archive.lostEffect
+PASS Matching format placeholders / archive.lostEffect
+PASS Complete English entry / archive.lockedEffect
+PASS Complete Chinese entry / archive.lockedEffect
+PASS Matching format placeholders / archive.lockedEffect
+PASS Complete English entry / archive.remnantTitle
+PASS Complete Chinese entry / archive.remnantTitle
+PASS Matching format placeholders / archive.remnantTitle
+PASS Complete English entry / archive.lostRemnant
+PASS Complete Chinese entry / archive.lostRemnant
+PASS Matching format placeholders / archive.lostRemnant
+PASS Complete English entry / archive.lockedRemnant
+PASS Complete Chinese entry / archive.lockedRemnant
+PASS Matching format placeholders / archive.lockedRemnant
+PASS Complete English entry / archive.growth
+PASS Complete Chinese entry / archive.growth
+PASS Matching format placeholders / archive.growth
+PASS Complete English entry / archive.tiers
+PASS Complete Chinese entry / archive.tiers
+PASS Matching format placeholders / archive.tiers
+PASS Complete English entry / archive.nextArm
+PASS Complete Chinese entry / archive.nextArm
+PASS Matching format placeholders / archive.nextArm
+PASS Complete English entry / archive.fullArms
+PASS Complete Chinese entry / archive.fullArms
+PASS Matching format placeholders / archive.fullArms
+PASS Complete English entry / archive.footer
+PASS Complete Chinese entry / archive.footer
+PASS Matching format placeholders / archive.footer
+PASS Complete English entry / catalog.title
+PASS Complete Chinese entry / catalog.title
+PASS Matching format placeholders / catalog.title
+PASS Complete English entry / catalog.subtitle
+PASS Complete Chinese entry / catalog.subtitle
+PASS Matching format placeholders / catalog.subtitle
+PASS Complete English entry / catalog.back
+PASS Complete Chinese entry / catalog.back
+PASS Matching format placeholders / catalog.back
+PASS Complete English entry / catalog.active
+PASS Complete Chinese entry / catalog.active
+PASS Matching format placeholders / catalog.active
+PASS Complete English entry / catalog.passive
+PASS Complete Chinese entry / catalog.passive
+PASS Matching format placeholders / catalog.passive
+PASS Complete English entry / catalog.held
+PASS Complete Chinese entry / catalog.held
+PASS Matching format placeholders / catalog.held
+PASS Complete English entry / catalog.unheld
+PASS Complete Chinese entry / catalog.unheld
+PASS Matching format placeholders / catalog.unheld
+PASS Complete English entry / catalog.footer
+PASS Complete Chinese entry / catalog.footer
+PASS Matching format placeholders / catalog.footer
+PASS Complete English entry / pause.title
+PASS Complete Chinese entry / pause.title
+PASS Matching format placeholders / pause.title
+PASS Complete English entry / pause.resume
+PASS Complete Chinese entry / pause.resume
+PASS Matching format placeholders / pause.resume
+PASS Complete English entry / common.restart
+PASS Complete Chinese entry / common.restart
+PASS Matching format placeholders / common.restart
+PASS Complete English entry / common.language
+PASS Complete Chinese entry / common.language
+PASS Matching format placeholders / common.language
+PASS Complete English entry / upgrade.title
+PASS Complete Chinese entry / upgrade.title
+PASS Matching format placeholders / upgrade.title
+PASS Complete English entry / upgrade.subtitle
+PASS Complete Chinese entry / upgrade.subtitle
+PASS Matching format placeholders / upgrade.subtitle
+PASS Complete English entry / upgrade.0.name
+PASS Complete Chinese entry / upgrade.0.name
+PASS Matching format placeholders / upgrade.0.name
+PASS Complete English entry / upgrade.1.name
+PASS Complete Chinese entry / upgrade.1.name
+PASS Matching format placeholders / upgrade.1.name
+PASS Complete English entry / upgrade.2.name
+PASS Complete Chinese entry / upgrade.2.name
+PASS Matching format placeholders / upgrade.2.name
+PASS Complete English entry / upgrade.0.effect
+PASS Complete Chinese entry / upgrade.0.effect
+PASS Matching format placeholders / upgrade.0.effect
+PASS Complete English entry / upgrade.1.effect
+PASS Complete Chinese entry / upgrade.1.effect
+PASS Matching format placeholders / upgrade.1.effect
+PASS Complete English entry / upgrade.2.effect
+PASS Complete Chinese entry / upgrade.2.effect
+PASS Matching format placeholders / upgrade.2.effect
+PASS Complete English entry / upgrade.choose
+PASS Complete Chinese entry / upgrade.choose
+PASS Matching format placeholders / upgrade.choose
+PASS Complete English entry / end.won
+PASS Complete Chinese entry / end.won
+PASS Matching format placeholders / end.won
+PASS Complete English entry / end.dead
+PASS Complete Chinese entry / end.dead
+PASS Matching format placeholders / end.dead
+PASS Complete English entry / end.wonDescription
+PASS Complete Chinese entry / end.wonDescription
+PASS Matching format placeholders / end.wonDescription
+PASS Complete English entry / end.deadDescription
+PASS Complete Chinese entry / end.deadDescription
+PASS Matching format placeholders / end.deadDescription
+PASS Complete English entry / end.stats
+PASS Complete Chinese entry / end.stats
+PASS Matching format placeholders / end.stats
+PASS Complete English entry / end.restart
+PASS Complete Chinese entry / end.restart
+PASS Matching format placeholders / end.restart
+PASS Complete English entry / notice.start
+PASS Complete Chinese entry / notice.start
+PASS Matching format placeholders / notice.start
+PASS Complete English entry / notice.broken
+PASS Complete Chinese entry / notice.broken
+PASS Matching format placeholders / notice.broken
+PASS Complete English entry / notice.dead
+PASS Complete Chinese entry / notice.dead
+PASS Matching format placeholders / notice.dead
+PASS Complete English entry / notice.regrown
+PASS Complete Chinese entry / notice.regrown
+PASS Matching format placeholders / notice.regrown
+PASS Complete English entry / notice.newSkill
+PASS Complete Chinese entry / notice.newSkill
+PASS Matching format placeholders / notice.newSkill
+PASS Complete English entry / notice.slotUnlocked
+PASS Complete Chinese entry / notice.slotUnlocked
+PASS Matching format placeholders / notice.slotUnlocked
+PASS Complete English entry / notice.brokenArm
+PASS Complete Chinese entry / notice.brokenArm
+PASS Matching format placeholders / notice.brokenArm
+PASS Complete English entry / notice.lockedArm
+PASS Complete Chinese entry / notice.lockedArm
+PASS Matching format placeholders / notice.lockedArm
+PASS Complete English entry / exploration.hint
+PASS Complete Chinese entry / exploration.hint
+PASS Matching format placeholders / exploration.hint
+PASS Complete English entry / enemy.0
+PASS Complete Chinese entry / enemy.0
+PASS Matching format placeholders / enemy.0
+PASS Complete English entry / enemy.1
+PASS Complete Chinese entry / enemy.1
+PASS Matching format placeholders / enemy.1
+PASS Complete English entry / enemy.2
+PASS Complete Chinese entry / enemy.2
+PASS Matching format placeholders / enemy.2
+PASS Complete English entry / enemy.3
+PASS Complete Chinese entry / enemy.3
+PASS Matching format placeholders / enemy.3
+PASS Complete English entry / enemy.4
+PASS Complete Chinese entry / enemy.4
+PASS Matching format placeholders / enemy.4
+PASS Complete English entry / enemy.5
+PASS Complete Chinese entry / enemy.5
+PASS Matching format placeholders / enemy.5
+PASS Complete English entry / enemy.6
+PASS Complete Chinese entry / enemy.6
+PASS Matching format placeholders / enemy.6
+PASS Complete English entry / enemy.7
+PASS Complete Chinese entry / enemy.7
+PASS Matching format placeholders / enemy.7
+PASS Complete English entry / state.roaming
+PASS Complete Chinese entry / state.roaming
+PASS Matching format placeholders / state.roaming
+PASS Complete English entry / state.crabWarning
+PASS Complete Chinese entry / state.crabWarning
+PASS Matching format placeholders / state.crabWarning
+PASS Complete English entry / state.recovery
+PASS Complete Chinese entry / state.recovery
+PASS Matching format placeholders / state.recovery
+PASS Complete English entry / state.waveWarning
+PASS Complete Chinese entry / state.waveWarning
+PASS Matching format placeholders / state.waveWarning
+PASS Complete English entry / state.mawWarning
+PASS Complete Chinese entry / state.mawWarning
+PASS Matching format placeholders / state.mawWarning
+PASS Complete English entry / state.maw
+PASS Complete Chinese entry / state.maw
+PASS Matching format placeholders / state.maw
+PASS Complete English entry / state.charging
+PASS Complete Chinese entry / state.charging
+PASS Matching format placeholders / state.charging
+PASS Complete English entry / state.charge
+PASS Complete Chinese entry / state.charge
+PASS Matching format placeholders / state.charge
+PASS Complete English entry / state.stunned
+PASS Complete Chinese entry / state.stunned
+PASS Matching format placeholders / state.stunned
+PASS Complete English entry / state.prismWindup
+PASS Complete Chinese entry / state.prismWindup
+PASS Matching format placeholders / state.prismWindup
+PASS Complete English entry / state.prismFirst
+PASS Complete Chinese entry / state.prismFirst
+PASS Matching format placeholders / state.prismFirst
+PASS Complete English entry / state.prismWarning
+PASS Complete Chinese entry / state.prismWarning
+PASS Matching format placeholders / state.prismWarning
+PASS Complete English entry / state.prismSecond
+PASS Complete Chinese entry / state.prismSecond
+PASS Matching format placeholders / state.prismSecond
+PASS Complete English entry / state.prismRecovery
+PASS Complete Chinese entry / state.prismRecovery
+PASS Matching format placeholders / state.prismRecovery
+PASS Complete English entry / menu.play
+PASS Complete Chinese entry / menu.play
+PASS Matching format placeholders / menu.play
+PASS Complete English entry / menu.options
+PASS Complete Chinese entry / menu.options
+PASS Matching format placeholders / menu.options
+PASS Complete English entry / menu.quit
+PASS Complete Chinese entry / menu.quit
+PASS Matching format placeholders / menu.quit
+PASS Complete English entry / menu.volume
+PASS Complete Chinese entry / menu.volume
+PASS Matching format placeholders / menu.volume
+PASS Complete English entry / menu.controls
+PASS Complete Chinese entry / menu.controls
+PASS Matching format placeholders / menu.controls
+PASS Complete English entry / menu.back
+PASS Complete Chinese entry / menu.back
+PASS Matching format placeholders / menu.back
+PASS Complete English entry / legacy.timer
+PASS Complete Chinese entry / legacy.timer
+PASS Matching format placeholders / legacy.timer
+PASS Complete English entry / legacy.survived
+PASS Complete Chinese entry / legacy.survived
+PASS Matching format placeholders / legacy.survived
+PASS Complete English entry / legacy.you
+PASS Complete Chinese entry / legacy.you
+PASS Matching format placeholders / legacy.you
+PASS Complete English entry / legacy.controls
+PASS Complete Chinese entry / legacy.controls
+PASS Matching format placeholders / legacy.controls
+PASS Language saved / Chinese
+PASS Saved language reloads / Chinese
+PASS Switch preserves progress, skill IDs, key assignments, cooldowns and pause / Chinese
+PASS Active formatted notice updates its nested skill name / Chinese
+PASS New-skill metadata retains its owned ability ID / Chinese
+PASS Name, description and remnant switch / Chinese/0
+PASS Name, description and remnant switch / Chinese/1
+PASS Name, description and remnant switch / Chinese/2
+PASS Name, description and remnant switch / Chinese/3
+PASS Name, description and remnant switch / Chinese/4
+PASS Name, description and remnant switch / Chinese/5
+PASS Name, description and remnant switch / Chinese/6
+PASS Name, description and remnant switch / Chinese/7
+PASS Name, description and remnant switch / Chinese/8
+PASS Name, description and remnant switch / Chinese/9
+PASS Passive presentation is localized / Chinese/2
+PASS Passive presentation is localized / Chinese/3
+PASS Passive presentation is localized / Chinese/6
+PASS Passive presentation is localized / Chinese/7
+PASS Prism AI state is translated only for display / Chinese
+PASS Font contains the selected language's glyphs / Chinese
+PASS Serialized legacy controls are recognized in either selected language / Chinese
+PASS Archive description and remnant fit their actual bounds / Chinese/0
+PASS Skill name fits its arm card / Chinese/0
+PASS Archive description and remnant fit their actual bounds / Chinese/1
+PASS Skill name fits its arm card / Chinese/1
+PASS Archive description and remnant fit their actual bounds / Chinese/2
+PASS Skill name fits its arm card / Chinese/2
+PASS Archive description and remnant fit their actual bounds / Chinese/3
+PASS Skill name fits its arm card / Chinese/3
+PASS Archive description and remnant fit their actual bounds / Chinese/4
+PASS Skill name fits its arm card / Chinese/4
+PASS Archive description and remnant fit their actual bounds / Chinese/5
+PASS Skill name fits its arm card / Chinese/5
+PASS Archive description and remnant fit their actual bounds / Chinese/6
+PASS Skill name fits its arm card / Chinese/6
+PASS Archive description and remnant fit their actual bounds / Chinese/7
+PASS Skill name fits its arm card / Chinese/7
+PASS Archive description and remnant fit their actual bounds / Chinese/8
+PASS Skill name fits its arm card / Chinese/8
+PASS Archive description and remnant fit their actual bounds / Chinese/9
+PASS Skill name fits its arm card / Chinese/9
+PASS Language saved / English
+PASS Saved language reloads / English
+PASS Switch preserves progress, skill IDs, key assignments, cooldowns and pause / English
+PASS Active formatted notice updates its nested skill name / English
+PASS New-skill metadata retains its owned ability ID / English
+PASS Name, description and remnant switch / English/0
+PASS Name, description and remnant switch / English/1
+PASS Name, description and remnant switch / English/2
+PASS Name, description and remnant switch / English/3
+PASS Name, description and remnant switch / English/4
+PASS Name, description and remnant switch / English/5
+PASS Name, description and remnant switch / English/6
+PASS Name, description and remnant switch / English/7
+PASS Name, description and remnant switch / English/8
+PASS Name, description and remnant switch / English/9
+PASS Passive presentation is localized / English/2
+PASS Passive presentation is localized / English/3
+PASS Passive presentation is localized / English/6
+PASS Passive presentation is localized / English/7
+PASS Prism AI state is translated only for display / English
+PASS Font contains the selected language's glyphs / English
+PASS Serialized legacy controls are recognized in either selected language / English
+PASS Archive description and remnant fit their actual bounds / English/0
+PASS Skill name fits its arm card / English/0
+PASS Archive description and remnant fit their actual bounds / English/1
+PASS Skill name fits its arm card / English/1
+PASS Archive description and remnant fit their actual bounds / English/2
+PASS Skill name fits its arm card / English/2
+PASS Archive description and remnant fit their actual bounds / English/3
+PASS Skill name fits its arm card / English/3
+PASS Archive description and remnant fit their actual bounds / English/4
+PASS Skill name fits its arm card / English/4
+PASS Archive description and remnant fit their actual bounds / English/5
+PASS Skill name fits its arm card / English/5
+PASS Archive description and remnant fit their actual bounds / English/6
+PASS Skill name fits its arm card / English/6
+PASS Archive description and remnant fit their actual bounds / English/7
+PASS Skill name fits its arm card / English/7
+PASS Archive description and remnant fit their actual bounds / English/8
+PASS Skill name fits its arm card / English/8
+PASS Archive description and remnant fit their actual bounds / English/9
+PASS Skill name fits its arm card / English/9
+PASS Damage and random regrowth still work after language changes
+PASS Live gameplay state preserved by verification
+PASS This localization verification cleans up its own temporary actor and game
+Checks: 527; failures: 0

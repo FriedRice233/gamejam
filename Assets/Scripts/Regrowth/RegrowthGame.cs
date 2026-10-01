@@ -36,20 +36,22 @@ public class RegrowthGame : MonoBehaviour
     public Rect deepSpawnArea = new Rect(-29,-38,58,20);
     public float deepBoundaryY=-12;
     public Vector2 chargeElitePosition=new Vector2(-21,-22), slowElitePosition=new Vector2(23,-18), bossPosition=new Vector2(13,-35);
-    public string explorationHint="向海底下潜，探索深水区";
+    public string explorationHint="Dive towards the seafloor and explore the abyss.";
     public bool[] unlocked = new bool[8];
     public bool[] intact = new bool[8];
     public int[] abilities = {0,1,2,3,4,5,6,7};
     public int[] runAbilityPool = new int[RegrowthAbilities.Count];
     public int[] abilityKeys = new int[RegrowthAbilities.Count];
+    [SerializeField] int[] skillAcquiredOrder = new int[8];
+    [SerializeField] int skillAcquisitionCounter;
     public static bool ActiveAbility(int id){return RegrowthAbilities.IsActive(id);}
     public bool SlotAlive(int slot){return slot>=0&&slot<8&&unlocked[slot]&&intact[slot];}
     public int AbilityAt(int slot){return abilities[slot];}
-    public string SlotName(int slot){return slot<0||slot>=8||!unlocked[slot]?"随机词条":SlotAlive(slot)?Names[abilities[slot]]:"待再生";}
+    public string SlotName(int slot){return slot<0||slot>=8||!unlocked[slot]?RegrowthLocalization.Text("status.random"):SlotAlive(slot)?Names[abilities[slot]]:RegrowthLocalization.Text("status.regrowing");}
     public string SlotKey(int slot)
     {
         if(!SlotAlive(slot))return "—";
-        int ability=abilities[slot];if(!ActiveAbility(ability))return "被动";
+        int ability=abilities[slot];if(!ActiveAbility(ability))return RegrowthLocalization.Text("status.passive");
         int key=abilityKeys[ability];return key>=0&&key<KeyNames.Length?KeyNames[key]:"—";
     }
     public int SlotForKey(int key)
@@ -60,9 +62,60 @@ public class RegrowthGame : MonoBehaviour
     }
     public bool InRunPool(int id){return System.Array.IndexOf(runAbilityPool,id)>=0;}
     public static readonly string[] KeyNames={"H","J","K","L"};
+    public int SkillAcquisitionOrder(int slot){return slot>=0&&slot<8?skillAcquiredOrder[slot]:0;}
+    public int[] HeldSkillSlots(bool active)
+    {
+        var slots=new List<int>(4);
+        for(int slot=0;slot<8;slot++)
+            if(SlotAlive(slot)&&ActiveAbility(abilities[slot])==active)slots.Add(slot);
+        slots.Sort((a,b)=>{int order=skillAcquiredOrder[a].CompareTo(skillAcquiredOrder[b]);return order!=0?order:a.CompareTo(b);});
+        return slots.ToArray();
+    }
+    // Restore acquisition order when an older running game reloads these scripts.
+    void OnEnable()
+    {
+        if(skillAcquiredOrder==null||skillAcquiredOrder.Length!=8)skillAcquiredOrder=new int[8];
+        if(cooldownDuration==null||cooldownDuration.Length!=8)cooldownDuration=new float[8];
+        for(int slot=0;slot<8;slot++)skillAcquisitionCounter=Mathf.Max(skillAcquisitionCounter,skillAcquiredOrder[slot]);
+        var missing=new List<int>();for(int slot=0;slot<8;slot++)if(SlotAlive(slot)&&skillAcquiredOrder[slot]==0)missing.Add(slot);
+        missing.Sort((a,b)=>
+        {
+            bool aa=ActiveAbility(abilities[a]),ba=ActiveAbility(abilities[b]);
+            if(aa!=ba)return aa?-1:1;
+            if(aa&&ba&&abilityKeys!=null&&abilityKeys.Length==RegrowthAbilities.Count)
+            {int order=abilityKeys[abilities[a]].CompareTo(abilityKeys[abilities[b]]);if(order!=0)return order;}
+            return a.CompareTo(b);
+        });
+        foreach(int slot in missing)skillAcquiredOrder[slot]=++skillAcquisitionCounter;
+        RebuildSkillKeys();
+    }
+    void RebuildSkillKeys(int pendingSlot=-1)
+    {
+        if(abilityKeys==null||abilityKeys.Length!=RegrowthAbilities.Count)abilityKeys=new int[RegrowthAbilities.Count];
+        for(int id=0;id<abilityKeys.Length;id++)abilityKeys[id]=-1;
+        var slots=new List<int>(HeldSkillSlots(true));
+        if(pendingSlot>=0&&ActiveAbility(abilities[pendingSlot])&&!slots.Contains(pendingSlot))slots.Add(pendingSlot);
+        slots.Sort((a,b)=>skillAcquiredOrder[a].CompareTo(skillAcquiredOrder[b]));
+        for(int key=0;key<slots.Count;key++)abilityKeys[abilities[slots[key]]]=key;
+    }
     // Unity must serialize live slot state and actor references across script
     // reloads; readonly collections silently reset during editor hot reload.
     public float[] readyAt = new float[8];
+    public float[] cooldownDuration = new float[8];
+    public float SkillCooldownFraction(int slot)
+    {
+        if(!SlotAlive(slot)||!ActiveAbility(abilities[slot]))return 0;
+        float duration=cooldownDuration[slot];
+        if(duration<=0)duration=AbilityCooldown(abilities[slot]);
+        return duration>0?Mathf.Clamp01((readyAt[slot]-Time.time)/duration):0;
+    }
+    float AbilityCooldown(int ability)
+    {
+        float value=ability==0?tuning.sweepCooldown:ability==1?tuning.dashCooldown:ability==4?tuning.inkCooldown:
+            ability==6?tuning.camouflageCooldown:ability==RegrowthAbilities.Saliva?tuning.salivaCooldown:
+            ability==RegrowthAbilities.Barrier?tuning.barrierCooldown:0;
+        return value*Mathf.Max(.5f,1-cooldownBonus);
+    }
     public float[] regrewAt = new float[8];
     public List<RegrowthEnemy> enemies = new List<RegrowthEnemy>();
     public List<RegrowthRemnant> remnants = new List<RegrowthRemnant>();
@@ -84,7 +137,21 @@ public class RegrowthGame : MonoBehaviour
     public Vector2 facing = Vector2.right;
     [HideInInspector] public float cutReadyAt;
     public string notice;
+    [SerializeField] string noticeKey;
+    [SerializeField] string[] noticeArguments = new string[0];
     public string newSkillName;
+    public int newSkillAbilityId=-1;
+    public string NewSkillDisplayName { get { return newSkillAbilityId>=0&&newSkillAbilityId<RegrowthAbilities.Count?Names[newSkillAbilityId]:RegrowthLocalization.TranslateKnown(newSkillName); } }
+    public string CurrentNotice
+    {
+        get
+        {
+            if(string.IsNullOrEmpty(noticeKey))return RegrowthLocalization.TranslateKnown(notice);
+            var arguments=new object[noticeArguments.Length];
+            for(int i=0;i<arguments.Length;i++)arguments[i]=RegrowthLocalization.ResolveArgument(noticeArguments[i]);
+            return RegrowthLocalization.Text(noticeKey,arguments);
+        }
+    }
     public float newSkillAt=-10;
     public float noticeUntil;
     public float CamoUntil { get; private set; }
@@ -101,15 +168,16 @@ public class RegrowthGame : MonoBehaviour
     float nextBite, nextHit, dashUntil, nextRespawn;
     Vector2 dashDirection;
     SpriteRenderer body;
-    public static readonly string[] Names = RegrowthAbilities.Names;
-    public static readonly string[] Keys = {"H","J","被动","被动","K","被动","L","被动"};
-    public static readonly string[] Effects = RegrowthAbilities.Effects;
-    public static readonly string[] RemnantEffects = RegrowthAbilities.Remnants;
+    public static string[] Names { get { return RegrowthAbilities.Names; } }
+    public static string[] Keys { get { string passive=RegrowthLocalization.Text("status.passive");return new[]{"H","J",passive,passive,"K",passive,"L",passive}; } }
+    public static string[] Effects { get { return RegrowthAbilities.Effects; } }
+    public static string[] RemnantEffects { get { return RegrowthAbilities.Remnants; } }
 
     void Awake()
     {
         Time.timeScale=1;Phase=RegrowthPhase.Playing;UnlockedCount=4;Health=20;
         playCameraSize=gameCamera.orthographicSize;
+        skillAcquiredOrder=new int[8];skillAcquisitionCounter=0;cooldownDuration=new float[8];
         for(int i=0;i<8;i++){unlocked[i]=intact[i]=false;readyAt[i]=0;regrewAt[i]=-10;}
         InitializeAbilityPool();
         if(playerArt!=null&&playerArt.IsComplete)bodySprite=playerArt.bodyForms[4];
@@ -132,7 +200,7 @@ public class RegrowthGame : MonoBehaviour
         SpawnEnemy(4,chargeElitePosition);SpawnEnemy(5,slowElitePosition);SpawnEnemy(6,bossPosition);
         if(PrismSharkEnabled)SpawnEnemy(RegrowthPrismShark.Kind,prismElitePosition);
         nextRespawn=Time.time+tuning.respawnSeconds;
-        Say("浅水生物不会攻击。捕食成长，TAB 查看技能；鲸鱼位于地图左下角。",8);
+        SayLocalized("notice.start",8);
     }
     void OnDestroy(){Time.timeScale=1;}
     void Update()
@@ -194,23 +262,8 @@ public class RegrowthGame : MonoBehaviour
         abilityKeys=new int[RegrowthAbilities.Count];for(int i=0;i<abilityKeys.Length;i++)abilityKeys[i]=-1;
         for(int i=0;i<abilities.Length;i++)abilities[i]=-1;
         int[] opening={active[0],active[1],passive[0],passive[1]};Shuffle(opening);
-        for(int i=0;i<4;i++){abilities[i]=opening[i];unlocked[i]=intact[i]=true;BindKey(abilities[i]);}
-    }
-    void BindKey(int ability)
-    {
-        if(!ActiveAbility(ability))return;
-        var occupied=new bool[KeyNames.Length];
-        for(int slot=0;slot<8;slot++)
-        {
-            if(!SlotAlive(slot)||abilities[slot]==ability||!ActiveAbility(abilities[slot]))continue;
-            int key=abilityKeys[abilities[slot]];if(key>=0&&key<occupied.Length)occupied[key]=true;
-        }
-        // Preserve a previous binding when free, and keep every surviving
-        // ability on its current key. A replacement can use the freed key.
-        int preferred=abilityKeys[ability];
-        if(preferred>=0&&preferred<occupied.Length&&!occupied[preferred])return;
-        for(int key=0;key<occupied.Length;key++)if(!occupied[key]){abilityKeys[ability]=key;return;}
-        throw new System.InvalidOperationException("No free active skill key.");
+        for(int i=0;i<4;i++){abilities[i]=opening[i];unlocked[i]=intact[i]=true;skillAcquiredOrder[i]=++skillAcquisitionCounter;}
+        RebuildSkillKeys();
     }
     void AssignAbility(int slot)
     {
@@ -225,10 +278,15 @@ public class RegrowthGame : MonoBehaviour
         if(unlocked[slot]&&choices.Count>1)choices.Remove(abilities[slot]);
         if(choices.Count==0)throw new System.InvalidOperationException("No unowned skill available for a new tentacle.");
         abilities[slot]=choices[Random.Range(0,choices.Count)];
-        BindKey(abilities[slot]);
-        readyAt[slot]=0;
+        skillAcquiredOrder[slot]=++skillAcquisitionCounter;
+        RebuildSkillKeys(slot);
+        readyAt[slot]=0;cooldownDuration[slot]=0;
     }
-    public void Say(string text,float seconds=3){notice=text;noticeUntil=Time.unscaledTime+seconds;}
+    public void Say(string text,float seconds=3){noticeKey=null;noticeArguments=new string[0];notice=text;noticeUntil=Time.unscaledTime+seconds;}
+    public void SayLocalized(string key,float seconds=3,params string[] arguments)
+    {
+        noticeKey=key;noticeArguments=arguments;noticeUntil=Time.unscaledTime+seconds;notice=CurrentNotice;
+    }
     public void ToggleMenu()
     {
         if(Phase!=RegrowthPhase.Playing||PendingUpgrades>0)return;
@@ -258,13 +316,14 @@ public class RegrowthGame : MonoBehaviour
         int target=LimbCountForHealth(Health);
         int broken=0;
         while(LivingCount>target){var choices=new List<int>();for(int i=0;i<8;i++)if(SlotAlive(i))choices.Add(i);if(choices.Count==0)break;Break(choices[Random.Range(0,choices.Count)]);broken++;}
-        if(broken>0)Say("受伤随机断裂 "+broken+" 条触手；捕食回血可再生。");
-        if(Health<=0){Phase=RegrowthPhase.Dead;MenuOpen=false;Say("生命归零，本局结束。",100);PauseState();}
+        if(broken>0)SayLocalized("notice.broken",3,broken.ToString());
+        if(Health<=0){Phase=RegrowthPhase.Dead;MenuOpen=false;SayLocalized("notice.dead",100);PauseState();}
         return true;
     }
     void Break(int slot)
     {
         bool longSweep=Has(2),sticky=Has(5);intact[slot]=false;
+        RebuildSkillKeys();readyAt[slot]=0;cooldownDuration[slot]=0;
         int ability=abilities[slot];if(ability==6)CamoUntil=0;
         if(ability==RegrowthAbilities.Barrier&&shieldAbility==ability)ClearShield(false);
         var obj=new GameObject("Remnant - "+Names[ability]);obj.transform.position=actor.position;
@@ -300,8 +359,8 @@ public class RegrowthGame : MonoBehaviour
             var choices=new List<int>();for(int i=0;i<8;i++)if(unlocked[i]&&!intact[i])choices.Add(i);
             if(choices.Count==0)break;int slot=choices[Random.Range(0,choices.Count)];AssignAbility(slot);intact[slot]=true;regrewAt[slot]=Time.time;
             if(remnants.Count>0){var oldest=remnants[0];remnants.RemoveAt(0);if(oldest!=null)Destroy(oldest.gameObject);}
-            Say("新生触手获得："+SlotName(slot)+"。");
-            newSkillName=SlotName(slot);newSkillAt=Time.time;
+            SayLocalized("notice.regrown",3,RegrowthLocalization.AbilityArgument(abilities[slot]));
+            newSkillAbilityId=abilities[slot];newSkillName=SlotName(slot);newSkillAt=Time.time;
         }
     }
     public void Nutrition(int heal,int xp)
@@ -320,10 +379,10 @@ public class RegrowthGame : MonoBehaviour
                 if(LimbCountForHealth(Health)>LivingCount)
                 {
                     AssignAbility(slot);intact[slot]=true;regrewAt[slot]=Time.time;
-                    Say("新技能："+SlotName(slot)+"。生命与上限 +9。",3);
-                    newSkillName=SlotName(slot);newSkillAt=Time.time;
+                    SayLocalized("notice.newSkill",3,RegrowthLocalization.AbilityArgument(abilities[slot]));
+                    newSkillAbilityId=abilities[slot];newSkillName=SlotName(slot);newSkillAt=Time.time;
                 }
-                else Say("新触手槽位已解锁。生命与上限 +9，回血生长时抽取技能。",3);
+                else SayLocalized("notice.slotUnlocked",3);
             }
             else Heal(9);
             if(UnlockedCount==8&&LivingCount==8){Experience=0;break;}
@@ -333,9 +392,9 @@ public class RegrowthGame : MonoBehaviour
     public void ChooseUpgrade(int index)
     {
         if(PendingUpgrades<=0||index<0||index>2)return;
-        if(index==0){damageBonus+=.2f;upgrades.Add("强力横扫 +20%");}
-        if(index==1){speedBonus+=.1f;upgrades.Add("游动效率 +10%");}
-        if(index==2){cooldownBonus+=.1f;upgrades.Add("技能冷却 -10%");}
+        if(index==0){damageBonus+=.2f;upgrades.Add("Sweep damage +20%");}
+        if(index==1){speedBonus+=.1f;upgrades.Add("Swim speed +10%");}
+        if(index==2){cooldownBonus+=.1f;upgrades.Add("Skill cooldown -10%");}
         PendingUpgrades--;PauseState();
     }
     public void Bite()
@@ -370,7 +429,7 @@ public class RegrowthGame : MonoBehaviour
     {
         if(Phase!=RegrowthPhase.Playing||MenuOpen||PendingUpgrades>0)return false;
         if(slot<0||slot>=8)return false;
-        if(!SlotAlive(slot)){Say(unlocked[slot]?"这条触手已断裂，先捕食回血再生。":"尚未解锁这条触手。");return false;}
+        if(!SlotAlive(slot)){SayLocalized(unlocked[slot]?"notice.brokenArm":"notice.lockedArm");return false;}
         if(Time.time<readyAt[slot])return false;
         float cooldown;
         int ability=abilities[slot];
@@ -384,7 +443,8 @@ public class RegrowthGame : MonoBehaviour
         }
         else if(ability==RegrowthAbilities.Barrier){cooldown=tuning.barrierCooldown;GrantShield(.5f,3,true);}
         else return false;
-        readyAt[slot]=Time.time+cooldown*Mathf.Max(.5f,1-cooldownBonus);
+        cooldownDuration[slot]=cooldown*Mathf.Max(.5f,1-cooldownBonus);
+        readyAt[slot]=Time.time+cooldownDuration[slot];
         if(playerAudio!=null)playerAudio.PlayAbility(ability);
         return true;
     }
@@ -463,7 +523,7 @@ public class RegrowthGame : MonoBehaviour
     }
     public RegrowthEnemy SpawnEnemy(int kind,Vector2 position)
     {
-        var go=new GameObject(kind<4?new[]{"尖嘴鱼","螃蟹","海星","海马"}[kind]:kind==4?"冲锋鱼 · 精英":kind==5?"深水巨蟹 · 精英":kind==RegrowthPrismShark.Kind?"棱光猎鲨 · 精英":"鲸鱼 · BOSS");
+        var go=new GameObject(RegrowthLocalization.EnemyName(kind)+(kind==6?" · BOSS":kind>=4?" · ELITE":""));
         go.transform.position=position;go.transform.SetParent(transform);
         var e=go.AddComponent<RegrowthEnemy>();e.Initialize(this,kind,fishSprites[Mathf.Min(kind,fishSprites.Length-1)]);enemies.Add(e);return e;
     }

@@ -1,0 +1,20 @@
+{
+    "scenePath": "Assets/Scenes/Level.unity",
+    "originalHash": "58AF499F09358498164E246D084C71329838BADB3D5D7902C73959F791659F5C",
+    "detailHash": "6863C020F619C553341A8F8A9EEADE78D51F20EA2D3ABF28557B66CA5F3F0216",
+    "sourceWallHash": "F7381419FB4F03D1E51AF897343B4E378719A6A1E1C9CFED2CDDC12EA692DEAE",
+    "materialHash": "F148D2D51E2B9EAAC66BDF007E6A7F6F4CFC5ED289C1B7FEE500C1C4B4D98D69",
+    "colliderHash": "EDAEBDB5BCEF62CE91E35C84B9C7C3479B47C73F419C04737692C8F751643009",
+    "geometryHash": "6544EEA79D1F0AC201633E8D76572675D99D7DEA5EE8900ED339C793418166C7",
+    "worldHash": "E44294806ED846D48FD0759190249A51E395BDCC1DF9CD5D05FD3E6F29A4635E",
+    "colliderCount": 98,
+    "rendererCount": 333,
+    "maskBindings": [
+        "Assets/Regrowth/OpenedReef.mat|_TerrainMask|Assets/Textures/ReferenceReef/Depth/Navigable water mask.asset|59974e128d58f624c8d485a4fc5824eb:2800000",
+        "Assets/Regrowth/OpenedReef.mat|_PassageMask|Assets/Textures/ReferenceReef/Depth/Authored passage exclusion.asset|d56c8b36a7e1e36458a2418452ea95d2:2800000",
+        "Assets/Regrowth/OpenedReef.mat|_RemovalMask|Assets/Regrowth/RemovedWallsMask.asset|c8089d9255fa9074986e95d1c2a76f76:2800000",
+        "Assets/Textures/ReferenceReef/Reference Reef Unlit.mat|_TerrainMask|Assets/Textures/ReferenceReef/Depth/Navigable water mask.asset|59974e128d58f624c8d485a4fc5824eb:2800000",
+        "Assets/Textures/ReferenceReef/Reference Reef Unlit.mat|_PassageMask|Assets/Textures/ReferenceReef/Depth/Authored passage exclusion.asset|d56c8b36a7e1e36458a2418452ea95d2:2800000",
+        "Assets/Textures/ReferenceReef/Reference Reef Unlit.mat|_RemovalMask||null"
+    ]
+}

@@ -1,0 +1,27 @@
+Native skill audio mixer / 2026-10-01T07:41:07.8170724Z
+Assets/Resources/RegrowthSkillMix.mixer
+TargetSnapshot=Snapshot (UnityEngine.AudioMixerSnapshotController); startSnapshot=Snapshot (UnityEngine.AudioMixerSnapshotController)
+Effect: Attenuation
+Effect: Compressor
+bypass=False; parallel wet mix=False
+Threshold = -6 [-60, 0] default=0
+  exposed runtime RegrowthThreshold = -6; present=True
+  stored Snapshot = -6; present=True
+Attack = 10 [10, 200] default=50
+  exposed runtime RegrowthAttack = 10; present=True
+  stored Snapshot = 10; present=True
+Release = 75 [20, 1000] default=50
+  exposed runtime RegrowthRelease = 75; present=True
+  stored Snapshot = 75; present=True
+Make up gain = 0 [0, 30] default=0
+  exposed runtime RegrowthMakeupGain = 0; present=True
+  stored Snapshot = 0; present=True
+Controller members containing Edit/Play:
+  Method EditingTargetSnapshot
+  Field s_GroupEffectDisplaySeperator
+  NestedType <>c__DisplayClass15_0
+  NestedType <>c__DisplayClass16_0
+  NestedType <>c__DisplayClass26_0
+  NestedType <>c__DisplayClass27_0
+  NestedType <>c__DisplayClass64_0
+  NestedType <>c__DisplayClass68_0

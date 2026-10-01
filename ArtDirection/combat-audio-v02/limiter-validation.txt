@@ -1,0 +1,129 @@
+Source audio limiter kernel / 2026-10-01T07:41:07.8246005Z
+PASS Quiet PCM remains exact / 44100 Hz / 1 channels
+PASS Quiet levels and processing counters are correct / 44100/1
+PASS Quiet PCM remains exact / 44100 Hz / 2 channels
+PASS Quiet levels and processing counters are correct / 44100/2
+PASS Quiet PCM remains exact / 44100 Hz / 8 channels
+PASS Quiet levels and processing counters are correct / 44100/8
+PASS Quiet PCM remains exact / 48000 Hz / 1 channels
+PASS Quiet levels and processing counters are correct / 48000/1
+PASS Quiet PCM remains exact / 48000 Hz / 2 channels
+PASS Quiet levels and processing counters are correct / 48000/2
+PASS Quiet PCM remains exact / 48000 Hz / 8 channels
+PASS Quiet levels and processing counters are correct / 48000/8
+PASS Continuous 2.9-amplitude input cannot exceed configured source ceiling
+PASS Stereo image is retained by identical gain on both channels
+PASS Results are identical across different DSP block boundaries
+PASS Single large transient is anticipated and contained
+PASS Gain recovers within 600 ms without a long ducked tail
+PASS Lookahead reduces gain before the loud transient reaches output
+PASS Invalid input samples cannot propagate NaN or Infinity
+PASS Solo kernel model preserves quiet PCM or bounds peaks while retaining at least +4 dB over prior mono playback: sweep
+Solo model / sweep / RMS retention=0.857664; actual RMS=0.185255; gain over prior mono=6.358 dB
+PASS Solo kernel model preserves quiet PCM or bounds peaks while retaining at least +4 dB over prior mono playback: dash
+Solo model / dash / RMS retention=0.977960; actual RMS=0.176033; gain over prior mono=9.132 dB
+PASS Solo kernel model preserves quiet PCM or bounds peaks while retaining at least +4 dB over prior mono playback: ink
+Solo model / ink / RMS retention=0.840895; actual RMS=0.181633; gain over prior mono=7.820 dB
+PASS Solo kernel model preserves quiet PCM or bounds peaks while retaining at least +4 dB over prior mono playback: camouflage
+Solo model / camouflage / RMS retention=0.873491; actual RMS=0.188674; gain over prior mono=8.151 dB
+PASS Solo kernel model preserves quiet PCM or bounds peaks while retaining at least +4 dB over prior mono playback: saliva
+Solo model / saliva / RMS retention=0.818079; actual RMS=0.176705; gain over prior mono=7.581 dB
+PASS Solo kernel model preserves quiet PCM or bounds peaks while retaining at least +4 dB over prior mono playback: barrier
+Solo model / barrier / RMS retention=0.868451; actual RMS=0.187585; gain over prior mono=8.100 dB
+PASS Approved SPACE PCM passes unchanged in kernel model (production SPACE source is unfiltered)
+PASS Shared-cast quartet stays within source ceiling: sweep,dash,ink,camouflage / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,dash,ink,camouflage / pattern 0 / peak 0.856211
+PASS Shared-cast quartet has a silent tail / 1/0
+PASS Shared-cast quartet stays within source ceiling: sweep,dash,ink,camouflage / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,dash,ink,camouflage / pattern 1 / peak 0.892577
+PASS Shared-cast quartet has a silent tail / 1/1
+PASS Shared-cast quartet stays within source ceiling: sweep,dash,ink,saliva / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,dash,ink,saliva / pattern 0 / peak 0.795962
+PASS Shared-cast quartet has a silent tail / 2/0
+PASS Shared-cast quartet stays within source ceiling: sweep,dash,ink,saliva / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,dash,ink,saliva / pattern 1 / peak 0.856285
+PASS Shared-cast quartet has a silent tail / 2/1
+PASS Shared-cast quartet stays within source ceiling: sweep,dash,ink,barrier / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,dash,ink,barrier / pattern 0 / peak 0.892577
+PASS Shared-cast quartet has a silent tail / 3/0
+PASS Shared-cast quartet stays within source ceiling: sweep,dash,ink,barrier / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,dash,ink,barrier / pattern 1 / peak 0.892577
+PASS Shared-cast quartet has a silent tail / 3/1
+PASS Shared-cast quartet stays within source ceiling: sweep,dash,camouflage,saliva / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,dash,camouflage,saliva / pattern 0 / peak 0.827925
+PASS Shared-cast quartet has a silent tail / 4/0
+PASS Shared-cast quartet stays within source ceiling: sweep,dash,camouflage,saliva / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,dash,camouflage,saliva / pattern 1 / peak 0.831279
+PASS Shared-cast quartet has a silent tail / 4/1
+PASS Shared-cast quartet stays within source ceiling: sweep,dash,camouflage,barrier / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,dash,camouflage,barrier / pattern 0 / peak 0.845599
+PASS Shared-cast quartet has a silent tail / 5/0
+PASS Shared-cast quartet stays within source ceiling: sweep,dash,camouflage,barrier / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,dash,camouflage,barrier / pattern 1 / peak 0.885614
+PASS Shared-cast quartet has a silent tail / 5/1
+PASS Shared-cast quartet stays within source ceiling: sweep,dash,saliva,barrier / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,dash,saliva,barrier / pattern 0 / peak 0.815921
+PASS Shared-cast quartet has a silent tail / 6/0
+PASS Shared-cast quartet stays within source ceiling: sweep,dash,saliva,barrier / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,dash,saliva,barrier / pattern 1 / peak 0.854089
+PASS Shared-cast quartet has a silent tail / 6/1
+PASS Shared-cast quartet stays within source ceiling: sweep,ink,camouflage,saliva / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,ink,camouflage,saliva / pattern 0 / peak 0.814558
+PASS Shared-cast quartet has a silent tail / 7/0
+PASS Shared-cast quartet stays within source ceiling: sweep,ink,camouflage,saliva / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,ink,camouflage,saliva / pattern 1 / peak 0.807745
+PASS Shared-cast quartet has a silent tail / 7/1
+PASS Shared-cast quartet stays within source ceiling: sweep,ink,camouflage,barrier / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,ink,camouflage,barrier / pattern 0 / peak 0.892577
+PASS Shared-cast quartet has a silent tail / 8/0
+PASS Shared-cast quartet stays within source ceiling: sweep,ink,camouflage,barrier / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,ink,camouflage,barrier / pattern 1 / peak 0.879843
+PASS Shared-cast quartet has a silent tail / 8/1
+PASS Shared-cast quartet stays within source ceiling: sweep,ink,saliva,barrier / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,ink,saliva,barrier / pattern 0 / peak 0.852666
+PASS Shared-cast quartet has a silent tail / 9/0
+PASS Shared-cast quartet stays within source ceiling: sweep,ink,saliva,barrier / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,ink,saliva,barrier / pattern 1 / peak 0.807745
+PASS Shared-cast quartet has a silent tail / 9/1
+PASS Shared-cast quartet stays within source ceiling: sweep,camouflage,saliva,barrier / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,camouflage,saliva,barrier / pattern 0 / peak 0.807745
+PASS Shared-cast quartet has a silent tail / 10/0
+PASS Shared-cast quartet stays within source ceiling: sweep,camouflage,saliva,barrier / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: sweep,camouflage,saliva,barrier / pattern 1 / peak 0.807745
+PASS Shared-cast quartet has a silent tail / 10/1
+PASS Shared-cast quartet stays within source ceiling: dash,ink,camouflage,saliva / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: dash,ink,camouflage,saliva / pattern 0 / peak 0.794732
+PASS Shared-cast quartet has a silent tail / 11/0
+PASS Shared-cast quartet stays within source ceiling: dash,ink,camouflage,saliva / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: dash,ink,camouflage,saliva / pattern 1 / peak 0.835589
+PASS Shared-cast quartet has a silent tail / 11/1
+PASS Shared-cast quartet stays within source ceiling: dash,ink,camouflage,barrier / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: dash,ink,camouflage,barrier / pattern 0 / peak 0.821930
+PASS Shared-cast quartet has a silent tail / 12/0
+PASS Shared-cast quartet stays within source ceiling: dash,ink,camouflage,barrier / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: dash,ink,camouflage,barrier / pattern 1 / peak 0.845703
+PASS Shared-cast quartet has a silent tail / 12/1
+PASS Shared-cast quartet stays within source ceiling: dash,ink,saliva,barrier / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: dash,ink,saliva,barrier / pattern 0 / peak 0.811957
+PASS Shared-cast quartet has a silent tail / 13/0
+PASS Shared-cast quartet stays within source ceiling: dash,ink,saliva,barrier / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: dash,ink,saliva,barrier / pattern 1 / peak 0.840040
+PASS Shared-cast quartet has a silent tail / 13/1
+PASS Shared-cast quartet stays within source ceiling: dash,camouflage,saliva,barrier / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: dash,camouflage,saliva,barrier / pattern 0 / peak 0.812095
+PASS Shared-cast quartet has a silent tail / 14/0
+PASS Shared-cast quartet stays within source ceiling: dash,camouflage,saliva,barrier / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: dash,camouflage,saliva,barrier / pattern 1 / peak 0.812095
+PASS Shared-cast quartet has a silent tail / 14/1
+PASS Shared-cast quartet stays within source ceiling: ink,camouflage,saliva,barrier / pattern 0
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: ink,camouflage,saliva,barrier / pattern 0 / peak 0.814558
+PASS Shared-cast quartet has a silent tail / 15/0
+PASS Shared-cast quartet stays within source ceiling: ink,camouflage,saliva,barrier / pattern 1
+PASS Shared-cast quartet + unchanged SPACE (outside limiter) has mix headroom: ink,camouflage,saliva,barrier / pattern 1 / peak 0.853251
+PASS Shared-cast quartet has a silent tail / 15/1
+PASS All 15 skill quartets covered with SPACE added after the shared limiter
+PASS Imported recordings produce an over-unity synthetic stress input
+Worst shared-cast kernel model input peak = 2.695111; kernel output peak = 0.600000
+SPACE center-pan model peak = 0.336579; ceiling required for .94 final bound = 0.603421; configured ceiling = 0.600000
+DSP review: arrays allocated only in Kernel constructor; callback uses no Unity API, LINQ, locks or allocations. Stereo-linked gain; 0.6 ceiling; 2 ms lookahead; 75 ms recovery.
+SUMMARY 118 checks; 0 failures

@@ -1,6 +1,6 @@
-Prism cross-cut runtime checks - 2026-10-01T06:42:10.2596731Z
-FAIL Exactly one prism shark joins the three-elite roster
-FAIL Original charger, deep crab and whale still spawn once each
+Prism cross-cut runtime checks - 2026-10-01T08:33:58.1369015Z
+PASS Exactly one prism shark joins the three-elite roster
+PASS Original charger, deep crab and whale still spawn once each
 PASS Prism elite has its own 28 HP art and cannot be instant-swallowed
 PASS Initial cooldown blocks immediate casting
 PASS Visible deep-water target starts the prism wind-up
@@ -36,4 +36,4 @@ PASS The elite drops the existing single 20-XP nutrition reward
 PASS Repeated defeat cannot duplicate rewards or elite count
 PASS Live player progress, position and enemy roster are preserved
 PASS No test actors remain in the level
-Checks=37; failures=2
+Checks=37; failures=0

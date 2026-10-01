@@ -1,0 +1,21 @@
+Reference wall artwork previous artwork rollback verification - 2026-10-01T08:36:41.4646938Z
+PASS: Previous underwater HD artwork remains 5016 x 2823
+PASS: Restored reef environment shaders compile without errors
+PASS: All four replacement wall properties are absent from the restored shader
+PASS: Both environment materials bind and enable the previous underwater HD artwork
+PASS: Active gameplay panorama retains its restored OpenedReef material
+PASS: Scene dependencies include previous HD artwork and exclude both replacement wall images
+PASS: Original audit from before the supplied wall image is available
+PASS: Current scene, original panorama and previous HD artwork preserved
+PASS: All shader assignments, masks, HD bindings and grading properties outside the two wall properties preserved
+PASS: All collider identities, transforms and shapes preserved: 98
+PASS: All original sprites, mesh vertices/UVs, renderer transforms and materials preserved: 333
+PASS: World bounds, camera scale, player references, encounters and spawn points preserved
+PASS: Terrain, passage and removed-wall mask bindings preserved
+PRESERVED MASK: Assets/Regrowth/OpenedReef.mat|_TerrainMask|Assets/Textures/ReferenceReef/Depth/Navigable water mask.asset|59974e128d58f624c8d485a4fc5824eb:2800000
+PRESERVED MASK: Assets/Regrowth/OpenedReef.mat|_PassageMask|Assets/Textures/ReferenceReef/Depth/Authored passage exclusion.asset|d56c8b36a7e1e36458a2418452ea95d2:2800000
+PRESERVED MASK: Assets/Regrowth/OpenedReef.mat|_RemovalMask|Assets/Regrowth/RemovedWallsMask.asset|c8089d9255fa9074986e95d1c2a76f76:2800000
+PRESERVED MASK: Assets/Textures/ReferenceReef/Reference Reef Unlit.mat|_TerrainMask|Assets/Textures/ReferenceReef/Depth/Navigable water mask.asset|59974e128d58f624c8d485a4fc5824eb:2800000
+PRESERVED MASK: Assets/Textures/ReferenceReef/Reference Reef Unlit.mat|_PassageMask|Assets/Textures/ReferenceReef/Depth/Authored passage exclusion.asset|d56c8b36a7e1e36458a2418452ea95d2:2800000
+PRESERVED MASK: Assets/Textures/ReferenceReef/Reference Reef Unlit.mat|_RemovalMask||null
+RESULT: PASS

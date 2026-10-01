@@ -428,7 +428,9 @@ public sealed class RegrowthMonsterArtValidationRunner : MonoBehaviour
         var art = game.enemyArt[enemy.kind];
         Check(art != null && art.IsComplete && art.poses.Length == 4, label + " has a complete four-pose art definition");
         if (art == null || !art.IsComplete) return;
-        Check(body.sharedMaterial == art.material, label + " uses its authored sprite material");
+        Check(enemy.kind < 4 ? body.sharedMaterial == art.material :
+            body.sharedMaterial != null && body.sharedMaterial.shader == Resources.Load<Shader>("RegrowthEnemyWarning"),
+            label + " uses the authored palette with the dedicated windup shader only on hostile creatures");
         var capsule = enemy.BodyCollider as CapsuleCollider2D;
         Check(capsule != null && Vector2.Distance(capsule.size, Vector2.Scale(art.bodySize, art.poses[0].bounds.size)) < .0001f,
             label + " uses the configured body hurtbox rather than decorative fins or claws");
@@ -504,7 +506,7 @@ public sealed class RegrowthMonsterArtValidationRunner : MonoBehaviour
         Check(enemy.transform.localScale == scale && enemy.transform.localRotation == rotation && enemy.transform.localPosition == position,
             label + " visual pose/direction changes never rescale, rotate or move the gameplay root");
         Check(collider == null || collider.size == colliderSize, label + " pose changes preserve a stable body hurtbox");
-        Check(visual.BodyRenderer.color == Color.white, label + " keeps authored palette throughout pose changes");
+        Check(visual.BodyRenderer.color == Color.white, label + " retains the original sprite multiplier while the shader handles temporary windup color");
         var bounds = visual.BodyRenderer.bounds; bounds.Expand(Mathf.Max(bounds.size.x, bounds.size.y) * .4f);
         Check(bounds.Contains(new Vector3(visual.MouthWorldPosition.x, visual.MouthWorldPosition.y, visual.BodyRenderer.transform.position.z)), label + " mouth anchor remains near the visible body");
     }

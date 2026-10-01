@@ -1,0 +1,67 @@
+Independent installed skill master audit
+
+PASS Approved recording unchanged: melee-swing.wav
+PASS Approved recording unchanged: Chomp.mp3
+PASS 48 kHz / 24-bit / stereo master: sweep
+PASS Useful one-shot duration: sweep
+PASS Audible unclipped master level: sweep
+PASS No near-full-scale clipping: sweep
+PASS Quiet file endpoints avoid cut-edge clicks: sweep
+PASS Stereo master contains useful channel difference: sweep
+PASS 48 kHz / 24-bit / stereo master: dash
+PASS Useful one-shot duration: dash
+PASS Audible unclipped master level: dash
+PASS No near-full-scale clipping: dash
+PASS Quiet file endpoints avoid cut-edge clicks: dash
+PASS Stereo master contains useful channel difference: dash
+PASS 48 kHz / 24-bit / stereo master: ink
+PASS Useful one-shot duration: ink
+PASS Audible unclipped master level: ink
+PASS No near-full-scale clipping: ink
+PASS Quiet file endpoints avoid cut-edge clicks: ink
+PASS Stereo master contains useful channel difference: ink
+PASS 48 kHz / 24-bit / stereo master: camouflage
+PASS Useful one-shot duration: camouflage
+PASS Audible unclipped master level: camouflage
+PASS No near-full-scale clipping: camouflage
+PASS Quiet file endpoints avoid cut-edge clicks: camouflage
+PASS Stereo master contains useful channel difference: camouflage
+PASS 48 kHz / 24-bit / stereo master: saliva
+PASS Useful one-shot duration: saliva
+PASS Audible unclipped master level: saliva
+PASS No near-full-scale clipping: saliva
+PASS Quiet file endpoints avoid cut-edge clicks: saliva
+PASS Stereo master contains useful channel difference: saliva
+PASS 48 kHz / 24-bit / stereo master: barrier
+PASS Useful one-shot duration: barrier
+PASS Audible unclipped master level: barrier
+PASS No near-full-scale clipping: barrier
+PASS Quiet file endpoints avoid cut-edge clicks: barrier
+PASS Stereo master contains useful channel difference: barrier
+PASS All six skill masters are independently authored waveforms
+PASS Different spectral or attack/rhythm signature: sweep / dash
+PASS Different spectral or attack/rhythm signature: sweep / ink
+PASS Different spectral or attack/rhythm signature: sweep / camouflage
+PASS Different spectral or attack/rhythm signature: sweep / saliva
+PASS Different spectral or attack/rhythm signature: sweep / barrier
+PASS Different spectral or attack/rhythm signature: dash / ink
+PASS Different spectral or attack/rhythm signature: dash / camouflage
+PASS Different spectral or attack/rhythm signature: dash / saliva
+PASS Different spectral or attack/rhythm signature: dash / barrier
+PASS Different spectral or attack/rhythm signature: ink / camouflage
+PASS Different spectral or attack/rhythm signature: ink / saliva
+PASS Different spectral or attack/rhythm signature: ink / barrier
+PASS Different spectral or attack/rhythm signature: camouflage / saliva
+PASS Different spectral or attack/rhythm signature: camouflage / barrier
+PASS Different spectral or attack/rhythm signature: saliva / barrier
+
+Measured master levels:
+sweep: peak=0.85800; RMS=0.24000; centroid=4440 Hz; bright fraction=0.613; duration=0.570 seconds
+dash: peak=0.85800; RMS=0.24000; centroid=6617 Hz; bright fraction=0.880; duration=0.530 seconds
+ink: peak=0.85800; RMS=0.24000; centroid=1270 Hz; bright fraction=0.179; duration=0.700 seconds
+camouflage: peak=0.85800; RMS=0.24000; centroid=3185 Hz; bright fraction=0.540; duration=0.860 seconds
+saliva: peak=0.85800; RMS=0.24000; centroid=6052 Hz; bright fraction=0.968; duration=0.370 seconds
+barrier: peak=0.85438; RMS=0.24000; centroid=2126 Hz; bright fraction=0.542; duration=0.970 seconds
+
+54 checks; 0 failures
+RESULT: PASS

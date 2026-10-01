@@ -264,9 +264,23 @@ public sealed partial class RegrowthSkillEffect : MonoBehaviour
     }
     void DrawWaveBubble()
     {
-        pixels.Arc(Vector2.zero, radius, 0, 360, .055f, new Color(.29f, .86f, 1, .82f * Fade));
-        pixels.Arc(Vector2.zero, radius * .77f, 35 + age * 65, 160 + age * 65, .04f, new Color(.72f, .98f, 1, .75f * Fade));
-        pixels.Ellipse(new Vector2(-radius * .28f, radius * .36f), Vector2.one * .065f, new Color(.83f, 1, 1, Fade));
-        pixels.Ellipse(Vector2.zero, Vector2.one * radius * .7f, new Color(.18f, .64f, .83f, .1f * Fade));
+        // Each crest stays inside its existing projectile footprint. The ring's
+        // fixed escape gaps, movement, collision, and lifetime remain in the AI.
+        float heading = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        Vector2 forward = direction.sqrMagnitude > .001f ? direction.normalized : Vector2.right;
+        Vector2 across = new Vector2(-forward.y, forward.x);
+        pixels.Ellipse(Vector2.zero, Vector2.one * radius * .72f, new Color(.21f, .69f, .86f, .18f * Fade));
+        pixels.Arc(Vector2.zero, radius * .84f, heading - 74, heading + 74, .105f, new Color(.9f, 1, 1, .96f * Fade));
+        pixels.Arc(-forward * radius * .16f, radius * .63f, heading - 82, heading + 82, .055f, new Color(.44f, .87f, 1, .78f * Fade));
+        for (int i = -2; i <= 2; i++)
+        {
+            Vector2 p = across * (i * radius * .29f) + forward * (radius * (.65f - Mathf.Abs(i) * .14f));
+            pixels.Dot(p, .065f + .01f * Mathf.Sin(age * 8 + i), new Color(1, 1, 1, .95f * Fade));
+        }
+        for (int i = 0; i < 3; i++)
+        {
+            Vector2 p = -forward * (radius * (.4f + i * .15f)) + across * Mathf.Sin(age * 5 + i * 2) * radius * .45f;
+            pixels.Dot(p, .04f, new Color(.62f, .94f, 1, .48f * Fade));
+        }
     }
 }

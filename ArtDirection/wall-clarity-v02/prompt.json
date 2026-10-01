@@ -1,0 +1,13 @@
+{
+  "mode": "built-in image_gen",
+  "intent": "edit",
+  "prompt": "Use case: precise-object-edit, game wall texture SUPER-RESOLUTION. Image 1 is an exact cropped edit target from the approved 2D underwater wall map. Restore this EXACT crop at the highest possible output resolution, at least 1600 pixels wide, with the SAME aspect ratio and EXACT full-frame framing. Fill the entire output canvas. Preserve every rock boundary, yellow-green ledge, stair, white chamber opening, arch, column, seaweed strand and coral branch in the EXACT same relative coordinates. Game geometry already follows the crop. Increase definition and actual fine surface detail for 5x close gameplay views: distinct small deep-blue stone bricks, sharp dark mortar seams, subtle fine stone grain/chips, crisp individual yellow-green ledge rocks, clean fine green hanging seaweed strands and red/orange/pink/purple coral branches. Keep the original small-brick scale and saturated blue/yellow-green/coral palette. Preserve the stylized 2D pixel-game illustration look with restrained sharp contours. Keep all existing white background and internal negative space pure white. No margin, no new layout, no zoom, no perspective, no shifted silhouettes or plants, no additional objects, no characters, no text, no white halos, no blur or painterly smoothing. This is faithful higher-density detail restoration, not an enlarged blurry image or redesigned map.",
+  "assembly": "Nine overlapping registered crops mechanically assembled at 3x the source canvas. Original JPG supplies coverage and original terrain, passage and removal masks remain authoritative.",
+  "discardedFullMapAttempt": "Native 1670 x 942; not used as the final HD texture because its detail density was insufficient.",
+  "promptSetRecords": [
+    "tiles/row0-generation.json",
+    "tiles/row1-generation.json",
+    "tiles/row2-generation.json"
+  ],
+  "finalAssembly": "5010 x 2826; 9 generated crops with 2.50–2.73x native detail density; source-registered core ownership and seams feathered only within 2 source pixels."
+}

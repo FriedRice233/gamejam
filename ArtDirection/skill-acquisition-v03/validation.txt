@@ -1,4 +1,4 @@
-Skill acquisition and owned UI / 2026-10-01T06:34:14.0061027Z
+Skill acquisition and owned UI / 2026-10-01T07:55:21.7899436Z
 PASS Opening selects two active and two passive entries from the complete ten-skill library; seed 0
 PASS Nutrition unlocks four fresh slots, preserves existing keys and ends at four active/four passive; seed 0
 PASS HUD contains each living active/passive skill once, with a valid key or passive status; seed 0
@@ -25,10 +25,10 @@ PASS Nutrition unlocks four fresh slots, preserves existing keys and ends at fou
 PASS HUD contains each living active/passive skill once, with a valid key or passive status; seed 7
 PASS Seeded openings genuinely vary
 PASS Repeated real one-HP damage crosses the 56-to-55 band and samples both slot types
-PASS Lost abilities immediately stop Has/Siphon and cease responding to their old key
+PASS Lost abilities immediately stop Has/Siphon and have no active key binding
 PASS Active regeneration selects another legal library skill; a sole missing passive safely returns
 PASS Repeated regrowth reaches all six active skills, including the two outside the first full build
-PASS Living skills keep their keys while lost keys are reused
+PASS Regenerated skills append after the compacted living cards without changing their keys
 PASS All 64 loss/regrowth cycles preserve unique skills, four-key limits and valid indices
 PASS Regrown slots start a fresh growth timestamp and clear their cooldown
 PASS Main HUD removes lost cards immediately and displays each new active/passive card after regrowth
@@ -51,5 +51,5 @@ PASS Zero HP remains a terminal state after heal and nutrition requests
 PASS Death cannot grant skills, XP or new limbs
 PASS Verification preserves live position, health, XP, slots, cooldowns, keys and phase
 PASS Verification restores the exact global random state and time scale
-PASS All isolated fixture actors, nutrients, remnants and visual effects are cleaned up
+PASS All fixtures created by this verification are cleaned up; pre-existing editor probes are preserved
 53 checks; 0 failures
