@@ -39,8 +39,8 @@ https://freesound.org/s/815116/
 - Mouse Left Click: Shoot bubbles
 
 ## Credits
-- Game development: 小草王，七草荠
-- Strategy/gameplay : ^_^
+- Game development: 小草王，^_^
+- Strategy: 七草荠
 - Art: ;-; , 没空忧伤
 
 ## Acknowledgments
